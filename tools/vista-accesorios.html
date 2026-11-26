@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accesorios de Pipo (solo desarrollo)</title>
+  <link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/avatar.css">
+  <style>
+    body { padding: 12px; height: auto; }
+    .rejilla { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .caja { text-align: center; font-size: 14px; background: #fff8e8; border-radius: 14px; padding: 6px; }
+    .caja .pipo { outline: 1px dashed #c8b89a; } /* marca el borde del viewBox */
+  </style>
+</head>
+<body>
+  <!-- ?estado=pensando|animando|celebrando... prueba cómo siguen los accesorios a Pipo -->
+  <div class="rejilla" id="rejilla"></div>
+  <script type="module">
+    import { crearPipo } from '../js/avatar/pipo-svg.js';
+    import { ACCESORIO_IDS, crearAccesorio } from '../js/avatar/accesorios.js';
+
+    const NOMBRES = {
+      gorra: 'Gorra de explorador', sombrero: 'Sombrero de copa', capa: 'Capa mágica', corona: 'Corona brillante',
+      escudo: 'Escudo real', casco: 'Casco de caballero', botas: 'Botas veloces', gafas: 'Gafas de sabio',
+      antorcha: 'Antorcha', espada: 'Espada de madera', banderin: 'Banderín', varita: 'Varita de mago',
+      mochila: 'Mochila aventurera', antifaz: 'Antifaz de héroe', trono: 'Trono dorado',
+    };
+    const estado = new URLSearchParams(location.search).get('estado') || 'reposo';
+
+    /** Así se montan: detras = primer hijo de .p-todo; delante = último hijo de .p-todo;
+     *  la parte de cabeza (.acc-cabeza) se mueve dentro de .p-cabeza para seguir sus giros. */
+    function ponerAccesorio(pipo, id) {
+      const { detras, delante } = crearAccesorio(id);
+      const todo = pipo.querySelector('.p-todo');
+      todo.prepend(detras);
+      todo.append(delante);
+      const cabeza = delante.querySelector('.acc-cabeza');
+      if (cabeza) pipo.querySelector('.p-cabeza').append(cabeza);
+    }
+
+    for (const id of ACCESORIO_IDS) {
+      const caja = document.createElement('div');
+      caja.className = 'caja';
+      const pipo = crearPipo();
+      pipo.setAttribute('data-estado', estado);
+      ponerAccesorio(pipo, id);
+      caja.append(pipo, NOMBRES[id]);
+      document.getElementById('rejilla').append(caja);
+    }
+    window.listo = true;
+  </script>
+</body>
+</html>

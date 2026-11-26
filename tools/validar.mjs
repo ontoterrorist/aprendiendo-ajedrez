@@ -1,5 +1,6 @@
-// Uso: node tools/validar.mjs
-// Revisa TODAS las lecciones disponibles. Sale con código 1 si hay algún problema.
+// Uso: node tools/validar.mjs            -> revisa TODAS las lecciones disponibles
+//      node tools/validar.mjs u04 u05      -> revisa solo esas, aunque aún no estén marcadas como disponibles
+// Sale con código 1 si hay algún problema.
 import { UNIDADES } from '../data/unidades.js';
 import { preparar, ejerciciosDe } from '../js/lecciones.js';
 import { validarLeccion, idsRepetidos } from './validacion.mjs';
@@ -7,7 +8,14 @@ import { validarLeccion, idsRepetidos } from './validacion.mjs';
 const lecciones = [];
 const problemas = [];
 
-for (const meta of UNIDADES.filter((u) => u.disponible)) {
+const pedidas = process.argv.slice(2);
+const aRevisar = pedidas.length ? UNIDADES.filter((u) => pedidas.includes(u.id)) : UNIDADES.filter((u) => u.disponible);
+if (pedidas.length && aRevisar.length !== pedidas.length) {
+  console.error(`Unidad desconocida en: ${pedidas.join(' ')}`);
+  process.exit(1);
+}
+
+for (const meta of aRevisar) {
   const leccion = preparar((await import(`../data/lecciones/${meta.id}.js`)).default);
   lecciones.push(leccion);
   const errores = validarLeccion(leccion, meta);
