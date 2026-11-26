@@ -1,0 +1,126 @@
+/* Pipo. El estado vive en data-estado del <svg>; aquí se anima cada parte. */
+.avatar { display: flex; align-items: center; gap: 10px; min-width: 0; position: relative; }
+.avatar-boton { flex: none; width: var(--tam-pipo, 104px); padding: 0; border: 0; background: none; touch-action: manipulation; border-radius: 24px; }
+.pipo { width: 100%; height: auto; display: block; overflow: visible; --mx: 0; --my: 0; }
+
+/* colores */
+.pipo .p-sombra { fill: rgba(43, 38, 80, 0.16); }
+.pipo .madera { fill: #e3ad72; stroke: #8a5a2b; stroke-width: 3; stroke-linejoin: round; }
+.pipo .madera-osc { fill: #b9814a; stroke: #8a5a2b; stroke-width: 3; stroke-linejoin: round; }
+.pipo .cara { fill: #ecbd85; stroke: #8a5a2b; stroke-width: 3.5; }
+.pipo .hocico { fill: #f6d6ad; stroke: #8a5a2b; stroke-width: 3; }
+.pipo .veta { fill: none; stroke: #b9814a; stroke-width: 2.5; stroke-linecap: round; opacity: 0.8; }
+.pipo .melena { fill: #8c5a2e; stroke: #5e3a18; stroke-width: 3; stroke-linejoin: round; }
+.pipo .interior { fill: #f4a6a0; }
+.pipo .nariz { fill: #6e4320; }
+.pipo .mejilla { fill: rgba(255, 110, 110, 0.4); }
+.pipo .roja { fill: var(--rojo); stroke: #8f1426; stroke-width: 3; stroke-linejoin: round; }
+.pipo .rayas { fill: none; stroke: #ff8c9b; stroke-width: 4; stroke-linecap: round; }
+.pipo .blanco { fill: #fff; stroke: #5e3a18; stroke-width: 3; transform-box: fill-box; transform-origin: center; transition: transform 0.2s; }
+.pipo .pupila { fill: #2b2250; transform: translate(calc(var(--mx) * 1px), calc(var(--my) * 1px)); transition: transform 0.15s ease-out; }
+.pipo .brillito { fill: #fff; }
+.pipo .parpado { fill: #ecbd85; stroke: #8a5a2b; stroke-width: 3; transform-box: fill-box; transform-origin: top center; transform: scaleY(0); animation: parpadeo 5.5s infinite; }
+.pipo .ojo-d .parpado { animation-delay: 0s; }
+.pipo .feliz { fill: none; stroke: #2b2250; stroke-width: 5; stroke-linecap: round; opacity: 0; }
+.pipo .ceja { fill: none; stroke: #5e3a18; stroke-width: 5; stroke-linecap: round; transition: transform 0.25s; transform-box: fill-box; transform-origin: center; }
+.pipo .b-sonrisa, .pipo .b-recta, .pipo .b-hm { fill: none; stroke: #5e3a18; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.pipo .b-abierta { fill: #8f1426; stroke: #5e3a18; stroke-width: 4; stroke-linejoin: round; }
+.pipo .b-lengua { fill: #ff7b8c; }
+.pipo .b-o { fill: #8f1426; stroke: #5e3a18; stroke-width: 4; }
+.pipo .p-boca > *, .pipo .p-pensando, .pipo .p-brillos, .pipo .p-animo { display: none; }
+.pipo .p-animo path { fill: none; stroke: var(--naranja); stroke-width: 6; stroke-linecap: round; }
+.pipo .p-pensando circle { fill: #fff; stroke: var(--tinta-suave); stroke-width: 3; }
+.pipo .p-brillos path { fill: var(--oro); stroke: var(--oro-osc); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: brillar 0.9s ease-in-out infinite; }
+
+/* partes siempre vivas: balanceo suave, cola de la bufanda, parpadeo */
+.pipo .p-todo { transform-box: view-box; transform-origin: 100px 228px; animation: balanceo 4.5s ease-in-out infinite; }
+.pipo .p-cola { transform-box: fill-box; transform-origin: 20% 0; animation: ondea 3.2s ease-in-out infinite; }
+.pipo .p-cabeza { transform-box: view-box; transform-origin: 100px 130px; transition: transform 0.3s; }
+.pipo .oreja { transform-box: fill-box; transform-origin: bottom center; transition: transform 0.25s; }
+
+/* ---------- estados: qué boca se ve y cómo se mueve ---------- */
+.pipo[data-estado="reposo"] .b-sonrisa { display: inline; }
+.pipo[data-estado="atento"] .b-recta { display: inline; }
+.pipo[data-estado="contento"] .b-abierta, .pipo[data-estado="contento"] .b-lengua,
+.pipo[data-estado="celebrando"] .b-abierta, .pipo[data-estado="celebrando"] .b-lengua,
+.pipo[data-estado="animando"] .b-abierta, .pipo[data-estado="animando"] .b-lengua { display: inline; }
+.pipo[data-estado="pensando"] .b-hm { display: inline; }
+.pipo[data-estado="sorprendido"] .b-o { display: inline; }
+
+.pipo[data-estado="atento"] .p-todo { animation: atento 2.4s ease-in-out infinite; }
+.pipo[data-estado="atento"] .ceja { transform: translateY(-5px); }
+.pipo[data-estado="atento"] .oreja-i { transform: rotate(-8deg); }
+.pipo[data-estado="atento"] .oreja-d { transform: rotate(8deg); }
+.pipo[data-estado="atento"] .blanco { transform: scale(1.1); }
+
+.pipo[data-estado="contento"] .p-todo { animation: saltoL 0.8s ease-out; }
+.pipo[data-estado="contento"] .p-cola, .pipo[data-estado="celebrando"] .p-cola { animation-duration: 0.7s; }
+
+.pipo[data-estado="celebrando"] .p-todo { animation: saltoL 0.75s ease-in-out infinite; }
+.pipo[data-estado="celebrando"] .blanco, .pipo[data-estado="celebrando"] .pupila, .pipo[data-estado="celebrando"] .parpado { opacity: 0; }
+.pipo[data-estado="celebrando"] .feliz { opacity: 1; }
+.pipo[data-estado="celebrando"] .p-brillos { display: inline; }
+
+.pipo[data-estado="pensando"] .p-cabeza { transform: rotate(-7deg); }
+.pipo[data-estado="pensando"] .p-pensando { display: inline; }
+.pipo[data-estado="pensando"] .p-pensando circle { animation: aparece 1.5s ease-in-out infinite; }
+.pipo[data-estado="pensando"] .p-pensando circle:nth-child(2) { animation-delay: 0.25s; }
+.pipo[data-estado="pensando"] .p-pensando circle:nth-child(3) { animation-delay: 0.5s; }
+.pipo[data-estado="pensando"] .ceja-d { transform: translateY(-6px) rotate(-6deg); }
+.pipo[data-estado="pensando"] .pupila { transform: translate(5px, -4px); }
+
+.pipo[data-estado="sorprendido"] .p-todo { animation: sorpresa 0.5s ease-out; }
+.pipo[data-estado="sorprendido"] .blanco { transform: scale(1.25); }
+.pipo[data-estado="sorprendido"] .ceja { transform: translateY(-9px); }
+.pipo[data-estado="sorprendido"] .oreja { transform: rotate(0) scale(1.08); }
+
+.pipo[data-estado="animando"] .p-cabeza { animation: cabeceo 0.7s ease-in-out infinite; }
+.pipo[data-estado="animando"] .p-todo { animation: rebote 0.7s ease-in-out infinite; }
+.pipo[data-estado="animando"] .p-animo { display: inline; }
+.pipo[data-estado="animando"] .p-animo path { animation: aparece 0.7s ease-in-out infinite; }
+.pipo[data-estado="animando"] .ceja-i { transform: rotate(-8deg); }
+.pipo[data-estado="animando"] .ceja-d { transform: rotate(8deg); }
+
+/* ---------- animaciones ---------- */
+@keyframes balanceo { 0%, 100% { transform: rotate(-1.6deg) translateY(0); } 50% { transform: rotate(1.6deg) translateY(-3px); } }
+@keyframes ondea { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(6deg); } }
+@keyframes parpadeo { 0%, 92%, 100% { transform: scaleY(0); } 95% { transform: scaleY(1); } }
+@keyframes atento { 0%, 100% { transform: translateY(-4px) scale(1.04); } 50% { transform: translateY(-7px) scale(1.04); } }
+/* el salto "en L": sube, se desplaza de lado y baja */
+@keyframes saltoL { 0% { transform: translate(0, 0); } 30% { transform: translate(0, -26px); } 60% { transform: translate(14px, -26px) rotate(6deg); } 100% { transform: translate(14px, 0); } }
+@keyframes sorpresa { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(-14px) scale(1.06); } 100% { transform: translateY(0) scale(1); } }
+@keyframes cabeceo { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg) translateY(3px); } }
+@keyframes rebote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes aparece { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+/* ---------- globo de texto ---------- */
+.globo {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: var(--papel);
+  border: 3px solid var(--tinta);
+  border-radius: var(--radio);
+  padding: 10px 12px 10px 16px;
+  box-shadow: var(--sombra);
+  font-size: clamp(1.05rem, 0.9rem + 1.1vw, 1.5rem);
+  line-height: 1.25;
+}
+.globo::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 28px;
+  width: 18px;
+  height: 18px;
+  background: var(--papel);
+  border-left: 3px solid var(--tinta);
+  border-bottom: 3px solid var(--tinta);
+  transform: rotate(45deg);
+}
+.globo-fila { display: flex; align-items: center; gap: 8px; }
+.globo-texto { flex: 1; margin: 0; overflow-wrap: anywhere; }
+.globo-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.globo-acciones:not(:empty) { margin-top: 8px; }
+.globo-aparece { animation: globoAparece 0.25s ease-out; }
+@keyframes globoAparece { from { transform: scale(0.92); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }

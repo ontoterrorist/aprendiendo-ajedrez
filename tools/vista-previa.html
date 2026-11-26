@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vista previa (solo desarrollo)</title>
+  <link rel="icon" href="../assets/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/tablero.css">
+  <link rel="stylesheet" href="../css/avatar.css">
+  <style>
+    body { padding: 12px; height: auto; }
+    .fila { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; margin-bottom: 14px; }
+    .pipo-caja { width: 150px; text-align: center; font-size: 14px; }
+    .contenedor { container-type: size; width: 460px; height: 460px; }
+  </style>
+</head>
+<body>
+  <div class="fila" id="pipos"></div>
+  <div class="fila">
+    <div class="contenedor" id="tab1"></div>
+    <div class="contenedor" id="tab2"></div>
+  </div>
+  <script type="module">
+    import { instalarPiezas } from '../js/tablero/piezas.js';
+    import { crearPipo } from '../js/avatar/pipo-svg.js';
+    import { Tablero } from '../js/tablero/tablero.js';
+    import { leerFen } from '../js/reglas/casillas.js';
+    instalarPiezas();
+    for (const e of ['reposo', 'atento', 'contento', 'celebrando', 'pensando', 'sorprendido', 'animando']) {
+      const caja = document.createElement('div');
+      caja.className = 'pipo-caja';
+      const p = crearPipo();
+      p.setAttribute('data-estado', e);
+      caja.append(p, e);
+      document.getElementById('pipos').append(caja);
+    }
+    const t1 = new Tablero({ coordenadas: true });
+    t1.poner(leerFen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w').piezas);
+    t1.marcar(['e4', 'e5'], 'luz'); t1.marcar('d4', 'x'); t1.marcar('f4', 'punto'); t1.marcar('g5', 'captura'); t1.flecha('e2', 'e4');
+    document.getElementById('tab1').append(t1.el);
+    const t2 = new Tablero({ coordenadas: false });
+    t2.poner(leerFen('4k3/3q4/8/2n1b3/8/2R5/1P6/4KB2 w').piezas);
+    t2.marcar('a1', 'luna'); t2.marcar('h1', 'sol'); t2.marcar('c6', 'zona'); t2.marcar('f6', 'pista'); t2.estrellas(['d1', 'h5']);
+    document.getElementById('tab2').append(t2.el);
+    window.listo = true;
+  </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Tablero SVG y sus marcas. Cada marca tiene forma propia además de color. */
+.tablero {
+  width: min(100cqw, 100cqh, 100%);
+  aspect-ratio: 1;
+  margin: auto;
+}
+/* overflow visible: la sombra del fondo se sale un poco del viewBox y no debe cortarse */
+.tablero-svg { width: 100%; height: 100%; display: block; overflow: visible; touch-action: none; user-select: none; -webkit-user-select: none; }
+/* La sombra va solo en el fondo, para que no ensucie las coordenadas */
+.capa-fondo { filter: drop-shadow(0 6px 0 rgba(43, 38, 80, 0.2)); }
+
+.casilla.clara { fill: var(--casilla-clara); }
+.casilla.oscura { fill: var(--casilla-oscura); }
+.marco { fill: none; stroke: #5a4a8a; stroke-width: 10; pointer-events: none; }
+.coord { font: 800 36px var(--fuente); fill: #5a4a8a; }
+
+/* piezas: el color llega por variables que hereda el <use> */
+.pz.blanca { --pf: #fffaf0; --ps: #6a4326; --pd: #b08968; }
+.pz.negra { --pf: #6b5ca5; --ps: #241a45; --pd: #ddd5ff; }
+.forma * { fill: var(--pf); stroke: var(--ps); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.forma .brillo { fill: #fff; stroke: none; opacity: 0.6; }
+.forma .det { fill: none; stroke: var(--pd); stroke-width: 3; }
+.forma .ojo { fill: var(--pd); stroke: none; }
+
+.pieza { transition: transform var(--dur-mov) cubic-bezier(0.34, 1.35, 0.64, 1); cursor: grab; }
+.pieza .pz { transition: transform 0.15s; transform-box: fill-box; transform-origin: center; }
+.pieza.arrastrando { transition: none; cursor: grabbing; }
+.pieza.arrastrando .pz { transform: scale(1.18) translateY(-6px); filter: drop-shadow(0 8px 4px rgba(0, 0, 0, 0.3)); }
+.pieza.comida .pz { animation: desvanecer 0.3s ease-in forwards; }
+.pieza.sacude .pz { animation: sacude 0.4s ease; }
+
+@keyframes desvanecer { to { transform: scale(0.2) rotate(40deg); opacity: 0; } }
+@keyframes sacude { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+
+/* marcas */
+.marca, .flecha, .efecto { pointer-events: none; }
+.m-luz { fill: rgba(255, 224, 80, 0.88); stroke: #e09b00; stroke-width: 5; }
+.m-sol { fill: #ffb300; stroke: #b86e00; stroke-width: 3; }
+.m-sol line { stroke: #b86e00; stroke-width: 5; stroke-linecap: round; }
+.m-luna { fill: #35356f; stroke: none; }
+.m-zona { fill: rgba(120, 160, 240, 0.5); stroke: #2f5fc4; stroke-width: 5; stroke-dasharray: 10 8; }
+.m-x { stroke: var(--rojo); stroke-width: 13; stroke-linecap: round; fill: none; }
+.m-pista { fill: rgba(255, 224, 80, 0.88); stroke: #ff8c00; stroke-width: 8; transform-box: fill-box; transform-origin: center; animation: latido 1s ease-in-out infinite; }
+.m-sel { fill: rgba(255, 232, 100, 0.85); stroke: #e09b00; stroke-width: 7; }
+/* punto con borde: se ve igual de bien sobre casillas claras y oscuras */
+.m-punto { fill: #fff; stroke: var(--tinta); stroke-width: 6; }
+.m-captura-halo { fill: none; stroke: rgba(255, 255, 255, 0.9); stroke-width: 18; }
+.m-captura { fill: none; stroke: var(--rojo); stroke-width: 10; stroke-dasharray: 22 10; }
+.m-ultima { fill: rgba(255, 235, 59, 0.5); }
+.m-jaque { fill: rgba(215, 38, 61, 0.35); stroke: var(--rojo); stroke-width: 6; }
+.m-signo { font: 900 40px var(--fuente); fill: var(--rojo); }
+.m-estrella { fill: var(--oro); stroke: var(--oro-osc); stroke-width: 5; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; animation: brillar 1.6s ease-in-out infinite; }
+
+.flecha line { stroke: rgba(235, 108, 0, 0.88); stroke-width: 16; stroke-linecap: round; }
+.flecha polygon { fill: rgba(235, 108, 0, 0.88); }
+
+.particula { fill: var(--oro); stroke: var(--oro-osc); stroke-width: 2; animation: volar 0.8s ease-out forwards; }
+.particula-captura { fill: #fff; stroke: #8a7bb8; }
+.onda { fill: none; stroke: var(--oro); stroke-width: 9; transform-box: fill-box; transform-origin: center; animation: onda 0.6s ease-out forwards; }
+
+@keyframes latido { 50% { transform: scale(0.88); opacity: 0.7; } }
+@keyframes brillar { 50% { transform: scale(1.08) rotate(6deg); } }
+@keyframes volar { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
+@keyframes onda { from { transform: scale(0.4); opacity: 1; } to { transform: scale(3.6); opacity: 0; } }
+
+.sin-animacion .efecto { display: none; }
+@media (prefers-reduced-motion: reduce) { .efecto { display: none; } }
