@@ -1,0 +1,166 @@
+// Lógica del validador (pura, sin leer archivos): devuelve listas de problemas.
+import { crearPosicion } from '../js/reglas/posicion.js';
+import { esCasilla, leerFen } from '../js/reglas/casillas.js';
+import { expandir } from '../js/reglas/selectores.js';
+import { casillasAceptadas, jugadasQueCumplen, minimoRecoge } from '../js/reglas/objetivos.js';
+import { TIPOS_ERROR } from '../js/reglas/diagnostico.js';
+import { ejerciciosDe } from '../js/lecciones.js';
+
+const OBJETIVOS = ['llega', 'captura', 'mate1', 'corona', 'salJaque', 'recoge', 'toca'];
+const ACCIONES = ['marcar', 'flecha', 'mover', 'limpiar', 'reiniciar', 'coordenadas'];
+const TIPOS_MARCA = ['luz', 'sol', 'luna', 'x', 'objetivo', 'pista', 'zona'];
+const MAX_TEXTO = 110;
+
+const conjunto = (a) => new Set(a);
+const resta = (a, b) => [...a].filter((x) => !b.has(x));
+
+export function validarEjercicio(ej) {
+  const errores = [];
+  const mal = (m) => errores.push(`${ej.id ?? '(sin id)'}: ${m}`);
+
+  for (const campo of ['id', 'tipo', 'objetivo', 'enunciado', 'explicacion', 'solucion']) {
+    if (!ej[campo] || (Array.isArray(ej[campo]) && !ej[campo].length)) mal(`falta "${campo}"`);
+  }
+  if (!['mueve', 'toca'].includes(ej.tipo)) mal(`tipo desconocido "${ej.tipo}"`);
+  if (!['suelta', 'ajedrez'].includes(ej.modo)) mal('"modo" debe ser "suelta" o "ajedrez"');
+  if (!OBJETIVOS.includes(ej.objetivo)) mal(`objetivo desconocido "${ej.objetivo}"`);
+  for (const k of Object.keys(ej.pistas ?? {})) if (!TIPOS_ERROR.includes(k)) mal(`pista para tipo de error desconocido "${k}"`);
+  for (const campo of ['enunciado', 'explicacion']) if (ej[campo]?.length > MAX_TEXTO) mal(`"${campo}" muy largo (frases cortas, por favor)`);
+  for (const sel of [].concat(ej.zona ?? [])) {
+    try { expandir(sel); } catch (e) { mal(`zona: ${e.message}`); }
+  }
+  for (const s of ej.estrellas ?? []) if (!esCasilla(s)) mal(`estrella en casilla rara "${s}"`);
+  if (errores.length) return errores; // sin lo básico no tiene sentido seguir
+
+  if (ej.tipo === 'toca') return errores.concat(validarToca(ej, mal));
+  return errores.concat(validarMueve(ej, mal));
+}
+
+function validarToca(ej, mal) {
+  const errores = [];
+  if (ej.objetivo !== 'toca') mal('un ejercicio "toca" debe tener objetivo "toca"');
+  if (!ej.acepta) { mal('falta "acepta"'); return errores; }
+  let aceptadas;
+  try { aceptadas = casillasAceptadas(ej.acepta); } catch (e) { mal(e.message); return errores; }
+  if (!aceptadas.size) mal('"acepta" no deja ninguna casilla');
+  for (const s of ej.solucion) if (!aceptadas.has(s)) mal(`la solución ${s} no está entre las casillas aceptadas`);
+  return errores;
+}
+
+function validarMueve(ej, mal) {
+  let pos;
+  try { pos = crearPosicion(ej); } catch (e) { mal(`FEN inválido (${e.message})`); return []; }
+  if (pos.turno !== 'w') mal('el niño siempre juega con blancas: el FEN debe decir "w"');
+  if (ej.objetivo === 'llega' && !esCasilla(ej.destino)) mal('"llega" necesita "destino"');
+  if (ej.objetivo === 'recoge') return validarRecoge(ej, pos, mal);
+
+  const validas = conjunto(jugadasQueCumplen(ej, pos).map((m) => m.uci));
+  const declaradas = conjunto(ej.solucion);
+  if (!validas.size) mal('ninguna jugada legal cumple el objetivo');
+  for (const u of resta(declaradas, validas)) mal(`la solución ${u} no es legal o no cumple el objetivo`);
+  for (const u of resta(validas, declaradas)) mal(`hay una solución que el ejercicio no declara: ${u}`);
+  if (ej.objetivo === 'mate1') {
+    for (const u of declaradas) {
+      const m = pos.movimientos().find((x) => x.uci === u);
+      if (!m) continue;
+      const despues = pos.clon();
+      despues.mover(m);
+      if (!despues.esMate()) mal(`${u} no termina en jaque mate`);
+    }
+  }
+  return [];
+}
+
+function validarRecoge(ej, pos, mal) {
+  if (!ej.estrellas?.length) mal('"recoge" necesita "estrellas"');
+  if (!Number.isInteger(ej.maxJugadas)) mal('"recoge" necesita "maxJugadas"');
+  if (ej.estrellas?.some((s) => pos.piezas.has(s))) mal('una estrella está encima de una pieza');
+  const minimo = minimoRecoge(ej, pos);
+  if (minimo === null) mal('no se pueden recoger todas las estrellas');
+  else if (minimo > ej.maxJugadas) mal(`maxJugadas=${ej.maxJugadas} pero el mínimo es ${minimo}`);
+  // El camino de ejemplo debe ser legal y recogerlo todo.
+  const faltan = conjunto(ej.estrellas);
+  let actual = pos;
+  for (const u of ej.solucion) {
+    const m = actual.movimientos().find((x) => x.uci === u);
+    if (!m) { mal(`el camino de ejemplo tiene una jugada ilegal: ${u}`); return []; }
+    actual = actual.clon();
+    actual.mover(m);
+    faltan.delete(m.to);
+  }
+  if (faltan.size) mal(`el camino de ejemplo no recoge: ${[...faltan].join(', ')}`);
+  if (ej.solucion.length > ej.maxJugadas) mal('el camino de ejemplo se pasa de maxJugadas');
+  return [];
+}
+
+function validarPasos(d, idx) {
+  const errores = [];
+  const mal = (m) => errores.push(`diapositiva ${idx + 1}: ${m}`);
+  if (!d.pasos?.length) { mal('explicación sin pasos'); return errores; }
+  let inicial;
+  try { inicial = leerFen(d.fen).piezas; } catch (e) { mal(`FEN: ${e.message}`); return errores; }
+  let piezas = new Map(inicial);
+  d.pasos.forEach((p, i) => {
+    if (!p.di || p.di.length > MAX_TEXTO) mal(`paso ${i + 1}: "di" falta o es muy largo`);
+    if (!Array.isArray(p.hacer)) { mal(`paso ${i + 1}: "hacer" debe ser una lista`); return; }
+    for (const a of p.hacer) {
+      const clave = Object.keys(a).find((k) => ACCIONES.includes(k));
+      if (!clave) { mal(`paso ${i + 1}: acción desconocida ${JSON.stringify(a)}`); continue; }
+      try {
+        if (clave === 'marcar') {
+          expandir(a.marcar);
+          if (!TIPOS_MARCA.includes(a.tipo)) mal(`paso ${i + 1}: tipo de marca "${a.tipo}"`);
+        } else if (clave === 'flecha' || clave === 'mover') {
+          if (!a[clave].every(esCasilla)) mal(`paso ${i + 1}: casillas raras en ${clave}`);
+        }
+        if (clave === 'mover') {
+          const [de, a2] = a.mover;
+          if (!piezas.has(de)) mal(`paso ${i + 1}: no hay pieza en ${de} para mover`);
+          else { piezas.set(a2, piezas.get(de)); piezas.delete(de); }
+        }
+        if (clave === 'reiniciar') piezas = new Map(inicial);
+      } catch (e) { mal(`paso ${i + 1}: ${e.message}`); }
+    }
+  });
+  return errores;
+}
+
+/** Valida una lección entera (ya pasada por `preparar`). */
+export function validarLeccion(leccion, meta) {
+  const errores = [];
+  const mal = (m) => errores.push(`${leccion.id}: ${m}`);
+  const ds = leccion.diapositivas ?? [];
+  if (leccion.id !== meta.id || leccion.numero !== meta.numero) mal('no coincide con data/unidades.js');
+  if (ds[0]?.tipo !== 'portada') mal('la primera diapositiva debe ser la portada');
+  if (ds.at(-1)?.tipo !== 'premio') mal('la última diapositiva debe ser el premio');
+
+  ds.forEach((d, i) => {
+    switch (d.tipo) {
+      case 'portada': if (!d.titulo || !d.texto) mal(`diapositiva ${i + 1}: portada sin título o texto`); break;
+      case 'premio': if (!d.texto) mal(`diapositiva ${i + 1}: premio sin texto`); break;
+      case 'explicacion': errores.push(...validarPasos(d, i).map((m) => `${leccion.id}: ${m}`)); break;
+      case 'tuTurno': if (!d.ejercicio) mal(`diapositiva ${i + 1}: tuTurno sin ejercicio`); break;
+      case 'desafio':
+        if (!(d.ejercicios?.length >= 3 && d.ejercicios.length <= 5)) mal(`diapositiva ${i + 1}: un desafío lleva de 3 a 5 ejercicios`);
+        break;
+      default: mal(`diapositiva ${i + 1}: tipo desconocido "${d.tipo}"`);
+    }
+  });
+
+  const ejercicios = ds.flatMap(ejerciciosDe);
+  if (ejercicios.length < 8 || ejercicios.length > 15) mal(`tiene ${ejercicios.length} ejercicios (deben ser de 8 a 15)`);
+  for (const ej of ejercicios) errores.push(...validarEjercicio(ej));
+  return errores;
+}
+
+export function idsRepetidos(lecciones) {
+  const vistos = new Set();
+  const repetidos = [];
+  for (const l of lecciones) {
+    for (const ej of l.diapositivas.flatMap(ejerciciosDe)) {
+      if (vistos.has(ej.id)) repetidos.push(`id de ejercicio repetido: ${ej.id}`);
+      vistos.add(ej.id);
+    }
+  }
+  return repetidos;
+}
