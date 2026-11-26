@@ -1,10 +1,15 @@
-// Prueba de humo en navegador: abre la app, juega de verdad las unidades 1 y 2 (clics sobre el tablero)
+// Prueba de humo en navegador: abre la app, juega de verdad todas las unidades listas (clics sobre el tablero)
 // y comprueba que todo se guarda, que el candado y la puerta de los ejercicios funcionan y que la consola queda limpia.
 // Uso: node tools/humo.mjs [--solo=movil] [--capturas]
 //   --capturas  guarda una foto de cada diapositiva en capturas/humo-<tamaño>-<unidad>-<n>-<tipo>.png
 import { mkdir } from 'node:fs/promises';
 import { abrir } from './navegador.mjs';
 import { cargarLeccion, ejerciciosDe } from '../js/lecciones.js';
+import { UNIDADES } from '../data/unidades.js';
+
+// Se juegan todas las unidades listas, en orden: el humo crece solo con cada unidad nueva.
+const LISTAS = UNIDADES.filter((u) => u.disponible).map((u) => u.id);
+const PRIMERA_PENDIENTE = UNIDADES.find((u) => !u.disponible)?.id;
 
 const CLAVE = 'de-peon-a-rey:v1';
 const CAPTURAR = process.argv.includes('--capturas');
@@ -64,6 +69,13 @@ class Humo {
       botones.forEach((a, i) => botones.slice(i + 1).forEach((b) => {
         if (choca(caja(a), caja(b))) fallos.push(`${nombre(a)} con ${nombre(b)}`);
       }));
+      // La barra de progreso tiene que caber entera en su caja (con 14 o más diapositivas se desbordaba por los dos lados).
+      const barra = document.querySelector('.puntos');
+      if (barra && barra.offsetParent !== null) {
+        const marco = caja(barra);
+        const fuera = [...barra.children].filter((p) => caja(p).left < marco.left - 1 || caja(p).right > marco.right + 1).length;
+        if (fuera) fallos.push(`${fuera} puntos de la barra de progreso se salen de su caja`);
+      }
       const guia = document.querySelector('.guia');
       if (guia && guia.scrollHeight > guia.clientHeight + 1) fallos.push(`el globo de Pipo no cabe y queda cortado (${guia.scrollHeight} > ${guia.clientHeight})`);
       return fallos;
@@ -207,16 +219,20 @@ async function recorrer(tam) {
     await pagina.waitForTimeout(500);
     c.verificar((await pagina.evaluate(() => location.hash)) === '#/', 'escribir la dirección de una isla cerrada se saltó el candado');
 
-    await c.jugarLeccion('u01');
-    await pagina.waitForSelector('.isla[data-unidad="u02"].abierta');
-    await c.foto('mapa-u02-abierta');
-    await c.jugarLeccion('u02');
+    for (const [i, id] of LISTAS.entries()) {
+      await c.jugarLeccion(id);
+      const siguiente = LISTAS[i + 1] ?? PRIMERA_PENDIENTE;
+      if (LISTAS[i + 1]) {
+        await pagina.waitForSelector(`.isla[data-unidad="${siguiente}"].abierta`);
+        await c.foto(`mapa-${siguiente}-abierta`);
+      }
+    }
 
     // Lo guardado.
     const datos = await c.leer();
     const perfil = datos.perfiles[datos.activo];
     let esperadas = 0;
-    for (const id of ['u01', 'u02']) {
+    for (const id of LISTAS) {
       for (const d of (await cargarLeccion(id)).diapositivas) {
         for (const ej of ejerciciosDe(d)) {
           const quiere = ej.id === EJERCICIO_CON_ERROR ? 2 : 3;
@@ -233,7 +249,9 @@ async function recorrer(tam) {
     await pagina.waitForSelector('[data-total-estrellas]');
     const total = Number(await pagina.locator('[data-total-estrellas]').innerText());
     c.verificar(total === esperadas, `tras recargar el mapa muestra ${total} estrellas y se esperaban ${esperadas}`);
-    c.verificar(await pagina.locator('.isla[data-unidad="u03"]').evaluate((e) => e.classList.contains('pronto')), 'u03 debería decir Pronto');
+    if (PRIMERA_PENDIENTE) {
+      c.verificar(await pagina.locator(`.isla[data-unidad="${PRIMERA_PENDIENTE}"]`).evaluate((e) => e.classList.contains('pronto')), `${PRIMERA_PENDIENTE} debería decir Pronto`);
+    }
     await c.foto('mapa-final');
   } catch (e) {
     c.fallos.push(`[${tam.nombre}] excepción: ${e.message.split('\n')[0]}`);

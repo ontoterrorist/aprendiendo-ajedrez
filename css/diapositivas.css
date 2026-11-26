@@ -14,12 +14,12 @@
 /* ---------- puntos de progreso: las prácticas son estrellas, el resto son píldoras ---------- */
 /* Barritas rellenas que se reparten el ancho (con 15 diapositivas y 3 botones al lado no hay sitio para bordes).
    La actual es más ancha y las prácticas son estrellas: no se depende solo del color. */
-.puntos { gap: 3px; }
-.punto { flex: 1 1 0; min-width: 5px; max-width: 18px; height: 8px; border-radius: 4px; background: #d3cde6; transition: flex-grow 0.2s, background 0.2s; }
+.puntos { gap: 2px; }
+.punto { flex: 1 1 0; min-width: 4px; max-width: 18px; height: 8px; border-radius: 4px; background: #d3cde6; transition: flex-grow 0.2s, background 0.2s; }
 .punto.hecho { background: var(--tinta-suave); }
 .punto.actual { flex-grow: 2.6; max-width: 30px; background: var(--naranja); }
 .punto.practica {
-  flex: 0 0 17px; max-width: none; height: 17px; border-radius: 0; background: #c9c3df;
+  flex: 0 1 17px; min-width: 7px; max-width: none; height: auto; aspect-ratio: 1; border-radius: 0; background: #c9c3df; /* se encoge si no cabe */
   clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }
 .punto.practica.hecho { background: var(--oro); }

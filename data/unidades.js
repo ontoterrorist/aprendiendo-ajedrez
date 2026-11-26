@@ -6,7 +6,7 @@
 export const UNIDADES = [
   { numero: 1, id: 'u01', titulo: 'El tablero', icono: 'tablero', accesorio: { id: 'gorra', nombre: 'Gorra de explorador' }, disponible: true },
   { numero: 2, id: 'u02', titulo: 'La torre', icono: 'wr', accesorio: { id: 'sombrero', nombre: 'Sombrero de copa' }, disponible: true },
-  { numero: 3, id: 'u03', titulo: 'El alfil', icono: 'wb', accesorio: { id: 'capa', nombre: 'Capa mágica' }, disponible: false },
+  { numero: 3, id: 'u03', titulo: 'El alfil', icono: 'wb', accesorio: { id: 'capa', nombre: 'Capa mágica' }, disponible: true },
   { numero: 4, id: 'u04', titulo: 'La dama', icono: 'wq', accesorio: { id: 'corona', nombre: 'Corona brillante' }, disponible: false },
   { numero: 5, id: 'u05', titulo: 'El rey', icono: 'wk', accesorio: { id: 'escudo', nombre: 'Escudo real' }, disponible: false },
   { numero: 6, id: 'u06', titulo: 'El caballo', icono: 'wn', accesorio: { id: 'casco', nombre: 'Casco de caballero' }, disponible: false },
