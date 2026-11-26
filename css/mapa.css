@@ -1,0 +1,40 @@
+/* Mapa de aventura: un camino con islas en zigzag. Cerrada = candado + borde punteado (no solo color). */
+.mapa { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0 10px 28px; touch-action: pan-y; }
+/* borde inferior difuso: se nota que el camino sigue y no parece un corte */
+.app[data-pantalla="mapa"] .escena { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
+.mapa-cabecera { display: flex; justify-content: center; padding: 4px 0 12px; position: sticky; top: 0; z-index: 3; }
+.mapa-estrellas { display: inline-flex; align-items: center; gap: 8px; padding: 4px 18px 4px 12px; border: 3px solid var(--tinta); border-radius: 28px; background: var(--papel); font-size: 1.4rem; color: var(--oro); box-shadow: var(--sombra); }
+.mapa-estrellas b { color: var(--tinta); }
+
+.camino { list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.camino-trazo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+.camino-trazo path { fill: none; stroke: #e2c47c; stroke-width: 8; stroke-linecap: round; stroke-dasharray: 0.1 17; }
+.isla-item { position: relative; z-index: 1; width: 150px; display: flex; flex-direction: column; align-items: center; gap: 4px; transform: translateX(var(--x, 0px)); }
+/* of-type: el <svg> del camino también es hijo de la lista y no debe contar */
+.isla-item:nth-of-type(4n + 1) { --x: -64px; }
+.isla-item:nth-of-type(4n + 3) { --x: 64px; }
+
+.isla { position: relative; width: 100px; height: 100px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 5px solid var(--naranja-osc); background: #fff; color: var(--tinta); box-shadow: var(--sombra); transition: transform 0.12s; }
+.isla:active { transform: translateY(3px); }
+.isla.abierta { background: #fff7e0; }
+.isla.cerrada, .isla.pronto { border-style: dashed; border-color: #9a92bd; background: #e9e5f5; color: #8c86a8; }
+.isla.actual { animation: anillo 1.6s ease-in-out infinite; }
+.isla-numero { position: absolute; top: -6px; left: -6px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--tinta); color: #fff; font-size: 1.05rem; font-weight: 900; }
+/* las etiquetas tapan el camino para que los puntos no atraviesen el texto */
+.isla-titulo, .isla-etiqueta, .isla-estrellas { background: var(--fondo); border-radius: 10px; padding: 0 6px; }
+.isla-titulo { font-size: 1.05rem; font-weight: 800; text-align: center; line-height: 1.2; }
+.isla-estrellas { display: flex; gap: 2px; }
+.isla-estrellas .llena { color: var(--oro); }
+.isla-estrellas .vacia { color: #c9c3df; }
+.isla-etiqueta { font-size: 0.95rem; color: var(--tinta-suave); }
+
+/* Celular apaisado: islas más chicas para que se vean varias a la vez */
+@media (min-aspect-ratio: 11/10) and (max-height: 480px) {
+  .camino { gap: 10px; }
+  .isla { width: 72px; height: 72px; border-width: 4px; }
+  .isla-icono svg { width: 38px; height: 38px; }
+  .isla-numero { width: 26px; height: 26px; font-size: 0.9rem; }
+  .isla-titulo { font-size: 0.95rem; }
+  .mapa-cabecera { padding-bottom: 6px; }
+}
+@keyframes anillo { 0%, 100% { box-shadow: var(--sombra), 0 0 0 0 rgba(255, 122, 61, 0.55); } 50% { box-shadow: var(--sombra), 0 0 0 14px rgba(255, 122, 61, 0); } }

@@ -1,0 +1,82 @@
+/* Cascarón: barra superior, escena, zona de Pipo y navegación.
+   Vertical por defecto; en pantallas apaisadas Pipo y los botones pasan a una columna lateral. */
+#app { height: 100%; }
+
+.app {
+  height: 100dvh;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "barra" "escena" "guia" "nav";
+  gap: 6px;
+  --tam-pipo: clamp(72px, 13dvh, 118px);
+}
+
+/* ---------- barra superior ---------- */
+.barra { grid-area: barra; display: flex; align-items: center; gap: 8px; padding: 8px 10px 0; min-height: 60px; }
+.barra-titulo { flex: 1; margin: 0; text-align: center; font-size: clamp(1.2rem, 4.5vw, 1.8rem); font-weight: 900; color: var(--naranja-osc); }
+.puntos { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.app[data-pantalla="mapa"] .puntos,
+.app[data-pantalla="mapa"] [aria-label="Ir al mapa"] { display: none; }
+.app[data-pantalla="mapa"] .barra { padding-left: 62px; } /* el título queda centrado aunque no haya botón de inicio */
+.app[data-pantalla="leccion"] .barra-titulo { display: none; }
+
+/* ---------- zona de Pipo ---------- */
+.guia { grid-area: guia; padding: 0 10px; min-width: 0; }
+.app[data-pantalla="mapa"] { --tam-pipo: clamp(68px, 10dvh, 84px); } /* en el mapa Pipo acompaña: del alto de su globo, no más */
+.app[data-diapositiva="portada"], .app[data-diapositiva="premio"] { --tam-pipo: clamp(96px, 19dvh, 170px); }
+
+/* ---------- navegación ---------- */
+.escena { grid-area: escena; position: relative; overflow: hidden; min-height: 0; }
+.nav { grid-area: nav; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 4px 10px 10px; }
+.app[data-pantalla="mapa"] .nav { display: none; }
+.boton-nav { min-height: 56px; white-space: nowrap; } /* "Al mapa" jamas se parte en dos lineas */
+.nav-centro { display: flex; justify-content: center; gap: 8px; min-width: 0; }
+.boton-principal[aria-disabled="true"] { background: #cfc8e6; border-color: #9a92bd; color: #5b5585; box-shadow: none; }
+.boton-principal.listo { animation: latido-boton 1.2s ease-in-out infinite; }
+@keyframes latido-boton { 50% { transform: scale(1.06); } }
+
+/* En pantallas angostas los botones secundarios se quedan solo con el ícono (llevan aria-label). */
+@media (max-width: 520px) {
+  .boton-nav:not(.boton-principal) .boton-texto, .boton-accion .boton-texto { display: none; }
+  .boton-nav:not(.boton-principal), .boton-accion { padding: 0; min-width: 52px; }
+}
+
+/* ---------- pantallas apaisadas: tablero a la izquierda, Pipo y botones a la derecha ---------- */
+@media (min-aspect-ratio: 11/10) {
+  .app {
+    grid-template-columns: minmax(0, 1fr) clamp(270px, 34vw, 420px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "barra barra" "escena guia" "escena nav";
+    column-gap: 12px;
+    --tam-pipo: clamp(80px, 24dvh, 160px);
+  }
+  .guia { overflow-y: auto; align-self: start; max-height: 100%; }
+  .guia .avatar { flex-direction: column; align-items: center; }
+  .guia .globo { width: 100%; flex: none; }
+  .guia .globo::before { left: 50%; top: -12px; margin-left: -9px; border-left-width: 3px; border-bottom-width: 0; border-top: 3px solid var(--tinta); transform: rotate(45deg); }
+  /* en la columna angosta: las acciones (pista, muéstrame) arriba y Atrás / Siguiente abajo, cada uno con su mitad */
+  .nav { display: flex; flex-wrap: wrap; padding-right: 10px; }
+  .nav-centro { order: -1; flex: 1 1 100%; }
+  .nav-centro:empty { display: none; }
+  .nav-centro .boton-accion { flex: 1; }
+  .nav > .boton-nav { flex: 1 1 0; padding-inline: 10px; gap: 6px; }
+  .guia .avatar-voz { right: -30px; bottom: 0; } /* Pipo queda sobre el globo: el altavoz no puede tocar la flecha del globo */
+  .app[data-pantalla="mapa"] { grid-template-areas: "barra barra" "escena guia" "escena guia"; }
+}
+/* columna estrecha (celular apaisado): las acciones se quedan solo con el ícono, que lleva aria-label */
+@media (min-aspect-ratio: 11/10) and (max-width: 900px) {
+  .boton-accion .boton-texto { display: none; }
+}
+@media (min-aspect-ratio: 11/10) and (max-height: 480px) {
+  .barra { min-height: 52px; padding-top: 4px; }
+  .boton-nav { min-height: 48px; }
+  .nav { gap: 6px; padding: 2px 10px 6px; }
+  /* Pipo y su globo tienen que caber sobre los botones: por eso aquí Pipo es más chico, incluso en portada y premio */
+  .app, .app[data-pantalla="mapa"], .app[data-diapositiva="portada"], .app[data-diapositiva="premio"] { --tam-pipo: clamp(52px, 17dvh, 90px); }
+  .guia .globo { font-size: 1.05rem; padding: 6px 12px; }
+  .guia .globo::before { top: -9px; }
+}

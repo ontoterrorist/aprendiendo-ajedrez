@@ -16,10 +16,12 @@ export class Avatar {
     this.svg = crearPipo();
     this.texto = h('p', { class: 'globo-texto', 'aria-live': 'polite' });
     this.acciones = h('div', { class: 'globo-acciones' });
-    this.botonVoz = h('button', { class: 'boton-icono boton-chico', type: 'button', 'aria-label': 'Escuchar otra vez', onClick: () => this.repetir() }, icono('altavoz', 22));
-    this.globo = h('div', { class: 'globo', hidden: true }, h('div', { class: 'globo-fila' }, this.texto, this.botonVoz), this.acciones);
+    // El altavoz es una insignia sobre Pipo: así el texto del globo aprovecha todo el ancho.
+    this.botonVoz = h('button', { class: 'boton-icono boton-chico avatar-voz', type: 'button', hidden: true, 'aria-label': 'Escuchar otra vez', onClick: () => this.repetir() }, icono('altavoz', 22));
+    this.globo = h('div', { class: 'globo', hidden: true }, this.texto, this.acciones);
     this.boton = h('button', { class: 'avatar-boton', type: 'button', 'aria-label': 'Pipo: tócame' }, this.svg);
-    this.el = h('div', { class: 'avatar' }, this.boton, this.globo);
+    // El altavoz va atado a la caja de Pipo (no al avatar entero): así queda en su esquina tanto con el globo al lado como debajo.
+    this.el = h('div', { class: 'avatar' }, h('div', { class: 'avatar-pipo' }, this.boton, this.botonVoz), this.globo);
 
     this.ultimoTexto = '';
     this.temaFrases = []; // lo que dice si lo tocan, relacionado con la diapositiva
@@ -51,6 +53,7 @@ export class Avatar {
     this.ultimoTexto = texto;
     this.texto.textContent = texto;
     this.globo.hidden = false;
+    this.botonVoz.hidden = false;
     this.globo.classList.remove('globo-aparece');
     void this.globo.offsetWidth;
     this.globo.classList.add('globo-aparece');

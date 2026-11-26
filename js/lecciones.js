@@ -6,6 +6,8 @@ export const ejerciciosDe = (diapositiva) =>
     : diapositiva.tipo === 'desafio' ? diapositiva.ejercicios
       : [];
 
+export const idsDeEjercicios = (leccion) => leccion.diapositivas.flatMap(ejerciciosDe).map((e) => e.id);
+
 /** Anota en cada ejercicio el número de unidad (algunas pistas dependen de ello). */
 export function preparar(leccion) {
   for (const d of leccion.diapositivas) for (const ej of ejerciciosDe(d)) ej.unidad = leccion.numero;

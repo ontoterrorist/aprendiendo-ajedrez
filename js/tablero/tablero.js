@@ -165,7 +165,8 @@ export class Tablero {
   }
 
   quitarMarcas(tipo) {
-    const sel = tipo ? `.marca-${tipo}` : '.marca:not(.marca-objetivo)';
+    // Sin tipo: borra todas las marcas menos las estrellas-meta de los ejercicios (data-meta).
+    const sel = tipo ? `.marca-${tipo}` : '.marca:not([data-meta])';
     this.capaMarcas.querySelectorAll(sel).forEach((m) => m.remove());
   }
 
@@ -182,6 +183,7 @@ export class Tablero {
     for (const sq of this.estrellasEn.keys()) this.quitarEstrella(sq, false);
     for (const sq of lista) {
       const m = crearMarca(sq, 'objetivo');
+      m.dataset.meta = '1';
       this.capaMarcas.append(m);
       this.estrellasEn.set(sq, m);
     }

@@ -1,6 +1,7 @@
 /* Pipo. El estado vive en data-estado del <svg>; aquí se anima cada parte. */
 .avatar { display: flex; align-items: center; gap: 10px; min-width: 0; position: relative; }
-.avatar-boton { flex: none; width: var(--tam-pipo, 104px); padding: 0; border: 0; background: none; touch-action: manipulation; border-radius: 24px; }
+.avatar-pipo { position: relative; flex: none; width: var(--tam-pipo, 104px); }
+.avatar-boton { display: block; width: 100%; padding: 0; border: 0; background: none; touch-action: manipulation; border-radius: 24px; }
 .pipo { width: 100%; height: auto; display: block; overflow: visible; --mx: 0; --my: 0; }
 
 /* colores */
@@ -101,7 +102,7 @@
   background: var(--papel);
   border: 3px solid var(--tinta);
   border-radius: var(--radio);
-  padding: 10px 12px 10px 16px;
+  padding: 10px 16px;
   box-shadow: var(--sombra);
   font-size: clamp(1.05rem, 0.9rem + 1.1vw, 1.5rem);
   line-height: 1.25;
@@ -118,8 +119,8 @@
   border-bottom: 3px solid var(--tinta);
   transform: rotate(45deg);
 }
-.globo-fila { display: flex; align-items: center; gap: 8px; }
-.globo-texto { flex: 1; margin: 0; overflow-wrap: anywhere; }
+.globo-texto { margin: 0; overflow-wrap: anywhere; }
+.avatar-voz { position: absolute; right: -6px; bottom: 0; z-index: 2; } /* dentro de la caja: no empuja el alto de la guia */
 .globo-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
 .globo-acciones:not(:empty) { margin-top: 8px; }
 .globo-aparece { animation: globoAparece 0.25s ease-out; }

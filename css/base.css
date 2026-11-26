@@ -82,6 +82,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .boton-icono.boton-chico { width: 48px; height: 48px; }
 .boton-icono:active { transform: translateY(3px); box-shadow: none; }
 .boton-icono[aria-pressed="true"] { background: var(--oro); }
+.boton-icono[aria-disabled="true"] { opacity: 0.55; box-shadow: none; } /* cerrado a propósito: sigue tocable para que Pipo explique */
 
 .tarjeta {
   background: var(--papel);
