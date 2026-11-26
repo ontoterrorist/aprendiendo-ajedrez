@@ -8,6 +8,7 @@ import { cuantosParaRepasar } from '../gamificacion/repaso.js';
 import { catalogoEjercicios } from '../lecciones.js';
 import { MAX_ESTRELLAS } from '../gamificacion/estrellas.js';
 import { TEXTOS } from '../textos/interfaz.js';
+import { TEXTOS_PERFILES } from '../textos/adultos.js';
 
 const ETIQUETA = { pronto: TEXTOS.islaPronto, cerrada: TEXTOS.islaCerrada };
 
@@ -36,8 +37,9 @@ function nodo(u, { estado, nota }, esActual, alElegir) {
 const irA = (ruta) => () => { location.hash = ruta; };
 
 /** Encabezado del mapa: estrellas, racha (suave: solo aparece si hay), repaso (solo si hay algo) y tesoros. */
-function cabecera({ total, racha, repasos }) {
+function cabecera({ total, racha, repasos, perfil }) {
   return h('div', { class: 'mapa-cabecera' },
+    h('button', { class: 'boton-icono', type: 'button', 'data-ir': 'perfiles', 'aria-label': TEXTOS_PERFILES.perfilAria(perfil.nombre), onClick: irA('#/perfiles') }, icono(perfil.avatar, 30)),
     h('span', { class: 'mapa-estrellas' }, icono('estrella', 28), h('b', { 'data-total-estrellas': '' }, String(total))),
     racha > 0 ? h('span', { class: 'mapa-racha', role: 'img', 'aria-label': TEXTOS.racha(racha), 'data-racha': String(racha) }, icono('fuego', 26), h('b', {}, String(racha))) : null,
     repasos > 0 ? h('button', { class: 'boton-icono boton-insignia', type: 'button', 'data-ir': 'repaso', 'aria-label': TEXTOS.repaso(repasos), onClick: irA('#/repaso') },
@@ -91,6 +93,7 @@ export async function mostrarMapa(app) {
     total,
     racha: rachaMostrada(almacen.perfil.racha, fechaLocal()),
     repasos: cuantosParaRepasar(almacen.perfil, catalogo),
+    perfil: almacen.perfil,
   });
   const trazo = s('svg', { class: 'camino-trazo', 'aria-hidden': 'true', preserveAspectRatio: 'none' });
   const lista = h('ol', { class: 'camino' }, trazo, items);

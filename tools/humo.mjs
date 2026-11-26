@@ -2,11 +2,13 @@
 // y comprueba que todo se guarda, que el candado y la puerta de los ejercicios funcionan y que la consola queda limpia.
 // Uso: node tools/humo.mjs [--solo=movil] [--capturas]
 //   --capturas  guarda una foto de cada diapositiva en capturas/humo-<tamaño>-<unidad>-<n>-<tipo>.png
+//   --perfiles  solo perfiles y zona de adultos, con un avance sembrado (rápido: unos segundos en vez de minutos)
 import { mkdir } from 'node:fs/promises';
 import { abrir } from './navegador.mjs';
 import { cargarLeccion, ejerciciosDe } from '../js/lecciones.js';
 import { UNIDADES } from '../data/unidades.js';
 import { comprobarRachaYRepaso, comprobarTesoros } from './humo-tesoros.mjs';
+import { comprobarPerfiles, comprobarAdultos } from './humo-adultos.mjs';
 
 // Se juegan todas las unidades listas, en orden: el humo crece solo con cada unidad nueva.
 const LISTAS = UNIDADES.filter((u) => u.disponible).map((u) => u.id);
@@ -15,6 +17,7 @@ const PRIMERA_PENDIENTE = UNIDADES.find((u) => !u.disponible)?.id;
 const CLAVE = 'de-peon-a-rey:v1';
 const CAPTURAR = process.argv.includes('--capturas');
 const SOLO = process.argv.find((a) => a.startsWith('--solo='))?.slice(7);
+const SOLO_PERFILES = process.argv.includes('--perfiles');
 const VISIBLE = '.diapositiva:not([class*="sale-"])';
 const EJERCICIO_CON_ERROR = 'u02-e1'; // se equivoca a propósito una vez: debe dar 2 estrellas y una pista
 const TAMANOS = [
@@ -221,6 +224,20 @@ class Humo {
   }
 }
 
+/** Un poco de avance (estrellas, un error y la racha) usando el propio Almacén de la app, para probar sin jugar todo. */
+async function sembrarAvance(pagina) {
+  await pagina.evaluate(async () => {
+    const { Almacen } = await import('./js/estado/almacen.js');
+    const a = new Almacen(localStorage);
+    for (const id of ['u01-e1', 'u01-e2', 'u01-e3']) a.guardarEjercicio(id, { estrellas: 3 });
+    a.registrarError('bloqueada');
+    a.registrarJuego();
+    a.marcarUnidadCompleta('u01');
+  });
+  await pagina.reload();
+  await pagina.waitForSelector('[data-total-estrellas]');
+}
+
 // ---------- el recorrido ----------
 async function recorrer(tam) {
   const { pagina, url, consola, cerrar } = await abrir({ ancho: tam.ancho, alto: tam.alto, tactil: tam.tactil, quieto: !!tam.quieto });
@@ -228,6 +245,14 @@ async function recorrer(tam) {
   try {
     await pagina.goto(`${url}/`);
     await pagina.waitForSelector('.isla.abierta');
+    if (SOLO_PERFILES) {
+      await sembrarAvance(pagina);
+      await comprobarPerfiles(c, pagina);
+      await comprobarAdultos(c, pagina);
+      c.fallos.push(...consola.map((l) => `[${tam.nombre}] consola: ${l}`));
+      await cerrar();
+      return c.fallos;
+    }
     await c.comprobarTactil('el mapa');
     await c.foto('mapa-inicial');
 
@@ -278,6 +303,8 @@ async function recorrer(tam) {
     // Gamificación: racha, repaso (el ejercicio con error deliberado vuelve) y tesoros.
     await comprobarRachaYRepaso(c, pagina, { idConError: EJERCICIO_CON_ERROR, idUnidadConError: EJERCICIO_CON_ERROR.slice(0, 3) });
     await comprobarTesoros(c, pagina, { accesoriosGanados: c.accesoriosGanados, ultimoAccesorio: c.ultimoAccesorio });
+    await comprobarPerfiles(c, pagina);
+    await comprobarAdultos(c, pagina);
   } catch (e) {
     c.fallos.push(`[${tam.nombre}] excepción: ${e.message.split('\n')[0]}`);
     await pagina.screenshot({ path: `capturas/humo-${tam.nombre}-fallo.png` }).catch(() => {});

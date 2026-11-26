@@ -26,7 +26,7 @@
 
 /* ---------- zona de Pipo ---------- */
 .guia { grid-area: guia; padding: 0 10px; min-width: 0; }
-.app[data-pantalla="mapa"], .app[data-pantalla="coleccion"] { --tam-pipo: clamp(68px, 10dvh, 84px); } /* en el mapa Pipo acompaña: del alto de su globo, no más */
+.app[data-pantalla="mapa"], .app[data-pantalla="coleccion"], .app[data-pantalla="perfiles"], .app[data-pantalla="adultos"] { --tam-pipo: clamp(68px, 10dvh, 84px); } /* en el mapa Pipo acompaña: del alto de su globo, no más */
 .app[data-diapositiva="portada"], .app[data-diapositiva="premio"] { --tam-pipo: clamp(96px, 19dvh, 170px); }
 
 /* ---------- navegación ---------- */
@@ -64,7 +64,7 @@
   .nav-centro:empty { display: none; }
   .nav-centro .boton-accion { flex: 1; }
   .nav > .boton-nav { flex: 1 1 0; padding-inline: 10px; gap: 6px; }
-  .app[data-pantalla="mapa"], .app[data-pantalla="coleccion"] { grid-template-areas: "barra barra" "escena guia" "escena guia"; }
+  .app[data-pantalla="mapa"], .app[data-pantalla="coleccion"], .app[data-pantalla="perfiles"], .app[data-pantalla="adultos"] { grid-template-areas: "barra barra" "escena guia" "escena guia"; }
 }
 /* columna estrecha (celular apaisado): las acciones se quedan solo con el ícono, que lleva aria-label */
 @media (min-aspect-ratio: 11/10) and (max-width: 900px) {
@@ -75,7 +75,7 @@
   .boton-nav { min-height: 48px; }
   .nav { gap: 6px; padding: 2px 10px 6px; }
   /* Pipo y su globo tienen que caber sobre los botones: por eso aquí Pipo es más chico, incluso en portada y premio */
-  .app, .app[data-pantalla="mapa"], .app[data-pantalla="coleccion"], .app[data-diapositiva="portada"], .app[data-diapositiva="premio"] { --tam-pipo: clamp(52px, 17dvh, 90px); }
+  .app, .app[data-pantalla="mapa"], .app[data-pantalla="coleccion"], .app[data-pantalla="perfiles"], .app[data-pantalla="adultos"], .app[data-diapositiva="portada"], .app[data-diapositiva="premio"] { --tam-pipo: clamp(52px, 17dvh, 90px); }
   .guia .globo { font-size: 1.05rem; padding: 6px 12px; }
   .guia .globo::before { top: -9px; }
 }

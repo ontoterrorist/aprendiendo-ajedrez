@@ -1,27 +1,11 @@
 // Guardado en localStorage. Todo queda en este dispositivo: cero cuentas, cero envíos.
-// La forma de los datos ya es "por perfil" para que los perfiles múltiples (fase 3) no obliguen a migrar.
+// Varios perfiles (hermanos o alumnos de una clase); los datos y su revisión viven en modelo.js.
 // Si localStorage no está disponible (modo privado), la app sigue funcionando en memoria.
 
 import { actualizarRacha, fechaLocal } from '../gamificacion/racha.js';
+import { MAX_PERFILES, datosIniciales, idLibre, leerRespaldo, perfilNuevo } from './modelo.js';
 
 const CLAVE = 'de-peon-a-rey:v1';
-
-export const AJUSTES_INICIALES = {
-  sonido: true,
-  musica: false, // la música empieza apagada
-  silencio: false, // el botón de silencio siempre visible: apaga efectos y música
-  animaciones: true,
-  coordenadas: true,
-  profesor: false, // desbloquear todo (zona de adultos)
-};
-
-const perfilNuevo = (id, nombre) => ({
-  id, nombre, avatar: 'pipo', ejercicios: {}, errores: {}, unidadesCompletas: [],
-  racha: null, // { actual, mejor, ultimoDia }
-  accesorio: null, // el que Pipo lleva puesto
-  medallas: [], // ids de las medallas ganadas
-  repasos: 0, // repasos con Pipo terminados
-});
 
 export class Almacen {
   /** @param {{getItem:Function,setItem:Function}|null} storage */
@@ -34,16 +18,11 @@ export class Almacen {
     try {
       const crudo = this.storage?.getItem(CLAVE);
       if (crudo) {
-        const d = JSON.parse(crudo);
-        if (d && d.version === 1 && d.perfiles && d.perfiles[d.activo]) {
-          d.ajustes = { ...AJUSTES_INICIALES, ...d.ajustes };
-          // Un perfil guardado antes de que existieran campos nuevos los recibe con su valor inicial.
-          for (const [id, p] of Object.entries(d.perfiles)) d.perfiles[id] = { ...perfilNuevo(id, p.nombre), ...p };
-          return d;
-        }
+        const r = leerRespaldo(crudo); // un perfil de antes recibe los campos nuevos con su valor inicial
+        if (r.ok) return r.datos;
       }
     } catch { /* datos dañados: se empieza de cero sin romper nada */ }
-    return { version: 1, activo: 'p1', perfiles: { p1: perfilNuevo('p1', 'Peque') }, ajustes: { ...AJUSTES_INICIALES } };
+    return datosIniciales();
   }
 
   #guardar() {
@@ -52,6 +31,55 @@ export class Almacen {
 
   get ajustes() { return this.datos.ajustes; }
   get perfil() { return this.datos.perfiles[this.datos.activo]; }
+  get perfiles() { return Object.values(this.datos.perfiles); }
+
+  /** Crea un perfil, lo deja activo y devuelve su id (o null si ya hay el máximo). */
+  crearPerfil(nombre, avatar) {
+    if (this.perfiles.length >= MAX_PERFILES) return null;
+    const id = idLibre(this.datos.perfiles);
+    this.datos.perfiles[id] = perfilNuevo(id, nombre, avatar);
+    this.datos.activo = id;
+    this.#guardar();
+    return id;
+  }
+
+  cambiarPerfil(id) {
+    if (!this.datos.perfiles[id]) return false;
+    this.datos.activo = id;
+    this.#guardar();
+    return true;
+  }
+
+  /** Borra un perfil. El último no se puede borrar: siempre hay alguien jugando. */
+  eliminarPerfil(id) {
+    if (!this.datos.perfiles[id] || this.perfiles.length <= 1) return false;
+    delete this.datos.perfiles[id];
+    if (this.datos.activo === id) this.datos.activo = Object.keys(this.datos.perfiles)[0];
+    this.#guardar();
+    return true;
+  }
+
+  /** Deja el perfil como nuevo (conserva su nombre y su ficha). */
+  reiniciarPerfil(id = this.datos.activo) {
+    const p = this.datos.perfiles[id];
+    if (!p) return false;
+    this.datos.perfiles[id] = perfilNuevo(id, p.nombre, p.avatar);
+    this.#guardar();
+    return true;
+  }
+
+  /** Todo el avance en un texto, para guardarlo como archivo. */
+  exportar() { return JSON.stringify(this.datos, null, 2); }
+
+  /** Reemplaza todo con el contenido de un archivo exportado. Si el archivo no sirve, no cambia nada. */
+  importar(texto) {
+    const r = leerRespaldo(texto);
+    if (r.ok) {
+      this.datos = r.datos;
+      this.#guardar();
+    }
+    return r;
+  }
 
   cambiarAjuste(clave, valor) {
     this.datos.ajustes[clave] = valor;

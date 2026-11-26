@@ -17,7 +17,8 @@ export async function abrir({ ancho = 390, alto = 800, tactil = true, escala = 1
   const consola = [];
   pagina.on('console', (m) => { if (['error', 'warning'].includes(m.type())) consola.push(`${m.type()}: ${m.text()}`); });
   pagina.on('pageerror', (e) => consola.push(`pageerror: ${e.message}`));
-  pagina.on('requestfailed', (r) => consola.push(`requestfailed: ${r.url()}`));
+  // Solo importa lo que pide la app: un antivirus del equipo de pruebas puede inyectar peticiones ajenas.
+  pagina.on('requestfailed', (r) => { if (r.url().startsWith(url)) consola.push(`requestfailed: ${r.url()}`); });
   pagina.on('response', (r) => { if (r.status() >= 400) consola.push(`http ${r.status()}: ${r.url()}`); });
   const cerrar = async () => { await navegador.close(); servidor.close(); };
   return { pagina, contexto, url, consola, cerrar };

@@ -7,6 +7,8 @@ import { crearShell } from './ui/shell.js';
 import { mostrarMapa } from './pantallas/mapa.js';
 import { mostrarLeccion, mostrarRepaso } from './pantallas/leccion.js';
 import { mostrarColeccion } from './pantallas/coleccion.js';
+import { mostrarPerfiles } from './pantallas/perfiles.js';
+import { mostrarAdultos } from './pantallas/adultos.js';
 
 const almacen = new Almacen();
 const sonido = new Sonido(() => almacen.ajustes);
@@ -33,6 +35,8 @@ document.addEventListener('keydown', despertarAudio, { capture: true });
 /** Abre la pantalla que pide la dirección. Si la lección no existe o no está lista, vuelve al mapa. */
 async function abrirPantalla() {
   if (location.hash === '#/coleccion') return mostrarColeccion(app);
+  if (location.hash === '#/perfiles') return mostrarPerfiles(app);
+  if (location.hash === '#/adultos') return mostrarAdultos(app);
   if (location.hash === '#/repaso') {
     const repaso = await mostrarRepaso(app);
     if (!repaso) irAlMapa();

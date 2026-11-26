@@ -70,13 +70,15 @@ export async function comprobarTesoros(c, pagina, { accesoriosGanados, ultimoAcc
   await c.pulsar(`.tesoro[data-accesorio="${elegido}"]`);
   c.verificar((await pagina.locator(`.tesoro[data-accesorio="${elegido}"]`).getAttribute('aria-pressed')) === 'true', 'el accesorio elegido no quedó marcado');
   c.verificar((await c.contar(`.avatar .accesorio-${elegido}`)) >= 1, `Pipo no se puso ${elegido}`);
+  const piezasDelAccesorio = await c.contar('.avatar .accesorio'); // lo que mide un accesorio puesto, para comparar después
   await c.foto('tesoros-puesto');
 
   // Quitarlo y volver a ponerlo: nunca se acumulan dos.
   await c.pulsar('.tesoro[data-accesorio="ninguno"]');
   c.verificar((await c.contar('.avatar .accesorio')) === 0, 'Pipo siguió con accesorio después de elegir "Sin nada"');
   await c.pulsar(`.tesoro[data-accesorio="${elegido}"]`);
-  c.verificar((await c.contar('.avatar .accesorio')) <= 2, 'se acumularon accesorios en Pipo'); // detrás + delante del mismo accesorio
+  const ahora = await c.contar('.avatar .accesorio');
+  c.verificar(ahora === piezasDelAccesorio, `se acumularon accesorios en Pipo: ${ahora} partes y eran ${piezasDelAccesorio}`);
 
   // Sobrevive a recargar la página.
   await pagina.reload();
