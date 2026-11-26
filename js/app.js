@@ -5,13 +5,15 @@ import { Avatar } from './avatar/avatar.js';
 import { instalarPiezas } from './tablero/piezas.js';
 import { crearShell } from './ui/shell.js';
 import { mostrarMapa } from './pantallas/mapa.js';
-import { mostrarLeccion } from './pantallas/leccion.js';
+import { mostrarLeccion, mostrarRepaso } from './pantallas/leccion.js';
+import { mostrarColeccion } from './pantallas/coleccion.js';
 
 const almacen = new Almacen();
 const sonido = new Sonido(() => almacen.ajustes);
 instalarPiezas();
 
 const avatar = new Avatar({ sonido });
+avatar.ponerAccesorio(almacen.perfil.accesorio); // Pipo recuerda lo que llevaba puesto
 const ayudaPorDefecto = () => avatar.decirDeBanco('animando');
 avatar.onAyuda = ayudaPorDefecto;
 
@@ -30,6 +32,12 @@ document.addEventListener('keydown', despertarAudio, { capture: true });
 
 /** Abre la pantalla que pide la dirección. Si la lección no existe o no está lista, vuelve al mapa. */
 async function abrirPantalla() {
+  if (location.hash === '#/coleccion') return mostrarColeccion(app);
+  if (location.hash === '#/repaso') {
+    const repaso = await mostrarRepaso(app);
+    if (!repaso) irAlMapa();
+    return repaso;
+  }
   const pedida = location.hash.match(/^#\/leccion\/(u\d\d)$/);
   if (!pedida) return mostrarMapa(app);
   const leccion = await mostrarLeccion(app, pedida[1]);

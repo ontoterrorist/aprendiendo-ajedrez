@@ -6,6 +6,7 @@ import { mkdir } from 'node:fs/promises';
 import { abrir } from './navegador.mjs';
 import { cargarLeccion, ejerciciosDe } from '../js/lecciones.js';
 import { UNIDADES } from '../data/unidades.js';
+import { comprobarRachaYRepaso, comprobarTesoros } from './humo-tesoros.mjs';
 
 // Se juegan todas las unidades listas, en orden: el humo crece solo con cada unidad nueva.
 const LISTAS = UNIDADES.filter((u) => u.disponible).map((u) => u.id);
@@ -26,7 +27,7 @@ const TAMANOS = [
 // ---------- ayudantes ----------
 class Humo {
   constructor(tam, pagina) {
-    Object.assign(this, { tam, pagina, fallos: [], fotos: 0 });
+    Object.assign(this, { tam, pagina, fallos: [], fotos: 0, ultimoAccesorio: null, accesoriosGanados: 0 });
   }
 
   verificar(condicion, mensaje) {
@@ -62,12 +63,23 @@ class Humo {
     this.verificar(!chicos.length, `botones menores de 48 px en ${donde}: ${chicos.join(', ')}`);
     const montados = await this.pagina.evaluate(() => {
       const caja = (e) => e.getBoundingClientRect();
+      // Lo que de verdad se ve: un botón dentro de una lista con scroll queda recortado por ella.
+      const visible = (b) => {
+        let r = caja(b);
+        for (let p = b.parentElement; p; p = p.parentElement) {
+          const o = getComputedStyle(p).overflowY;
+          if (o !== 'auto' && o !== 'scroll') continue;
+          const c = caja(p);
+          r = { left: Math.max(r.left, c.left), right: Math.min(r.right, c.right), top: Math.max(r.top, c.top), bottom: Math.min(r.bottom, c.bottom) };
+        }
+        return r;
+      };
       const choca = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2;
       const nombre = (b) => b.getAttribute('aria-label') || b.textContent.trim() || b.className;
       const botones = [...document.querySelectorAll('button')].filter((b) => b.offsetParent !== null && !b.closest('.sale-izq, .sale-der'));
       const fallos = [];
       botones.forEach((a, i) => botones.slice(i + 1).forEach((b) => {
-        if (choca(caja(a), caja(b))) fallos.push(`${nombre(a)} con ${nombre(b)}`);
+        if (choca(visible(a), visible(b))) fallos.push(`${nombre(a)} con ${nombre(b)}`);
       }));
       // La barra de progreso tiene que caber entera en su caja (con 14 o más diapositivas se desbordaba por los dos lados).
       const barra = document.querySelector('.puntos');
@@ -173,7 +185,7 @@ class Humo {
       if (d.tipo === 'portada' && this.tam.gesto === 'deslizar') await this.deslizar();
       else if (d.tipo === 'explicacion') for (let k = 0; k < d.pasos.length; k++) await this.avanzar();
       else if (d.tipo === 'tuTurno' || d.tipo === 'desafio') await this.practica(d);
-      else if (d.tipo === 'premio') await this.premio();
+      else if (d.tipo === 'premio') await this.premio(id);
       else await this.avanzar();
     }
     await this.pagina.waitForFunction(() => location.hash === '#/');
@@ -189,13 +201,22 @@ class Humo {
     }
   }
 
-  async premio() {
+  async premio(idUnidad) {
+    // Cada unidad es nueva para este perfil: el premio trae un accesorio que se puede probar en Pipo.
+    await this.pagina.waitForSelector(`${VISIBLE} .premio-accesorio`, { timeout: 5000 });
+    await this.pagina.waitForTimeout(900); // que termine la transición: medir en pleno movimiento da choques falsos
+    await this.comprobarTactil(`el premio de ${idUnidad}`);
+    const acc = await this.pagina.locator(`${VISIBLE} .premio-accesorio`).getAttribute('data-accesorio');
+    await this.pulsar(`${VISIBLE} .premio-accesorio button`);
+    this.verificar((await this.contar(`.avatar .accesorio-${acc}`)) >= 1, `${idUnidad}: Pipo no se puso ${acc} al tocar "Ponérselo"`);
+    this.ultimoAccesorio = acc;
+    this.accesoriosGanados++;
     this.verificar((await this.contar(`${VISIBLE} .premio-estrella.ganada`)) >= 1, 'el premio no muestra ninguna estrella ganada');
     if (!this.tam.quieto) { // con movimiento reducido el confeti se oculta a propósito
       const color = await this.pagina.locator(`${VISIBLE} .confeti`).first().evaluate((e) => getComputedStyle(e).backgroundColor);
       this.verificar(color !== 'rgba(0, 0, 0, 0)', 'el confeti del premio es transparente (variables CSS sin asignar)');
     }
-    await this.foto('premio-celebracion');
+    await this.foto(`premio-${idUnidad}`);
     await this.avanzar(); // "Al mapa"
   }
 }
@@ -253,6 +274,10 @@ async function recorrer(tam) {
       c.verificar(await pagina.locator(`.isla[data-unidad="${PRIMERA_PENDIENTE}"]`).evaluate((e) => e.classList.contains('pronto')), `${PRIMERA_PENDIENTE} debería decir Pronto`);
     }
     await c.foto('mapa-final');
+
+    // Gamificación: racha, repaso (el ejercicio con error deliberado vuelve) y tesoros.
+    await comprobarRachaYRepaso(c, pagina, { idConError: EJERCICIO_CON_ERROR, idUnidadConError: EJERCICIO_CON_ERROR.slice(0, 3) });
+    await comprobarTesoros(c, pagina, { accesoriosGanados: c.accesoriosGanados, ultimoAccesorio: c.ultimoAccesorio });
   } catch (e) {
     c.fallos.push(`[${tam.nombre}] excepción: ${e.message.split('\n')[0]}`);
     await pagina.screenshot({ path: `capturas/humo-${tam.nombre}-fallo.png` }).catch(() => {});

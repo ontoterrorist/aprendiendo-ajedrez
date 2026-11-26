@@ -4,11 +4,12 @@ import { esCasilla, leerFen } from '../js/reglas/casillas.js';
 import { expandir } from '../js/reglas/selectores.js';
 import { casillasAceptadas, jugadasQueCumplen, minimoRecoge } from '../js/reglas/objetivos.js';
 import { TIPOS_ERROR } from '../js/reglas/diagnostico.js';
+import { efectosDeMover } from '../js/reglas/movimiento-libre.js';
 import { ejerciciosDe } from '../js/lecciones.js';
 
 const OBJETIVOS = ['llega', 'captura', 'mate1', 'corona', 'salJaque', 'recoge', 'toca'];
 const ACCIONES = ['marcar', 'flecha', 'mover', 'limpiar', 'reiniciar', 'coordenadas'];
-const TIPOS_MARCA = ['luz', 'sol', 'luna', 'x', 'objetivo', 'pista', 'zona'];
+const TIPOS_MARCA = ['luz', 'sol', 'luna', 'x', 'objetivo', 'pista', 'zona', 'v1', 'v3', 'v5', 'v9'];
 const MAX_TEXTO = 110;
 
 const conjunto = (a) => new Set(a);
@@ -116,7 +117,13 @@ function validarPasos(d, idx) {
         if (clave === 'mover') {
           const [de, a2] = a.mover;
           if (!piezas.has(de)) mal(`paso ${i + 1}: no hay pieza en ${de} para mover`);
-          else { piezas.set(a2, piezas.get(de)); piezas.delete(de); }
+          else {
+            const { capturadaEn, enroque } = efectosDeMover(piezas, de, a2); // igual que el animador
+            if (capturadaEn) piezas.delete(capturadaEn);
+            piezas.set(a2, piezas.get(de));
+            piezas.delete(de);
+            if (enroque) { piezas.set(enroque.to, piezas.get(enroque.from)); piezas.delete(enroque.from); }
+          }
         }
         if (clave === 'reiniciar') piezas = new Map(inicial);
       } catch (e) { mal(`paso ${i + 1}: ${e.message}`); }

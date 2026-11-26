@@ -51,6 +51,9 @@
 .m-signo { font: 900 40px var(--fuente); fill: var(--rojo); }
 .m-estrella { fill: var(--oro); stroke: var(--oro-osc); stroke-width: 5; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; animation: brillar 1.6s ease-in-out infinite; }
 
+.m-valor { fill: #fff; stroke: var(--tinta); stroke-width: 5; }
+.m-valor-n { font: 900 30px var(--fuente); fill: var(--tinta); text-anchor: middle; dominant-baseline: central; }
+
 .flecha line { stroke: rgba(235, 108, 0, 0.88); stroke-width: 16; stroke-linecap: round; }
 .flecha polygon { fill: rgba(235, 108, 0, 0.88); }
 

@@ -1,0 +1,44 @@
+/* Tesoros (accesorios y medallas), racha y repaso en el mapa, y lo nuevo que muestra el premio.
+   Todo lo cerrado usa candado y borde punteado: nunca depende solo del color. */
+
+/* ---------- encabezado del mapa ---------- */
+.mapa-cabecera { align-items: center; flex-wrap: wrap; gap: 8px; }
+.mapa-racha { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 2px 14px 2px 10px; border: 3px solid var(--tinta); border-radius: 28px; background: var(--papel); color: var(--naranja); font-size: 1.3rem; box-shadow: var(--sombra); }
+.mapa-racha b { color: var(--tinta); }
+.boton-insignia { position: relative; }
+.insignia { position: absolute; top: -6px; right: -6px; min-width: 24px; height: 24px; padding: 0 5px; display: grid; place-items: center; border-radius: 12px; background: var(--rojo); color: #fff; border: 2px solid var(--tinta); font-size: 0.85rem; font-weight: 900; }
+
+/* ---------- pantalla de tesoros ---------- */
+.app[data-pantalla="coleccion"] .puntos { display: none; }
+.app[data-pantalla="coleccion"] .nav { display: none; }
+.tesoros { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 4px 12px 28px; touch-action: pan-y; }
+.tesoros-titulo { margin: 8px 0; font-size: 1.4rem; font-weight: 900; color: var(--naranja-osc); }
+.rejilla-tesoros { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 12px; padding-top: 6px; }
+.tesoro { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-height: 124px; padding: 8px 6px; border: 3px solid var(--tinta); border-radius: 18px; background: var(--papel); box-shadow: var(--sombra); }
+.tesoro:active { transform: translateY(3px); }
+.tesoro .pipo.mini { width: 72px; }
+.tesoro-nombre { font-size: 0.85rem; font-weight: 800; line-height: 1.15; text-align: center; }
+.tesoro.puesto { background: #fff7e0; border-color: var(--naranja-osc); box-shadow: 0 0 0 4px rgba(255, 122, 61, 0.35), var(--sombra); }
+.tesoro-puesto { display: none; position: absolute; top: -9px; right: -9px; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: var(--verde); color: #fff; border: 3px solid var(--tinta); }
+.tesoro.puesto .tesoro-puesto { display: grid; }
+.tesoro.cerrado, .tesoro.cerrada { border-style: dashed; border-color: #9a92bd; background: #e9e5f5; color: #8c86a8; box-shadow: none; }
+.tesoro-candado { display: grid; place-items: center; height: 86px; }
+.medalla-disco { display: grid; place-items: center; width: 64px; height: 64px; margin-top: 4px; border-radius: 50%; background: var(--oro); color: var(--tinta); border: 3px solid var(--oro-osc); }
+.medalla-tarjeta.cerrada .medalla-disco { background: #d8d2ea; border-color: #9a92bd; color: #8c86a8; }
+
+/* Pipo chiquito de las tarjetas: quieto, sin balanceo ni parpadeo (son 16 a la vez) */
+.pipo.mini, .pipo.mini * { animation: none !important; }
+
+/* ---------- premio: medallas nuevas y accesorio ---------- */
+.premio { overflow-x: hidden; overflow-y: auto; justify-content: safe center; }
+.premio-extras { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 100%; }
+.premio-extras:empty { display: none; }
+.premio-medallas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.chip-medalla { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; border: 3px solid var(--oro-osc); border-radius: 24px; background: #fff7e0; font-size: 0.95rem; }
+.premio-accesorio { display: flex; align-items: center; gap: 10px; padding: 4px 14px 4px 10px; border: 3px solid var(--tinta); border-radius: 20px; background: var(--papel); box-shadow: var(--sombra); }
+.premio-accesorio .pipo.mini { width: 56px; flex: none; }
+.premio-accesorio-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; font-size: 0.95rem; }
+/* con novedades, la medalla grande se achica para que todo quepa sin cortar nada */
+.premio.con-extras .medalla > svg { width: clamp(64px, 12dvh, 96px); }
+.premio.con-extras .premio-estrella svg { width: clamp(40px, 8dvh, 56px); }
+.premio.con-extras .premio-titulo { font-size: clamp(1.6rem, 6vw, 2.4rem); }

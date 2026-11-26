@@ -45,7 +45,8 @@ export class SesionEjercicio {
     t.onSeleccion = (sq) => this.#alSeleccionar(sq);
     t.onIntento = (from, to) => this.#intentar(from, to);
     t.onToque = (sq) => this.#alToque(sq);
-    this.avatar.decir(this.ej.enunciado, { estado: 'atento' });
+    // El enunciado ya se ve en la consigna: Pipo espera atento y habla solo cuando hace falta.
+    this.avatar.callar({ estado: 'atento' });
     this.#armarInactividad();
   }
 

@@ -25,7 +25,18 @@ function sol() {
 const luna = () =>
   s('path', { class: 'm-icono m-luna', d: 'M60 24A28 28 0 1 0 76 62A22 22 0 0 1 60 24Z' });
 
+// Insignia con el valor de una pieza, en la esquina de la casilla (el número es la pista, no el color).
+const VALORES = [1, 3, 5, 9];
+const insignia = (n) => () => [
+  s('circle', { class: 'm-valor', cx: 76, cy: 24, r: 21 }),
+  s('text', { class: 'm-valor-n', x: 76, y: 25 }, String(n)),
+];
+
+/** Las insignias de valor se dibujan encima de las piezas; el resto, debajo. */
+export const esInsignia = (tipo) => /^v\d$/.test(tipo);
+
 const FORMAS = {
+  ...Object.fromEntries(VALORES.map((n) => [`v${n}`, insignia(n)])),
   luz: () => [s('rect', { class: 'm-luz', x: 5, y: 5, width: 90, height: 90, rx: 16 })],
   sol: () => [...FORMAS.luz(), sol()],
   luna: () => [...FORMAS.luz(), luna()],

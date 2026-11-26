@@ -2,6 +2,7 @@
 import { h, esperar } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { crearPipo, CENTRO_OJOS } from './pipo-svg.js';
+import { vestir } from './vestuario.js';
 import { elegir } from '../textos/frases.js';
 
 // Estados que vuelven solos al reposo, y cuánto duran (ms).
@@ -23,6 +24,7 @@ export class Avatar {
     this.el = h('div', { class: 'avatar' }, this.boton, this.globo);
 
     this.ultimoTexto = '';
+    this.accesorio = null;
     this.temaFrases = []; // lo que dice si lo tocan, relacionado con la diapositiva
     this.onAyuda = () => {}; // presión larga
     this.temporizadorEstado = null;
@@ -43,6 +45,12 @@ export class Avatar {
 
   get estadoActual() { return this.svg.getAttribute('data-estado'); }
 
+  /** Pipo se pone (o se quita, con null) un accesorio. */
+  ponerAccesorio(id) {
+    this.accesorio = id;
+    vestir(this.svg, id);
+  }
+
   // ---------- hablar ----------
   /**
    * Muestra el texto en el globo. La promesa se cumple cuando un niño ya tuvo tiempo de leerlo:
@@ -58,6 +66,15 @@ export class Avatar {
     this.#ponerAcciones(acciones);
     if (estado) this.estado(estado);
     return esperar(TIEMPO_BASE_LECTURA + texto.length * MS_POR_LETRA);
+  }
+
+  /** Esconde el globo (por ejemplo al empezar un ejercicio, cuando el enunciado ya está en pantalla). */
+  callar({ estado = null } = {}) {
+    this.ultimoTexto = '';
+    this.texto.textContent = '';
+    this.globo.hidden = true;
+    this.#ponerAcciones([]);
+    if (estado) this.estado(estado);
   }
 
   /** Dice una frase al azar de un banco y pone el estado con el mismo nombre. */

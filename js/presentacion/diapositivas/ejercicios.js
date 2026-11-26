@@ -33,6 +33,7 @@ export function crearEjercicios(slide, ctx) {
   function alResolver(res) {
     ctx.resueltos.set(res.id, res);
     ctx.almacen.guardarEjercicio(res.id, res);
+    ctx.almacen.registrarJuego(); // racha diaria: jugar un día ya cuenta
     pintarEstrellas(res.estrellas);
     const pip = pips[lista.findIndex((e) => e.id === res.id)];
     if (pip) {

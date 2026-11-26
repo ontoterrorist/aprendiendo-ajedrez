@@ -5,6 +5,7 @@
 import { esperar } from '../ui/dom.js';
 import { expandir } from '../reglas/selectores.js';
 import { crearPosicion } from '../reglas/posicion.js';
+import { efectosDeMover } from '../reglas/movimiento-libre.js';
 
 export class Animador {
   /**
@@ -74,13 +75,19 @@ export class Animador {
   async #mover(from, to, rapido) {
     const pieza = this.piezas.get(from);
     if (!pieza) return;
-    const captured = this.piezas.get(to) ?? null;
+    const { capturadaEn, enroque } = efectosDeMover(this.piezas, from, to); // enroque y al paso arrastran a otra pieza
+    const captured = capturadaEn ? this.piezas.get(capturadaEn) : null;
     this.piezas.delete(from);
+    if (capturadaEn) this.piezas.delete(capturadaEn);
     this.piezas.set(to, pieza);
+    if (enroque) {
+      this.piezas.set(enroque.to, this.piezas.get(enroque.from));
+      this.piezas.delete(enroque.from);
+    }
     if (!rapido) this.sonido.reproducir(captured ? 'capturar' : 'mover');
     const animarAntes = this.t.animar;
     if (rapido) this.t.animar = false; // reconstruir el estado al retroceder: sin esperas
-    await this.t.aplicar({ from, to, piece: pieza, captured, promotion: null, capturadaEn: captured ? to : null });
+    await this.t.aplicar({ from, to, piece: pieza, captured, promotion: null, capturadaEn, enroque });
     this.t.animar = animarAntes;
     if (!rapido && this.animar) await esperar(250);
   }

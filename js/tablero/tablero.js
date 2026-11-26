@@ -2,7 +2,7 @@
 // Quien lo usa (la sesión de ejercicio o la explicación) decide qué es legal.
 import { h, s, esperar } from '../ui/dom.js';
 import { COLUMNAS, TODAS, esOscura } from '../reglas/casillas.js';
-import { CASILLA, posicion, crearMarca, crearFlecha, crearEfecto } from './marcas.js';
+import { CASILLA, posicion, crearMarca, crearFlecha, crearEfecto, esInsignia } from './marcas.js';
 import { usoDePieza } from './piezas.js';
 import { conectarInteraccion } from './interaccion.js';
 
@@ -161,13 +161,14 @@ export class Tablero {
 
   // ---------- marcas ----------
   marcar(squares, tipo) {
-    for (const sq of [].concat(squares)) this.capaMarcas.append(crearMarca(sq, tipo));
+    const capa = esInsignia(tipo) ? this.capaEfectos : this.capaMarcas;
+    for (const sq of [].concat(squares)) capa.append(crearMarca(sq, tipo));
   }
 
   quitarMarcas(tipo) {
     // Sin tipo: borra todas las marcas menos las estrellas-meta de los ejercicios (data-meta).
     const sel = tipo ? `.marca-${tipo}` : '.marca:not([data-meta])';
-    this.capaMarcas.querySelectorAll(sel).forEach((m) => m.remove());
+    for (const capa of [this.capaMarcas, this.capaEfectos]) capa.querySelectorAll(sel).forEach((m) => m.remove());
   }
 
   flecha(desde, hasta) {

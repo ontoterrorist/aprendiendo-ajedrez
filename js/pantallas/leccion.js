@@ -1,12 +1,15 @@
-// Pantalla de una lección: arma el mazo de diapositivas de la unidad.
+// Pantalla de una lección: arma el mazo de diapositivas de la unidad (o del Repaso con Pipo).
 import { Mazo } from '../presentacion/mazo.js';
 import { crearPortada } from '../presentacion/diapositivas/portada.js';
 import { crearExplicacion } from '../presentacion/diapositivas/explicacion.js';
 import { crearEjercicios } from '../presentacion/diapositivas/ejercicios.js';
 import { crearPremio } from '../presentacion/diapositivas/premio.js';
-import { cargarLeccion } from '../lecciones.js';
+import { cargarLeccion, catalogoEjercicios } from '../lecciones.js';
 import { unidadPorId } from '../../data/unidades.js';
 import { estadoUnidades } from '../gamificacion/progreso.js';
+import { medallasNuevas } from '../gamificacion/medallas.js';
+import { accesorioDeUnidad } from '../gamificacion/coleccion.js';
+import { ejerciciosParaRepasar, leccionDeRepaso } from '../gamificacion/repaso.js';
 import { TEXTOS } from '../textos/interfaz.js';
 
 const AVISO_DE = { cerrada: TEXTOS.unidadCerrada };
@@ -19,28 +22,63 @@ const FABRICAS = {
   premio: crearPremio,
 };
 
+const META_REPASO = { id: 'repaso', numero: 0, titulo: 'Repaso con Pipo', icono: 'repetir' };
+
 /**
  * @returns {Promise<{destruir:Function}|null>} null si la unidad no existe, está cerrada o aún no está lista.
  * En ese caso deja en app.aviso lo que Pipo dirá en el mapa (así escribir la dirección a mano no salta el candado).
  */
 export async function mostrarLeccion(app, id) {
-  const { shell, almacen, avatar, sonido } = app;
-  const estado = (await estadoUnidades(almacen)).get(id)?.estado;
+  const estado = (await estadoUnidades(app.almacen)).get(id)?.estado;
   if (estado !== 'abierta') {
     app.aviso = AVISO_DE[estado] ?? TEXTOS.unidadProximamente;
     return null;
   }
-  const leccion = await cargarLeccion(id);
+  const meta = unidadPorId(id);
+  const { almacen } = app;
+  return montarMazo(app, await cargarLeccion(id), meta, (catalogo) => {
+    const primeraVez = !almacen.unidadCompleta(meta.id);
+    almacen.marcarUnidadCompleta(meta.id);
+    return { primeraVez, accesorio: primeraVez ? accesorioDeUnidad(meta.id) : null, medallas: ganarMedallas(almacen, catalogo) };
+  });
+}
+
+/** Repaso con Pipo: los ejercicios que quedaron difíciles. Si no hay ninguno, vuelve al mapa con un aviso amable. */
+export async function mostrarRepaso(app) {
+  const catalogo = await catalogoEjercicios();
+  const lista = ejerciciosParaRepasar(app.almacen.perfil, catalogo);
+  if (!lista.length) {
+    app.aviso = TEXTOS.repasoVacio;
+    return null;
+  }
+  return montarMazo(app, leccionDeRepaso(lista), META_REPASO, (cat) => {
+    app.almacen.registrarRepaso();
+    return { primeraVez: false, accesorio: null, medallas: ganarMedallas(app.almacen, cat) };
+  });
+}
+
+/** Anota las medallas que se cumplen ahora y devuelve solo las nuevas (para celebrarlas). */
+function ganarMedallas(almacen, catalogo) {
+  const nuevas = medallasNuevas(almacen.perfil, catalogo);
+  almacen.ganarMedallas(nuevas.map((m) => m.id));
+  return nuevas;
+}
+
+async function montarMazo(app, leccion, meta, alCompletar) {
+  const { shell, almacen, avatar, sonido } = app;
+  const catalogo = await catalogoEjercicios();
 
   shell.pantalla('leccion');
   shell.escena.replaceChildren();
   const resueltos = new Map();
+  let logro = null; // se calcula una sola vez: si el niño vuelve al premio, ve lo mismo
   const ctx = {
-    avatar, sonido, almacen, leccion, resueltos,
-    meta: unidadPorId(id),
+    avatar, sonido, almacen, leccion, resueltos, meta,
     animar: app.animar(),
     ayudaPorDefecto: app.ayudaPorDefecto,
     refrescar: () => mazo.refrescar(),
+    /** Se llama al llegar al premio: guarda el logro y devuelve lo que hay que celebrar. */
+    completar: () => (logro ??= alCompletar(catalogo)),
   };
 
   const crearVista = (d) => {
