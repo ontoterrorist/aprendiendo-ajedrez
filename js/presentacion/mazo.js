@@ -43,8 +43,7 @@ export class Mazo {
     const previaVista = this.vista;
     const previaCapa = this.capa;
 
-    avatar.silenciar();
-    avatar.quitarAcciones();
+        avatar.quitarAcciones();
     avatar.estado('reposo');
     previaVista?.destruir();
     if (previaCapa) {

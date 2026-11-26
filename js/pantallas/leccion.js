@@ -24,7 +24,7 @@ const FABRICAS = {
  * En ese caso deja en app.aviso lo que Pipo dirá en el mapa (así escribir la dirección a mano no salta el candado).
  */
 export async function mostrarLeccion(app, id) {
-  const { shell, almacen, avatar, sonido, voz } = app;
+  const { shell, almacen, avatar, sonido } = app;
   const estado = (await estadoUnidades(almacen)).get(id)?.estado;
   if (estado !== 'abierta') {
     app.aviso = AVISO_DE[estado] ?? TEXTOS.unidadProximamente;
@@ -36,7 +36,7 @@ export async function mostrarLeccion(app, id) {
   shell.escena.replaceChildren();
   const resueltos = new Map();
   const ctx = {
-    avatar, sonido, voz, almacen, leccion, resueltos,
+    avatar, sonido, almacen, leccion, resueltos,
     meta: unidadPorId(id),
     animar: app.animar(),
     ayudaPorDefecto: app.ayudaPorDefecto,

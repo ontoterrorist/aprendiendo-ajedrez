@@ -64,7 +64,6 @@
   .nav-centro:empty { display: none; }
   .nav-centro .boton-accion { flex: 1; }
   .nav > .boton-nav { flex: 1 1 0; padding-inline: 10px; gap: 6px; }
-  .guia .avatar-voz { right: -30px; bottom: 0; } /* Pipo queda sobre el globo: el altavoz no puede tocar la flecha del globo */
   .app[data-pantalla="mapa"] { grid-template-areas: "barra barra" "escena guia" "escena guia"; }
 }
 /* columna estrecha (celular apaisado): las acciones se quedan solo con el ícono, que lleva aria-label */

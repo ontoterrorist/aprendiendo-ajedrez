@@ -1,5 +1,5 @@
-// Pipo, el avatar: estados con animación, globo de texto, voz, y reacciones al toque.
-import { h } from '../ui/dom.js';
+// Pipo, el avatar: estados con animación, globo de texto y reacciones al toque. No habla en voz alta: solo escribe.
+import { h, esperar } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { crearPipo, CENTRO_OJOS } from './pipo-svg.js';
 import { elegir } from '../textos/frases.js';
@@ -7,21 +7,20 @@ import { elegir } from '../textos/frases.js';
 // Estados que vuelven solos al reposo, y cuánto duran (ms).
 const DURACION = { contento: 1600, celebrando: 3600, sorprendido: 1300, animando: 2600, atento: 0, pensando: 0, reposo: 0 };
 const PRESION_LARGA = 600;
+// Lectura lenta, pensada para quien todavía lee con dificultad.
+const TIEMPO_BASE_LECTURA = 900;
+const MS_POR_LETRA = 55;
 
 export class Avatar {
-  /** @param {{voz: import('../audio/voz.js').Voz, sonido: import('../audio/sonido.js').Sonido}} deps */
-  constructor({ voz, sonido }) {
-    this.voz = voz;
+  /** @param {{sonido: import('../audio/sonido.js').Sonido}} deps */
+  constructor({ sonido }) {
     this.sonido = sonido;
     this.svg = crearPipo();
     this.texto = h('p', { class: 'globo-texto', 'aria-live': 'polite' });
     this.acciones = h('div', { class: 'globo-acciones' });
-    // El altavoz es una insignia sobre Pipo: así el texto del globo aprovecha todo el ancho.
-    this.botonVoz = h('button', { class: 'boton-icono boton-chico avatar-voz', type: 'button', hidden: true, 'aria-label': 'Escuchar otra vez', onClick: () => this.repetir() }, icono('altavoz', 22));
     this.globo = h('div', { class: 'globo', hidden: true }, this.texto, this.acciones);
     this.boton = h('button', { class: 'avatar-boton', type: 'button', 'aria-label': 'Pipo: tócame' }, this.svg);
-    // El altavoz va atado a la caja de Pipo (no al avatar entero): así queda en su esquina tanto con el globo al lado como debajo.
-    this.el = h('div', { class: 'avatar' }, h('div', { class: 'avatar-pipo' }, this.boton, this.botonVoz), this.globo);
+    this.el = h('div', { class: 'avatar' }, this.boton, this.globo);
 
     this.ultimoTexto = '';
     this.temaFrases = []; // lo que dice si lo tocan, relacionado con la diapositiva
@@ -46,33 +45,24 @@ export class Avatar {
 
   // ---------- hablar ----------
   /**
-   * Muestra el texto en el globo y lo dice en voz alta (si hay voz).
-   * La promesa termina cuando acaba de hablar (o de "leerse").
+   * Muestra el texto en el globo. La promesa se cumple cuando un niño ya tuvo tiempo de leerlo:
+   * así las secuencias (la demostración, por ejemplo) mantienen su ritmo.
    */
   decir(texto, { estado = null, acciones = [] } = {}) {
     this.ultimoTexto = texto;
     this.texto.textContent = texto;
     this.globo.hidden = false;
-    this.botonVoz.hidden = false;
     this.globo.classList.remove('globo-aparece');
     void this.globo.offsetWidth;
     this.globo.classList.add('globo-aparece');
     this.#ponerAcciones(acciones);
     if (estado) this.estado(estado);
-    return this.voz.hablar(texto);
+    return esperar(TIEMPO_BASE_LECTURA + texto.length * MS_POR_LETRA);
   }
 
   /** Dice una frase al azar de un banco y pone el estado con el mismo nombre. */
   decirDeBanco(banco, estado = banco) {
     return this.decir(elegir(banco), { estado });
-  }
-
-  repetir() {
-    if (this.ultimoTexto) this.voz.hablar(this.ultimoTexto);
-  }
-
-  silenciar() {
-    this.voz.callar();
   }
 
   #ponerAcciones(acciones) {

@@ -62,12 +62,8 @@ class Humo {
       const botones = [...document.querySelectorAll('button')].filter((b) => b.offsetParent !== null && !b.closest('.sale-izq, .sale-der'));
       const fallos = [];
       botones.forEach((a, i) => botones.slice(i + 1).forEach((b) => {
-        const pipoYSuAltavoz = [a, b].some((e) => e.classList.contains('avatar-voz')) && [a, b].some((e) => e.classList.contains('avatar-boton'));
-        if (!pipoYSuAltavoz && choca(caja(a), caja(b))) fallos.push(`${nombre(a)} con ${nombre(b)}`);
+        if (choca(caja(a), caja(b))) fallos.push(`${nombre(a)} con ${nombre(b)}`);
       }));
-      const globo = document.querySelector('.globo:not([hidden])');
-      const altavoz = document.querySelector('.avatar-voz:not([hidden])');
-      if (globo && altavoz && choca(caja(globo), caja(altavoz))) fallos.push('el altavoz de Pipo tapa su globo');
       const guia = document.querySelector('.guia');
       if (guia && guia.scrollHeight > guia.clientHeight + 1) fallos.push(`el globo de Pipo no cabe y queda cortado (${guia.scrollHeight} > ${guia.clientHeight})`);
       return fallos;

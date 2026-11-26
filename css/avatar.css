@@ -1,7 +1,6 @@
 /* Pipo. El estado vive en data-estado del <svg>; aquí se anima cada parte. */
 .avatar { display: flex; align-items: center; gap: 10px; min-width: 0; position: relative; }
-.avatar-pipo { position: relative; flex: none; width: var(--tam-pipo, 104px); }
-.avatar-boton { display: block; width: 100%; padding: 0; border: 0; background: none; touch-action: manipulation; border-radius: 24px; }
+.avatar-boton { flex: none; width: var(--tam-pipo, 104px); padding: 0; border: 0; background: none; touch-action: manipulation; border-radius: 24px; }
 .pipo { width: 100%; height: auto; display: block; overflow: visible; --mx: 0; --my: 0; }
 
 /* colores */
@@ -120,7 +119,6 @@
   transform: rotate(45deg);
 }
 .globo-texto { margin: 0; overflow-wrap: anywhere; }
-.avatar-voz { position: absolute; right: -6px; bottom: 0; z-index: 2; } /* dentro de la caja: no empuja el alto de la guia */
 .globo-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
 .globo-acciones:not(:empty) { margin-top: 8px; }
 .globo-aparece { animation: globoAparece 0.25s ease-out; }

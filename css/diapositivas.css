@@ -80,11 +80,9 @@
 @media (min-aspect-ratio: 11/10) {
   .diapositiva { padding-bottom: 10px; }
 }
-/* Celular apaisado (muy bajo): la consigna se hace compacta para que el tablero crezca.
-   Pipo ya dice lo mismo en su globo, así que se prescinde del altavoz de la consigna. */
+/* Celular apaisado (muy bajo): la consigna se hace compacta para que el tablero crezca. */
 @media (min-aspect-ratio: 11/10) and (max-height: 480px) {
   .consigna { padding: 2px 10px; }
-  .consigna .boton-icono { display: none; }
   .consigna-texto { font-size: 1.05rem; }
   .ganadas svg { width: 22px; height: 22px; }
   .pips-ejercicios svg { width: 14px; height: 14px; }

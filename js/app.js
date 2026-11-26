@@ -1,7 +1,6 @@
-// Arranque: crea los servicios (guardado, sonido, voz, Pipo) y cambia de pantalla según la dirección (#/ o #/leccion/u02).
+// Arranque: crea los servicios (guardado, sonido, Pipo) y cambia de pantalla según la dirección (#/ o #/leccion/u02).
 import { Almacen } from './estado/almacen.js';
 import { Sonido } from './audio/sonido.js';
-import { Voz } from './audio/voz.js';
 import { Avatar } from './avatar/avatar.js';
 import { instalarPiezas } from './tablero/piezas.js';
 import { crearShell } from './ui/shell.js';
@@ -10,20 +9,19 @@ import { mostrarLeccion } from './pantallas/leccion.js';
 
 const almacen = new Almacen();
 const sonido = new Sonido(() => almacen.ajustes);
-const voz = new Voz(() => almacen.ajustes);
 instalarPiezas();
 
-const avatar = new Avatar({ voz, sonido });
+const avatar = new Avatar({ sonido });
 const ayudaPorDefecto = () => avatar.decirDeBanco('animando');
 avatar.onAyuda = ayudaPorDefecto;
 
 const irAlMapa = () => { location.hash = '#/'; };
-const shell = crearShell({ almacen, voz, sonido, avatar, alInicio: irAlMapa });
+const shell = crearShell({ almacen, sonido, avatar, alInicio: irAlMapa });
 document.getElementById('app').replaceChildren(shell.el);
 
 const reducido = matchMedia('(prefers-reduced-motion: reduce)');
 const animar = () => almacen.ajustes.animaciones && !reducido.matches;
-const app = { shell, almacen, sonido, voz, avatar, animar, ayudaPorDefecto, aviso: null };
+const app = { shell, almacen, sonido, avatar, animar, ayudaPorDefecto, aviso: null };
 
 // Los navegadores solo dejan sonar el audio después de un toque del niño.
 const despertarAudio = () => { sonido.desbloquear(); sonido.actualizarMusica(); };
@@ -45,7 +43,6 @@ async function mostrar() {
   const mio = ++turno;
   pantalla?.destruir();
   pantalla = null;
-  voz.callar();
   avatar.quitarAcciones();
   shell.el.classList.toggle('sin-animacion', !animar());
 

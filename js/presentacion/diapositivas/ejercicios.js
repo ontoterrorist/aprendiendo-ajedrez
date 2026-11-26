@@ -15,11 +15,9 @@ export function crearEjercicios(slide, ctx) {
   const { tablero, caja } = crearCajaTablero(ctx, undefined);
 
   const texto = h('p', { class: 'consigna-texto' });
-  const botonVoz = h('button', { class: 'boton-icono boton-chico', type: 'button', 'aria-label': 'Escuchar la consigna', onClick: () => ctx.voz.hablar(texto.textContent) }, icono('altavoz', 22));
   const ganadas = h('div', { class: 'ganadas', 'aria-live': 'polite' });
   const pips = lista.map(() => h('span', { class: 'pip-ejercicio' }, icono('estrella-vacia', 18)));
-  const consigna = h('div', { class: 'consigna' },
-    botonVoz, texto, ganadas);
+  const consigna = h('div', { class: 'consigna' }, texto, ganadas);
   const el = h('div', { class: 'ejercicios' }, consigna,
     guiado ? null : h('div', { class: 'pips-ejercicios', 'aria-hidden': 'true' }, pips), caja);
 

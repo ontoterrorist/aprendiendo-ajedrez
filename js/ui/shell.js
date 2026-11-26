@@ -4,7 +4,7 @@ import { h } from './dom.js';
 import { icono } from './iconos.js';
 import { TEXTOS } from '../textos/interfaz.js';
 
-export function crearShell({ almacen, voz, sonido, avatar, alInicio }) {
+export function crearShell({ almacen, sonido, avatar, alInicio }) {
   const botonInicio = h('button', { class: 'boton-icono', type: 'button', 'aria-label': TEXTOS.inicio, onClick: alInicio }, icono('casa', 26));
   const titulo = h('h1', { class: 'barra-titulo' }, TEXTOS.titulo);
   const puntos = h('div', { class: 'puntos' });
@@ -28,7 +28,6 @@ export function crearShell({ almacen, voz, sonido, avatar, alInicio }) {
   }
   botonSilencio.addEventListener('click', () => {
     almacen.cambiarAjuste('silencio', !almacen.ajustes.silencio);
-    if (almacen.ajustes.silencio) voz.callar();
     sonido.actualizarMusica();
     pintarSilencio();
   });

@@ -7,9 +7,7 @@ const CLAVE = 'de-peon-a-rey:v1';
 export const AJUSTES_INICIALES = {
   sonido: true,
   musica: false, // la música empieza apagada
-  voz: true,
-  vozPref: 'auto', // 'auto' | 'es-CL' | 'es-ES'
-  silencio: false, // el botón de silencio siempre visible: apaga voz, efectos y música
+  silencio: false, // el botón de silencio siempre visible: apaga efectos y música
   animaciones: true,
   coordenadas: true,
   profesor: false, // desbloquear todo (zona de adultos)
