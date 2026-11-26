@@ -3,6 +3,7 @@ import { Mazo } from '../presentacion/mazo.js';
 import { crearPortada } from '../presentacion/diapositivas/portada.js';
 import { crearExplicacion } from '../presentacion/diapositivas/explicacion.js';
 import { crearEjercicios } from '../presentacion/diapositivas/ejercicios.js';
+import { crearPartida } from '../presentacion/diapositivas/partida.js';
 import { crearPremio } from '../presentacion/diapositivas/premio.js';
 import { cargarLeccion, catalogoEjercicios } from '../lecciones.js';
 import { unidadPorId } from '../../data/unidades.js';
@@ -19,6 +20,7 @@ const FABRICAS = {
   explicacion: crearExplicacion,
   tuTurno: crearEjercicios,
   desafio: crearEjercicios,
+  partida: crearPartida,
   premio: crearPremio,
 };
 

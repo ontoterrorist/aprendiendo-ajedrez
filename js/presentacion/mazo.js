@@ -6,12 +6,12 @@
 // avanzar()/retroceder() devuelven true si la vista consumió el gesto (por ejemplo, un paso de una explicación).
 import { h } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
-import { ejerciciosDe } from '../lecciones.js';
+import { idsDeDiapositiva } from '../lecciones.js';
 import { TEXTOS } from '../textos/interfaz.js';
 
 const DURACION_TRANSICION = 280;
 const UMBRAL_DESLIZAR = 60; // px
-const esPractica = (d) => d.tipo === 'tuTurno' || d.tipo === 'desafio';
+const esPractica = (d) => d.tipo === 'tuTurno' || d.tipo === 'desafio' || d.tipo === 'partida';
 
 export class Mazo {
   /**
@@ -64,7 +64,7 @@ export class Mazo {
     const v = this.vista;
     if (!v) return;
     if (v.puedeAvanzar && !v.puedeAvanzar()) {
-      this.servicios.avatar.decir(TEXTOS.bloqueado, { estado: 'animando' });
+      this.servicios.avatar.decir(v.mensajeBloqueado ?? TEXTOS.bloqueado, { estado: 'animando' });
       return;
     }
     if (v.avanzar?.()) return this.refrescar();
@@ -88,9 +88,11 @@ export class Mazo {
     this.ui.puntos.setAttribute('aria-valuemax', String(this.diapositivas.length));
   }
 
+  /** Un ejercicio o un desafío, resuelto del todo; una partida, con haber terminado cualquiera de sus niveles. */
   #resuelta(d) {
-    const ejs = ejerciciosDe(d);
-    return ejs.length > 0 && ejs.every((e) => this.resueltos.has(e.id));
+    const ids = idsDeDiapositiva(d);
+    const hecho = (id) => this.resueltos.has(id);
+    return ids.length > 0 && (d.tipo === 'partida' ? ids.some(hecho) : ids.every(hecho));
   }
 
   #montarAcciones() {

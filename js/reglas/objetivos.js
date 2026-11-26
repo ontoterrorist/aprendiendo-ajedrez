@@ -30,6 +30,8 @@ export function cumpleObjetivo(ej, mov, pos) {
       return true; // toda jugada legal estando en jaque ya sale del jaque
     case 'recoge':
       return true; // se juzga jugada a jugada en la sesión
+    case 'libre':
+      return true; // la partida: toda jugada legal vale (solo la usa la sesión de partida, no los ejercicios)
     default:
       throw new Error('Objetivo desconocido: ' + ej.objetivo);
   }

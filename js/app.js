@@ -9,6 +9,7 @@ import { mostrarLeccion, mostrarRepaso } from './pantallas/leccion.js';
 import { mostrarColeccion } from './pantallas/coleccion.js';
 import { mostrarPerfiles } from './pantallas/perfiles.js';
 import { mostrarAdultos } from './pantallas/adultos.js';
+import { registrarServiceWorker } from './pwa.js';
 
 const almacen = new Almacen();
 const sonido = new Sonido(() => almacen.ajustes);
@@ -65,3 +66,4 @@ async function mostrar() {
 
 window.addEventListener('hashchange', mostrar);
 mostrar();
+registrarServiceWorker();

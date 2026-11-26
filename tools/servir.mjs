@@ -12,10 +12,15 @@ const TIPOS = {
   '.png': 'image/png', '.webmanifest': 'application/manifest+json',
 };
 
-export function iniciarServidor(puerto = 0) {
+/** `prefijo`: sirve la app bajo una subcarpeta, como en usuario.github.io/repo/ (por ejemplo '/repo'). */
+export function iniciarServidor(puerto = 0, prefijo = '') {
   const servidor = http.createServer(async (req, res) => {
     try {
       let ruta = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+      if (prefijo) {
+        if (!ruta.startsWith(`${prefijo}/`)) throw new Error('fuera del prefijo');
+        ruta = ruta.slice(prefijo.length);
+      }
       if (ruta.endsWith('/')) ruta += 'index.html';
       const archivo = normalize(join(RAIZ, ruta));
       if (!archivo.startsWith(RAIZ)) throw new Error('fuera de la raíz');
@@ -27,7 +32,7 @@ export function iniciarServidor(puerto = 0) {
       res.end('No encontrado');
     }
   });
-  return new Promise((ok) => servidor.listen(puerto, '127.0.0.1', () => ok({ servidor, url: `http://127.0.0.1:${servidor.address().port}` })));
+  return new Promise((ok) => servidor.listen(puerto, '127.0.0.1', () => ok({ servidor, url: `http://127.0.0.1:${servidor.address().port}${prefijo}` })));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

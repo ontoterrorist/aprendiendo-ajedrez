@@ -18,7 +18,7 @@ export const UNIDADES = [
   { numero: 12, id: 'u12', titulo: 'Jugadas especiales', icono: 'magia', accesorio: { id: 'varita', nombre: 'Varita de mago' }, disponible: true },
   { numero: 13, id: 'u13', titulo: 'Empezar la partida', icono: 'cohete', accesorio: { id: 'mochila', nombre: 'Mochila aventurera' }, disponible: true },
   { numero: 14, id: 'u14', titulo: 'Primeras tácticas', icono: 'rayo', accesorio: { id: 'antifaz', nombre: 'Antifaz de héroe' }, disponible: true },
-  { numero: 15, id: 'u15', titulo: 'La gran partida', icono: 'trofeo', accesorio: { id: 'trono', nombre: 'Trono dorado' }, disponible: false },
+  { numero: 15, id: 'u15', titulo: 'La gran partida', icono: 'trofeo', accesorio: { id: 'trono', nombre: 'Trono dorado' }, disponible: true },
 ];
 
 export const unidadPorId = (id) => UNIDADES.find((u) => u.id === id);

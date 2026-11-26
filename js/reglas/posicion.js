@@ -44,6 +44,7 @@ export class PosicionSuelta {
   enJaque() { return false; }
   esMate() { return false; }
   esAhogado() { return false; }
+  esTablas() { return false; }
   atacada() { return false; }
 }
 
@@ -107,6 +108,8 @@ export class PosicionAjedrez {
   enJaque() { return this.chess.isCheck(); }
   esMate() { return this.chess.isCheckmate(); }
   esAhogado() { return this.chess.isStalemate(); }
+  /** Tablas por cualquier motivo: ahogado, falta de material, 50 jugadas sin avance o repetición. */
+  esTablas() { return this.chess.isDraw(); }
   /** ¿Hay alguna pieza de `color` que ataque (o defienda) esa casilla? */
   atacada(sq, color) { return this.chess.isAttacked(sq, color); }
 }

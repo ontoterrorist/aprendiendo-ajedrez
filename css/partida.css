@@ -1,0 +1,24 @@
+/* La gran partida: elegir el nivel de Pipo y jugar. Cada nivel lleva su propia ficha (forma) además del nombre. */
+.partida { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+.partida-juego { flex: 1; }
+.partida-niveles { height: 100%; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: safe center; gap: 12px; padding: 4px 8px 12px; touch-action: pan-y; }
+.partida-elige { margin: 0 0 4px; text-align: center; font-size: clamp(1.4rem, 6vw, 2rem); font-weight: 900; color: var(--naranja-osc); }
+.nivel-boton { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; min-height: 84px; padding: 8px 16px 8px 10px; border: 3px solid var(--tinta); border-radius: 22px; background: var(--papel); box-shadow: var(--sombra); text-align: left; }
+.nivel-boton:active { transform: translateY(3px); box-shadow: none; }
+.nivel-ficha { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--fondo-2); border: 3px solid var(--oro-osc); color: var(--tinta); }
+.nivel-nombre { font-size: 1.25rem; font-weight: 900; line-height: 1.1; }
+.nivel-estrellas { display: flex; gap: 2px; }
+.nivel-estrellas .llena { color: var(--oro); }
+.nivel-estrellas .vacia { color: #c9c3df; }
+.consigna .boton { flex: none; }
+
+/* Celular apaisado: los niveles se ponen en fila para que quepan sin desplazarse */
+@media (min-aspect-ratio: 11/10) and (max-height: 480px) {
+  .partida-niveles { flex-direction: row; flex-wrap: wrap; align-content: center; justify-content: center; gap: 8px; }
+  .partida-elige { width: 100%; font-size: 1.2rem; margin: 0; }
+  .nivel-boton { grid-template-columns: auto auto; min-height: 56px; padding: 4px 12px 4px 6px; gap: 8px; }
+  .nivel-ficha { width: 44px; height: 44px; }
+  .nivel-ficha svg { width: 28px; height: 28px; }
+  .nivel-nombre { font-size: 1rem; }
+  .nivel-estrellas { display: none; }
+}

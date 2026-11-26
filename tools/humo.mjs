@@ -5,7 +5,7 @@
 //   --perfiles  solo perfiles y zona de adultos, con un avance sembrado (rápido: unos segundos en vez de minutos)
 import { mkdir } from 'node:fs/promises';
 import { abrir } from './navegador.mjs';
-import { cargarLeccion, ejerciciosDe } from '../js/lecciones.js';
+import { cargarLeccion, ejerciciosDe, idsDePartida } from '../js/lecciones.js';
 import { UNIDADES } from '../data/unidades.js';
 import { comprobarRachaYRepaso, comprobarTesoros } from './humo-tesoros.mjs';
 import { comprobarPerfiles, comprobarAdultos } from './humo-adultos.mjs';
@@ -141,12 +141,12 @@ class Humo {
   }
 
   // ---------- comprobaciones de una lección ----------
-  async comprobarPuerta() {
+  async comprobarPuerta(frase = 'Primero haz este ejercicio') {
     const antes = await this.indice();
     await this.pulsar('.nav .boton-principal'); // sin resolver: no debe dejar pasar
     await this.pagina.waitForTimeout(300);
     this.verificar((await this.indice()) === antes, 'la puerta dejó avanzar un "Tu turno" sin resolverlo');
-    this.verificar(/Primero haz este ejercicio/.test(await this.globo()), 'Pipo no explicó por qué no se puede avanzar');
+    this.verificar(new RegExp(frase).test(await this.globo()), `Pipo no explicó por qué no se puede avanzar (dijo "${await this.globo()}")`);
   }
 
   async equivocarseUnaVez() {
@@ -188,6 +188,7 @@ class Humo {
       if (d.tipo === 'portada' && this.tam.gesto === 'deslizar') await this.deslizar();
       else if (d.tipo === 'explicacion') for (let k = 0; k < d.pasos.length; k++) await this.avanzar();
       else if (d.tipo === 'tuTurno' || d.tipo === 'desafio') await this.practica(d);
+      else if (d.tipo === 'partida') await this.partida(d);
       else if (d.tipo === 'premio') await this.premio(id);
       else await this.avanzar();
     }
@@ -202,6 +203,41 @@ class Humo {
       await this.avanzar();
       if (d.tipo === 'desafio') await this.pagina.waitForTimeout(150);
     }
+  }
+
+  /** La gran partida: elegir nivel, no poder avanzar, jugar dos jugadas, pedir pista y terminar. */
+  async partida(d) {
+    await this.comprobarPuerta('Primero juega una partida');
+    await this.pulsar(`${VISIBLE} .nivel-boton[data-nivel="facil"]`);
+    await this.pagina.waitForSelector(`${VISIBLE} g.pieza[data-sq="e2"]`);
+    await this.comprobarTactil('la partida');
+    await this.foto('partida-inicio');
+    const fen = () => this.pagina.locator(`${VISIBLE} [data-fen]`).getAttribute('data-fen');
+    const jugadaDelNino = async (uci, numero) => {
+      await this.jugar(uci);
+      await this.pagina.waitForFunction((n) => {
+        const f = document.querySelector('[data-fen]')?.getAttribute('data-fen') ?? '';
+        return f.split(' ')[1] === 'w' && f.split(' ')[5] === String(n);
+      }, numero, { timeout: 8000 }); // Pipo contesta
+    };
+    await jugadaDelNino('e2e4', 2);
+    await jugadaDelNino('d2d4', 3);
+    this.verificar((await fen()).split(' ')[1] === 'w', 'tras la respuesta de Pipo no es el turno del niño');
+
+    await this.pulsar('button:has-text("Pista")');
+    await this.pagina.waitForSelector(`${VISIBLE} .m-pista`, { timeout: 3000 }).catch(() => this.verificar(false, 'la pista de la partida no marcó nada'));
+    await this.foto('partida-con-pista');
+
+    await this.comprobarPuerta('Primero juega una partida'); // a mitad de partida tampoco deja pasar
+    await this.pulsar('button:has-text("Terminar")');
+    await this.pulsar('.globo-acciones button.boton-principal');
+    await this.pagina.waitForSelector(`${VISIBLE} .ganadas .llena`, { timeout: 4000 });
+    const llenas = await this.contar(`${VISIBLE} .ganadas .llena`);
+    this.verificar(llenas === 1, `terminar la partida debía dar 1 estrella y hay ${llenas}`);
+    this.verificar(!/\b(mal|incorrecto|perdiste)\b/i.test(await this.globo()), 'Pipo usó una palabra de castigo al terminar');
+    await this.pagina.waitForSelector('.nav .boton-principal.listo', { timeout: 4000 });
+    await this.foto('partida-terminada');
+    await this.avanzar();
   }
 
   async premio(idUnidad) {
@@ -284,6 +320,11 @@ async function recorrer(tam) {
           const quiere = ej.id === EJERCICIO_CON_ERROR ? 2 : 3;
           esperadas += quiere;
           c.verificar(perfil.ejercicios[ej.id]?.estrellas === quiere, `${ej.id}: guardó ${perfil.ejercicios[ej.id]?.estrellas} estrellas y se esperaban ${quiere}`);
+        }
+        if (d.tipo === 'partida') { // la partida se dejó con "Terminar" en el nivel fácil: 1 estrella
+          const id = `${d.id}-facil`;
+          esperadas += 1;
+          c.verificar(idsDePartida(d).includes(id) && perfil.ejercicios[id]?.estrellas === 1, `${id}: guardó ${perfil.ejercicios[id]?.estrellas} estrellas y se esperaba 1`);
         }
       }
       c.verificar(perfil.unidadesCompletas.includes(id), `${id} no quedó marcada como completa`);

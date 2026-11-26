@@ -61,9 +61,11 @@ export async function comprobarTesoros(c, pagina, { accesoriosGanados, ultimoAcc
   await c.comprobarTactil('los tesoros');
   await c.foto('tesoros');
 
-  // Uno cerrado: Pipo explica qué falta, sin castigo.
-  await c.pulsar('.tesoro.cerrado >> nth=0');
-  c.verificar(/Termina la isla/.test(await c.globo()), 'Pipo no explicó qué falta para ganar el accesorio cerrado');
+  // Uno cerrado: Pipo explica qué falta, sin castigo. (Si ya se ganaron todos, no queda ninguno cerrado.)
+  if (await c.contar('.tesoro.cerrado')) {
+    await c.pulsar('.tesoro.cerrado >> nth=0');
+    c.verificar(/Termina la isla/.test(await c.globo()), 'Pipo no explicó qué falta para ganar el accesorio cerrado');
+  }
 
   // Elegir uno abierto: queda puesto en Pipo, marcado, y se guarda.
   const elegido = ultimoAccesorio ?? 'gorra';

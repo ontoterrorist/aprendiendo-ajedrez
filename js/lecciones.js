@@ -6,7 +6,13 @@ export const ejerciciosDe = (diapositiva) =>
     : diapositiva.tipo === 'desafio' ? diapositiva.ejercicios
       : [];
 
-export const idsDeEjercicios = (leccion) => leccion.diapositivas.flatMap(ejerciciosDe).map((e) => e.id);
+/** Id de cada nivel de una diapositiva de partida: "u15-partida-facil". Cada nivel vale hasta 3 estrellas, como un ejercicio. */
+export const idsDePartida = (diapositiva) => (diapositiva.tipo === 'partida' ? diapositiva.niveles.map((n) => `${diapositiva.id}-${n}`) : []);
+
+/** Todo lo que da estrellas en una diapositiva: sus ejercicios y, si es una partida, sus niveles. */
+export const idsDeDiapositiva = (d) => [...ejerciciosDe(d).map((e) => e.id), ...idsDePartida(d)];
+
+export const idsDeEjercicios = (leccion) => leccion.diapositivas.flatMap(idsDeDiapositiva);
 
 /** Anota en cada ejercicio el número de unidad (algunas pistas dependen de ello). */
 export function preparar(leccion) {

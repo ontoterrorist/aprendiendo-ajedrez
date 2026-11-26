@@ -5,6 +5,7 @@ import { expandir } from '../js/reglas/selectores.js';
 import { casillasAceptadas, jugadasQueCumplen, minimoRecoge } from '../js/reglas/objetivos.js';
 import { TIPOS_ERROR } from '../js/reglas/diagnostico.js';
 import { efectosDeMover } from '../js/reglas/movimiento-libre.js';
+import { NIVELES } from '../js/motor/niveles.js';
 import { ejerciciosDe } from '../js/lecciones.js';
 
 const OBJETIVOS = ['llega', 'captura', 'mate1', 'corona', 'salJaque', 'recoge', 'toca'];
@@ -149,6 +150,10 @@ export function validarLeccion(leccion, meta) {
       case 'tuTurno': if (!d.ejercicio) mal(`diapositiva ${i + 1}: tuTurno sin ejercicio`); break;
       case 'desafio':
         if (!(d.ejercicios?.length >= 3 && d.ejercicios.length <= 5)) mal(`diapositiva ${i + 1}: un desafío lleva de 3 a 5 ejercicios`);
+        break;
+      case 'partida':
+        if (!d.id || !d.texto) mal(`diapositiva ${i + 1}: partida sin id o texto`);
+        if (!d.niveles?.length || d.niveles.some((n) => !NIVELES[n])) mal(`diapositiva ${i + 1}: partida con niveles desconocidos`);
         break;
       default: mal(`diapositiva ${i + 1}: tipo desconocido "${d.tipo}"`);
     }

@@ -11,6 +11,15 @@ export function estrellasDeEjercicio({ errores = 0, pistas = 0, ayuda = false } 
   return 3;
 }
 
+/**
+ * Estrellas de una partida contra Pipo. Siempre se gana al menos 1.
+ *   3: ganar sin pedir pistas.   2: ganar con pistas, o hacer tablas.   1: Pipo ganó o se terminó la partida.
+ */
+export function estrellasDePartida({ resultado, pistas = 0 } = {}) {
+  if (resultado === 'gana') return pistas > 0 ? 2 : 3;
+  return resultado === 'tablas' ? 2 : 1;
+}
+
 /** Calificación de una unidad (0 a 3) a partir de la suma de sus mejores estrellas. */
 export function calificacionUnidad(suma, totalEjercicios) {
   if (suma <= 0 || totalEjercicios <= 0) return 0;
