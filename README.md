@@ -102,4 +102,4 @@ Cada `data/lecciones/uNN.js` exporta `{ id, numero, titulo, diapositivas }`. Los
 
 ## Créditos y licencias
 
-Ver [CREDITOS.md](CREDITOS.md).
+El código es MIT ([LICENSE](LICENSE)). Los textos, ejercicios y el arte original son CC BY 4.0 ([LICENSE-CONTENIDO.md](LICENSE-CONTENIDO.md)). El detalle y los créditos de terceros están en [CREDITOS.md](CREDITOS.md).

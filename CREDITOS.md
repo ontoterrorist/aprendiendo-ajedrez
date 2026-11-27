@@ -25,4 +25,10 @@ La app no envía datos a ningún sitio: no hay cuentas, analítica, anuncios, fu
 
 ## Licencia del proyecto
 
-Aún no se ha elegido una licencia para el código propio, así que por defecto todos los derechos quedan reservados. Antes de publicarlo, añade un archivo `LICENSE` con la que prefieras (por ejemplo MIT para el código y CC BY 4.0 para los textos y ejercicios).
+Copyright (c) 2026 Ontoterrorist. Son tres licencias, cada una para lo suyo:
+
+| Qué | Licencia | Archivo |
+| --- | --- | --- |
+| Código propio (HTML, CSS, JS, service worker, `tools/`, `tests/`) | MIT | [LICENSE](LICENSE) |
+| Textos, ejercicios y arte original (Pipo, piezas, íconos) | CC BY 4.0 | [LICENSE-CONTENIDO.md](LICENSE-CONTENIDO.md) |
+| `chess.js` | BSD-2-Clause (Jeff Hlywa) | `js/vendor/chess.LICENSE` |
