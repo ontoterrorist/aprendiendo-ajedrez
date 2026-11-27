@@ -1,4 +1,4 @@
-# De Peón a Rey
+# Aprendiendo Ajedrez
 
 Una app web para que niños de 6 a 10 años aprendan ajedrez desde cero, en español, con Pipo, un caballito de madera con bufanda roja que los acompaña.
 
@@ -76,7 +76,7 @@ js/
   tablero/             tablero SVG, piezas, marcas, arrastre
   reglas/              posiciones (chess.js y validador propio de piezas sueltas), objetivos, diagnóstico de errores
   sesion/              ejercicios, pistas que escalan, partida contra Pipo
-  avatar/              Pipo en SVG con sus estados
+  avatar/              Pipo (pixel art en assets/pipo/) con sus estados; el arte se regenera con tools/pipo-arte.mjs
   motor/               el rival: minimax con poda alfa-beta, 3 niveles
   gamificacion/        estrellas, medallas, mapa, repaso, accesorios
   estado/              perfiles y progreso (localStorage), exportar e importar

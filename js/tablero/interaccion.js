@@ -31,7 +31,6 @@ export function conectarInteraccion(t) {
     if (!t.habilitado || toque) return;
     const sq = casillaEn(t, ev);
     if (!sq) return;
-    t.onMirar(ev.clientX, ev.clientY);
     t.onToque(sq, { x: ev.clientX, y: ev.clientY });
     if (t.modoToque) return;
 
@@ -53,12 +52,7 @@ export function conectarInteraccion(t) {
   });
 
   t.svg.addEventListener('pointermove', (ev) => {
-    if (!toque) {
-      if (ev.pointerType === 'mouse') t.onMirar(ev.clientX, ev.clientY); // Pipo sigue al ratón
-      return;
-    }
-    if (ev.pointerId !== toque.id) return;
-    t.onMirar(ev.clientX, ev.clientY);
+    if (!toque || ev.pointerId !== toque.id) return;
     if (!toque.puede) return;
     if (!toque.arrastra && Math.hypot(ev.clientX - toque.x, ev.clientY - toque.y) > UMBRAL_ARRASTRE) {
       toque.arrastra = true;

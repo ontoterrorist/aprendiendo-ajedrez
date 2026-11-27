@@ -26,7 +26,6 @@ export class Tablero {
     this.onSeleccion = () => {};
     this.onIntento = () => false; // devuelve true si acepta la jugada y ya la aplica
     this.onToque = () => {};
-    this.onMirar = () => {};
 
     this.capaFondo = s('g', { class: 'capa-fondo' });
     this.capaMarcas = s('g', { class: 'capa-marcas' });

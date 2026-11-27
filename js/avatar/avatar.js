@@ -1,7 +1,7 @@
 // Pipo, el avatar: estados con animación, globo de texto y reacciones al toque. No habla en voz alta: solo escribe.
 import { h, esperar } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
-import { crearPipo, CENTRO_OJOS } from './pipo-svg.js';
+import { crearPipo } from './pipo-svg.js';
 import { vestir } from './vestuario.js';
 import { elegir } from '../textos/frases.js';
 
@@ -28,7 +28,6 @@ export class Avatar {
     this.temaFrases = []; // lo que dice si lo tocan, relacionado con la diapositiva
     this.onAyuda = () => {}; // presión larga
     this.temporizadorEstado = null;
-    this.temporizadorMirar = null;
     this.#conectar();
   }
 
@@ -92,29 +91,6 @@ export class Avatar {
 
   quitarAcciones() {
     this.acciones.replaceChildren();
-  }
-
-  // ---------- mirar ----------
-  /** Los ojos siguen un punto de la pantalla (donde toca el niño). */
-  mirarA(clientX, clientY) {
-    const r = this.svg.getBoundingClientRect();
-    if (!r.width) return;
-    const escala = r.width / 200;
-    const ojosX = r.left + CENTRO_OJOS.x * escala;
-    const ojosY = r.top + CENTRO_OJOS.y * escala;
-    const dx = clientX - ojosX;
-    const dy = clientY - ojosY;
-    const dist = Math.hypot(dx, dy) || 1;
-    const fuerza = Math.min(1, dist / 140);
-    this.svg.style.setProperty('--mx', ((dx / dist) * 5.5 * fuerza).toFixed(2));
-    this.svg.style.setProperty('--my', ((dy / dist) * 5 * fuerza).toFixed(2));
-    clearTimeout(this.temporizadorMirar);
-    this.temporizadorMirar = setTimeout(() => this.mirarAlFrente(), 1800);
-  }
-
-  mirarAlFrente() {
-    this.svg.style.setProperty('--mx', '0');
-    this.svg.style.setProperty('--my', '0');
   }
 
   // ---------- toques ----------

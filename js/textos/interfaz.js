@@ -1,7 +1,7 @@
 // Textos de la interfaz en un solo lugar: botones, avisos y saludos. Cortos y sin castigo.
 
 export const TEXTOS = {
-  titulo: 'De Peón a Rey',
+  titulo: 'Aprendiendo Ajedrez',
   siguiente: 'Siguiente',
   atras: 'Atrás',
   alMapa: 'Al mapa',

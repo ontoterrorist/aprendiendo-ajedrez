@@ -17,7 +17,7 @@
 
 /* ---------- barra superior ---------- */
 .barra { grid-area: barra; display: flex; align-items: center; gap: 8px; padding: 8px 10px 0; min-height: 60px; }
-.barra-titulo { flex: 1; margin: 0; text-align: center; font-size: clamp(1.2rem, 4.5vw, 1.8rem); font-weight: 900; color: var(--naranja-osc); }
+.barra-titulo { flex: 1; margin: 0; text-align: center; font-size: clamp(1.2rem, 4.5vw, 1.8rem); font-weight: 900; color: var(--naranja); }
 .puntos { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; }
 .app[data-pantalla="mapa"] .puntos,
 .app[data-pantalla="mapa"] [aria-label="Ir al mapa"] { display: none; }
@@ -35,7 +35,7 @@
 .app[data-pantalla="mapa"] .nav { display: none; }
 .boton-nav { min-height: 56px; white-space: nowrap; } /* "Al mapa" jamas se parte en dos lineas */
 .nav-centro { display: flex; justify-content: center; gap: 8px; min-width: 0; }
-.boton-principal[aria-disabled="true"] { background: #cfc8e6; border-color: #9a92bd; color: #5b5585; box-shadow: none; }
+.boton-principal[aria-disabled="true"] { background: #2f2a63; border-color: #4d4690; color: #8a82c0; box-shadow: none; }
 .boton-principal.listo { animation: latido-boton 1.2s ease-in-out infinite; }
 @keyframes latido-boton { 50% { transform: scale(1.06); } }
 
@@ -57,7 +57,7 @@
   .guia { overflow-y: auto; align-self: start; max-height: 100%; }
   .guia .avatar { flex-direction: column; align-items: center; }
   .guia .globo { width: 100%; flex: none; }
-  .guia .globo::before { left: 50%; top: -12px; margin-left: -9px; border-left-width: 3px; border-bottom-width: 0; border-top: 3px solid var(--tinta); transform: rotate(45deg); }
+  .guia .globo::before { left: 50%; top: -12px; margin-left: -9px; border-left-width: 3px; border-bottom-width: 0; border-top: 3px solid var(--borde); transform: rotate(45deg); }
   /* en la columna angosta: las acciones (pista, muéstrame) arriba y Atrás / Siguiente abajo, cada uno con su mitad */
   .nav { display: flex; flex-wrap: wrap; padding-right: 10px; }
   .nav-centro { order: -1; flex: 1 1 100%; }

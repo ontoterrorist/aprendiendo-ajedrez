@@ -22,7 +22,7 @@ try {
   verificar(alcance === `${url}/`, `el alcance del service worker es ${alcance} y se esperaba ${url}/`);
 
   const guardado = await pagina.evaluate(async () => {
-    const nombres = (await caches.keys()).filter((n) => n.startsWith('de-peon-a-rey-'));
+    const nombres = (await caches.keys()).filter((n) => n.startsWith('aprendiendo-ajedrez-'));
     const cache = nombres.length ? await caches.open(nombres[0]) : null;
     return { nombres, entradas: cache ? (await cache.keys()).length : 0 };
   });

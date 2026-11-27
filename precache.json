@@ -1,11 +1,15 @@
 {
-  "version": "3fd745185fdd",
+  "version": "2f50b0f3126e",
   "archivos": [
     "assets/fondo.svg",
     "assets/icono-192.png",
     "assets/icono-512.png",
     "assets/icono-maskable-512.png",
     "assets/icono.svg",
+    "assets/pipo/contento.png",
+    "assets/pipo/pensando.png",
+    "assets/pipo/reposo.png",
+    "assets/pipo/sorprendido.png",
     "css/adultos.css",
     "css/avatar.css",
     "css/base.css",
