@@ -76,7 +76,7 @@ js/
   tablero/             tablero SVG, piezas, marcas, arrastre
   reglas/              posiciones (chess.js y validador propio de piezas sueltas), objetivos, diagnóstico de errores
   sesion/              ejercicios, pistas que escalan, partida contra Pipo
-  avatar/              Pipo (pixel art en assets/pipo/) con sus estados; el arte se regenera con tools/pipo-arte.mjs
+  avatar/              Pipo (pixel art en assets/pipo/) y sus accesorios (assets/accesorios/); el arte se regenera con tools/pipo-arte.mjs
   ui/apilado.js        sprite stacking: Pipo y las medallas giran en 3D falso (assets/apilados/, se regeneran con
                        python tools/arte/apilados.py; necesita Python con Pillow y NumPy)
   motor/               el rival: minimax con poda alfa-beta, 3 niveles
