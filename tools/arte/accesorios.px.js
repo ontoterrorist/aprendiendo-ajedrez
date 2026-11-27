@@ -26,6 +26,20 @@ pal({
 const patron = (x, y, filas) => (c) =>
   filas.forEach((fila, j) => [...fila].forEach((color, i) => { if (color !== '.') c.px(x + i, y + j, color); }));
 
+/** Patrón con contorno propio, para piezas con huecos (el contorno de pxl taparía los huecos).
+ *  Letras = color relleno · ' ' = hueco (deja ver a Pipo) · '.' = fuera. Lo pintado junto a un hueco o al borde queda en `contorno`. */
+const patronConContorno = (x, y, filas, contorno) => {
+  const tipo = (i, j) => { const k = filas[j]?.[i]; return k === undefined || k === '.' ? 'fuera' : k === ' ' ? 'hueco' : 'relleno'; };
+  const vecinos = (i, j, diagonales) =>
+    [[1, 0], [-1, 0], [0, 1], [0, -1], ...(diagonales ? [[1, 1], [1, -1], [-1, 1], [-1, -1]] : [])].map(([di, dj]) => tipo(i + di, j + dj));
+  return (c) => filas.forEach((fila, j) => [...fila].forEach((k, i) => {
+    const t = tipo(i, j);
+    const borde = t === 'relleno' ? vecinos(i, j, false).includes('hueco') : t === 'fuera' && vecinos(i, j, true).includes('relleno');
+    if (borde) c.px(x + i, y + j, contorno);
+    else if (t === 'relleno') c.px(x + i, y + j, k);
+  }));
+};
+
 /** Una capa de un accesorio: sprite de 38x46 con contorno de color `contorno`, que lo deja en 40x48.
  *  Con contorno null (lo dibuja el propio arte) se centra a mano en 40x48 para que encaje igual. */
 function capa(id, parte, contorno, ...ops) {
@@ -61,28 +75,58 @@ simetrica('corona', 'cabeza', 'O', [
   px(8, 1, 'r'), px(12, 2, 'b'), px(18, 0, 'r'), px(10, 7, 'e'), px(14, 7, 'r'), px(18, 7, 'b'),
 ]);
 
+// Casco de caballero: cúpula de acero, borde remachado, cresta central y protector de nariz (cae entre los ojos, que quedan libres).
 simetrica('casco', 'cabeza', 'A', [
-  clip((x, y) => y <= 9, ellipse(18, 9, 10.5, 8.5, 'a')),
-  vline(18, 1, 8, 'z'), rect(8, 8, 11, 2, 'z'), hline(8, 9, 11, 'A'), rect(18, 6, 1, 3, 'o'),
+  // sube un pixel (la cúpula acaba en y = 7) para dejar libre la ceja levantada de "pensando", que está en y = 9
+  patron(8, 1, [
+    '.....aaaaaz',
+    '...aafaaaaz',
+    '..aaaaaaaaz',
+    '.aaaaaaaaaz',
+    'aaaaaaaaaaz',
+    'zzzzzzzzzzz',
+    'zozzzozzzzz',
+    '..........z',
+    '..........z',
+    '..........z',
+    '..........z',
+    '..........z',
+    '..........z',
+    '..........z',
+    '..........z',
+    '..........z',
+    '..........z',
+    '..........z',
+    '..........z',
+  ]),
 ],
-// penacho rojo, hacia atrás
-poly([20, 0, 26, 0, 31, 3, 33, 9, 29, 6, 24, 5, 20, 5], 'r'), line(22, 1, 29, 3, 'q', 1));
+// penacho rojo que cae hacia atrás, con brillo
+poly([20, 0, 26, 0, 31, 2, 33, 8, 29, 5, 24, 4, 20, 4], 'r'), line(22, 1, 29, 2, 'q', 1), line(24, 3, 30, 5, 'R', 1));
 
 // Los ojos de Pipo están en x 13..15 y 22..24: las gafas los rodean sin taparlos. Sin contorno: un aro finito de 1 px.
 simetrica('gafas', 'cabeza', null, [
   ellipse(14.5, 14.5, 4.6, 4.8, 'h', true), ellipse(14.5, 14.5, 5.4, 5.6, 'h', true), hline(8, 13, 2, 'h'), px(10, 10, 'f'), px(11, 9, 'f'),
 ]);
 
-// Antifaz: una elipse turquesa con dos huecos grandes para que Pipo se vea siempre alegre (nada de bandido).
-// No usa contorno de pxl (se comería los huecos): el borde oscuro, alrededor de la mascara y de cada hueco, va pintado.
-const hueco = (g) => (x, y) => ((x + 0.5 - 14.5) / (3.4 + g)) ** 2 + ((y + 0.5 - 14.5) / (4.6 + g)) ** 2 <= 1;
+// Antifaz de héroe tipo dominó: el ala sube hacia afuera, los bordes exteriores se inclinan y el de abajo baja hacia el
+// puente de la nariz; huecos grandes para que Pipo se vea siempre alegre (nada de bandido). Tapa las cejas, como todo antifaz.
 simetrica('antifaz', 'cabeza', null, [
-  clip((x, y) => !hueco(0)(x, y), ellipse(18, 14.5, 11.5, 6.6, 'U')),
-  clip((x, y) => !hueco(0)(x, y), ellipse(18, 14.5, 10.5, 5.6, 'u')),
-  clip((x, y) => hueco(1)(x, y) && !hueco(0)(x, y), rect(0, 0, 38, 46, 'U')),
-  hline(8, 11, 4, 'j'),
-  // alas de máscara: suben hacia afuera
-  poly([7, 12, 4, 8, 9, 10], 'U'), poly([8, 12, 6, 9, 10, 10], 'u'),
+  patronConContorno(3, 7, [
+    '................',
+    '................',
+    '...u............',
+    '...ujjjjjuuuuuuu',
+    '...uuuuuu      u',
+    '...uuuuuu      u',
+    '...uuuuuu      u',
+    '...uuuuuu      u',
+    '....uuuuu      u',
+    '....uuuuu      u',
+    '.....uuuu      u',
+    '.....uuuuuuuuuuu',
+    '........uuuuuuuu',
+    '................',
+  ], 'U'),
 ]);
 
 // ---------- detrás del cuerpo ----------
