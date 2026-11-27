@@ -7,12 +7,14 @@
 /* overflow visible: la sombra del fondo se sale un poco del viewBox y no debe cortarse */
 .tablero-svg { width: 100%; height: 100%; display: block; overflow: visible; touch-action: none; user-select: none; -webkit-user-select: none; }
 /* La sombra va solo en el fondo, para que no ensucie las coordenadas */
-.capa-fondo { filter: drop-shadow(0 6px 0 rgba(43, 38, 80, 0.2)); }
+.capa-fondo { filter: drop-shadow(0 8px 0 rgba(43, 38, 80, 0.22)); }
 
 .casilla.clara { fill: var(--casilla-clara); }
 .casilla.oscura { fill: var(--casilla-oscura); }
-.marco { fill: none; stroke: #5a4a8a; stroke-width: 10; pointer-events: none; }
-.coord { font: 800 36px var(--fuente); fill: #5a4a8a; }
+/* marco redondeado y gordito, color madera de juguete; el radio cubre las esquinas de las casillas */
+.marco { fill: none; stroke: #8a5fd0; stroke-width: 16; pointer-events: none; }
+.marco-brillo { fill: none; stroke: rgba(255, 255, 255, 0.45); stroke-width: 3; pointer-events: none; }
+.coord { font: 800 36px var(--fuente); fill: #5b3fa3; }
 
 /* piezas: el color llega por variables que hereda el <use> */
 .pz.blanca { --pf: #fffaf0; --ps: #6a4326; --pd: #b08968; }

@@ -50,7 +50,10 @@ export class Tablero {
       const { x, y } = posicion(sq);
       this.capaFondo.append(s('rect', { class: esOscura(sq) ? 'casilla oscura' : 'casilla clara', x, y, width: CASILLA, height: CASILLA, 'data-sq': sq }));
     }
-    this.capaFondo.append(s('rect', { class: 'marco', x: 0, y: 0, width: 800, height: 800, rx: 6 }));
+    this.capaFondo.append(
+      s('rect', { class: 'marco', x: 0, y: 0, width: 800, height: 800, rx: 18 }),
+      s('rect', { class: 'marco-brillo', x: -4, y: -4, width: 808, height: 808, rx: 22 }),
+    );
   }
 
   #dibujarCoordenadas() {

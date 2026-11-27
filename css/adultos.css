@@ -13,7 +13,7 @@
 .ficha-nombre { font-size: 0.95rem; font-weight: 800; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
 .perfil[aria-pressed="true"], .ficha-opcion[aria-pressed="true"] { background: #fff7e0; border-color: var(--naranja-osc); box-shadow: 0 0 0 4px rgba(255, 122, 61, 0.35), var(--sombra); }
 /* la marca de "elegido" es una forma (check), no solo el borde de color */
-.perfil[aria-pressed="true"]::after, .ficha-opcion[aria-pressed="true"]::after { content: ""; position: absolute; top: -9px; right: -9px; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--tinta); background: var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.perfil[aria-pressed="true"]::after, .ficha-opcion[aria-pressed="true"]::after { content: ""; position: absolute; top: -9px; right: -9px; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--tinta); background: var(--verde-osc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; }
 
 .perfil-nuevo { display: flex; flex-direction: column; gap: 10px; }
 .perfil-nuevo[hidden] { display: none; }
@@ -52,5 +52,5 @@
 
 .interruptor { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 6px 14px; border: 3px solid var(--tinta); border-radius: 16px; background: #fff; text-align: left; }
 .interruptor-estado { display: inline-flex; align-items: center; gap: 4px; padding: 2px 12px 2px 8px; border-radius: 20px; background: #e9e5f5; font-weight: 900; }
-.interruptor[aria-checked="true"] .interruptor-estado { background: var(--verde); color: #fff; }
+.interruptor[aria-checked="true"] .interruptor-estado { background: var(--verde); color: var(--tinta); }
 .boton-peligro.confirmando { border-color: var(--rojo); color: var(--rojo); }

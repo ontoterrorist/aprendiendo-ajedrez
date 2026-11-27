@@ -1,6 +1,7 @@
 {
-  "version": "6f02805ffaea",
+  "version": "3fd745185fdd",
   "archivos": [
+    "assets/fondo.svg",
     "assets/icono-192.png",
     "assets/icono-512.png",
     "assets/icono-maskable-512.png",

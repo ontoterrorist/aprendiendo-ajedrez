@@ -3,7 +3,7 @@
 
 /* ---------- encabezado del mapa ---------- */
 .mapa-cabecera { align-items: center; flex-wrap: wrap; gap: 8px; }
-.mapa-racha { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 2px 14px 2px 10px; border: 3px solid var(--tinta); border-radius: 28px; background: var(--papel); color: var(--naranja); font-size: 1.3rem; box-shadow: var(--sombra); }
+.mapa-racha { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 2px 14px 2px 10px; border: 3px solid var(--tinta); border-radius: 28px; background: var(--papel); color: var(--naranja-osc); font-size: 1.3rem; box-shadow: var(--sombra); }
 .mapa-racha b { color: var(--tinta); }
 .boton-insignia { position: relative; }
 .insignia { position: absolute; top: -6px; right: -6px; min-width: 24px; height: 24px; padding: 0 5px; display: grid; place-items: center; border-radius: 12px; background: var(--rojo); color: #fff; border: 2px solid var(--tinta); font-size: 0.85rem; font-weight: 900; }
@@ -19,7 +19,7 @@
 .tesoro .pipo.mini { width: 72px; }
 .tesoro-nombre { font-size: 0.85rem; font-weight: 800; line-height: 1.15; text-align: center; }
 .tesoro.puesto { background: #fff7e0; border-color: var(--naranja-osc); box-shadow: 0 0 0 4px rgba(255, 122, 61, 0.35), var(--sombra); }
-.tesoro-puesto { display: none; position: absolute; top: -9px; right: -9px; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: var(--verde); color: #fff; border: 3px solid var(--tinta); }
+.tesoro-puesto { display: none; position: absolute; top: -9px; right: -9px; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: var(--verde-osc); color: #fff; border: 3px solid var(--tinta); }
 .tesoro.puesto .tesoro-puesto { display: grid; }
 .tesoro.cerrado, .tesoro.cerrada { border-style: dashed; border-color: #9a92bd; background: #e9e5f5; color: #8c86a8; box-shadow: none; }
 .tesoro-candado { display: grid; place-items: center; height: 86px; }

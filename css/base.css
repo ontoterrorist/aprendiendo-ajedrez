@@ -1,25 +1,31 @@
 /* Base: colores, tipografía grande y redondeada, botones de al menos 48 px. Sin recursos externos. */
 :root {
   --fuente: ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  /* Colores vivos de juguete. Regla: sobre un color vivo (naranja, verde) va texto oscuro (--tinta);
+     el texto blanco solo va sobre los tonos -osc. tests/contraste.test.mjs comprueba los pares (AA, 4.5:1). */
   --fondo: #fff4dc;
   --fondo-2: #ffe8b8;
+  --cielo: #d9f0ff;
   --tinta: #2b2650;
   --tinta-suave: #5b5585;
   --papel: #ffffff;
-  --naranja: #ff7a3d;
-  --naranja-osc: #d95a1f;
-  --azul: #4a7bd8;
+  --naranja: #ffa23d;
+  --naranja-osc: #b24e0a;
+  --azul: #5b8def;
   --azul-osc: #2f5fc4;
-  --verde: #2fb386;
-  --verde-osc: #1d8a64;
+  --verde: #46d3a2;
+  --verde-osc: #137a57;
+  --rosa: #ff7eb6;
+  --lila: #9b7bea;
   --rojo: #d7263d;
   --oro: #ffc83d;
-  --oro-osc: #d98a00;
-  --casilla-clara: #fdf0d0;
-  --casilla-oscura: #6fb3a1;
-  --radio: 20px;
+  --oro-osc: #b86f00;
+  --casilla-clara: #fff3d6;
+  --casilla-oscura: #74c9b0;
+  --radio: 22px;
   --dur-mov: 0.34s;
-  --sombra: 0 4px 0 rgba(43, 38, 80, 0.18);
+  --sombra: 0 5px 0 rgba(43, 38, 80, 0.2);
+  --brillo: inset 0 3px 0 rgba(255, 255, 255, 0.55); /* el reflejo de arriba que hace gorditos a los botones */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -27,7 +33,9 @@
 html, body {
   height: 100%;
   margin: 0;
-  background: var(--fondo);
+  /* cielo suave que baja a crema, con nubecitas y confeti muy tenues (assets/fondo.svg, propio) */
+  background: url("../assets/fondo.svg") 0 0 / 260px, linear-gradient(180deg, var(--cielo) 0%, #fff8e8 40%, var(--fondo) 100%) no-repeat fixed;
+  background-color: var(--fondo);
   color: var(--tinta);
   font-family: var(--fuente);
   font-weight: 700;
@@ -53,17 +61,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   min-width: 52px;
   padding: 0 22px;
   border: 3px solid var(--tinta);
-  border-radius: 28px;
+  border-radius: 30px;
   background: var(--papel);
   font-size: 1.1rem;
   font-weight: 800;
-  box-shadow: var(--sombra);
+  box-shadow: var(--brillo), var(--sombra);
   transition: transform 0.12s, box-shadow 0.12s;
   user-select: none;
 }
-.boton:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(43, 38, 80, 0.18); }
-.boton-principal { background: var(--naranja); color: #fff; border-color: var(--naranja-osc); }
-.boton-verde { background: var(--verde); color: #fff; border-color: var(--verde-osc); }
+/* al tocarlo se hunde y se aprieta un poquito */
+.boton:active { transform: translateY(4px) scale(0.98); box-shadow: var(--brillo), 0 1px 0 rgba(43, 38, 80, 0.2); }
+.boton-principal { background: var(--naranja); color: var(--tinta); border-color: var(--naranja-osc); box-shadow: var(--brillo), 0 5px 0 var(--naranja-osc); }
+.boton-verde { background: var(--verde); color: var(--tinta); border-color: var(--verde-osc); box-shadow: var(--brillo), 0 5px 0 var(--verde-osc); }
+.boton-principal:active { box-shadow: var(--brillo), 0 1px 0 var(--naranja-osc); }
+.boton-verde:active { box-shadow: var(--brillo), 0 1px 0 var(--verde-osc); }
 .boton-suave { background: #fff; }
 .boton-chico { min-height: 48px; min-width: 48px; padding: 0 16px; font-size: 1rem; }
 .boton:disabled, .boton[aria-disabled="true"] { background: #e6e0f0; color: #8c86a8; border-color: #b7b0cf; box-shadow: none; cursor: not-allowed; }
@@ -77,10 +88,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 3px solid var(--tinta);
   border-radius: 50%;
   background: var(--papel);
-  box-shadow: var(--sombra);
+  box-shadow: var(--brillo), var(--sombra);
 }
 .boton-icono.boton-chico { width: 48px; height: 48px; }
-.boton-icono:active { transform: translateY(3px); box-shadow: none; }
+.boton-icono:active { transform: translateY(4px) scale(0.97); box-shadow: var(--brillo); }
 .boton-icono[aria-pressed="true"] { background: var(--oro); }
 .boton-icono[aria-disabled="true"] { opacity: 0.55; box-shadow: none; } /* cerrado a propósito: sigue tocable para que Pipo explique */
 

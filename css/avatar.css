@@ -118,9 +118,10 @@
   min-width: 0;
   background: var(--papel);
   border: 3px solid var(--tinta);
-  border-radius: var(--radio);
-  padding: 10px 16px;
-  box-shadow: var(--sombra);
+  border-radius: 28px;
+  padding: 10px 18px;
+  box-shadow: var(--brillo), var(--sombra);
+  transform-origin: 0 40px; /* nace desde la colita, junto a Pipo */
   font-size: clamp(1.05rem, 0.9rem + 1.1vw, 1.5rem);
   line-height: 1.25;
 }
@@ -139,5 +140,5 @@
 .globo-texto { margin: 0; overflow-wrap: anywhere; }
 .globo-acciones { display: flex; flex-wrap: wrap; gap: 8px; }
 .globo-acciones:not(:empty) { margin-top: 8px; }
-.globo-aparece { animation: globoAparece 0.25s ease-out; }
-@keyframes globoAparece { from { transform: scale(0.92); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
+.globo-aparece { animation: globoAparece 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes globoAparece { from { transform: scale(0.82); opacity: 0.3; } to { transform: scale(1); opacity: 1; } }
