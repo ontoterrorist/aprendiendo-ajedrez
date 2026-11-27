@@ -3,6 +3,7 @@
 import { h } from '../../ui/dom.js';
 import { icono } from '../../ui/iconos.js';
 import { miniPipo } from '../../avatar/vestuario.js';
+import { apilado, pipoGiratorio } from '../../ui/apilado.js';
 import { idsDeEjercicios } from '../../lecciones.js';
 import { calificacionUnidad, MAX_ESTRELLAS } from '../../gamificacion/estrellas.js';
 import { TEXTOS } from '../../textos/interfaz.js';
@@ -31,7 +32,7 @@ function tarjetaAccesorio(acc, ctx) {
   return h('div', { class: 'premio-accesorio', 'data-accesorio': acc.id }, miniPipo(acc.id), h('div', { class: 'premio-accesorio-texto' }, h('b', {}, TEXTOS.nuevoAccesorio(acc.nombre)), boton));
 }
 
-const chipMedalla = (m) => h('span', { class: 'chip-medalla' }, icono(m.icono, 26), h('b', {}, m.nombre));
+const chipMedalla = (m, ctx) => h('span', { class: 'chip-medalla' }, apilado(`medalla-${m.id}`, { escala: 1, gira: ctx.animar }), h('b', {}, m.nombre));
 
 export function crearPremio(slide, ctx) {
   const ids = idsDeEjercicios(ctx.leccion);
@@ -47,7 +48,9 @@ export function crearPremio(slide, ctx) {
     h('div', { class: 'confeti-caja', 'aria-hidden': 'true' }, confeti()),
     h('h1', { class: 'premio-titulo' }, TEXTOS.premioTitulo),
     h('div', { class: 'premio-estrellas', role: 'img', 'aria-label': TEXTOS.estrellasGanadas(nota) }, estrellas),
-    h('div', { class: 'medalla' }, icono('medalla', 150), h('span', { class: 'medalla-icono' }, icono(ctx.meta.icono, 56))),
+    h('div', { class: 'premio-vitrina' },
+      h('div', { class: 'medalla' }, icono('medalla', 150), h('span', { class: 'medalla-icono' }, icono(ctx.meta.icono, 56))),
+      h('div', { class: 'pipo-gira' }, pipoGiratorio(ctx.animar))),
     h('p', { class: 'premio-total' }, TEXTOS.estrellasGanadas(suma), ` de ${ids.length * MAX_ESTRELLAS}`),
     extras);
 
@@ -59,7 +62,7 @@ export function crearPremio(slide, ctx) {
       const { medallas, accesorio } = ctx.completar();
       ctx.sonido.reproducir('medalla');
       extras.replaceChildren(
-        ...(medallas.length ? [h('div', { class: 'premio-medallas' }, medallas.map(chipMedalla))] : []),
+        ...(medallas.length ? [h('div', { class: 'premio-medallas' }, medallas.map((m) => chipMedalla(m, ctx)))] : []),
         ...(accesorio ? [tarjetaAccesorio(accesorio, ctx)] : []));
       el.classList.toggle('con-extras', extras.childElementCount > 0);
 

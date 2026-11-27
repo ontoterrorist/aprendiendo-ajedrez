@@ -23,8 +23,14 @@
 .tesoro.puesto .tesoro-puesto { display: grid; }
 .tesoro.cerrado, .tesoro.cerrada { border-style: dashed; border-color: #4d4690; background: #1d1a42; color: #8a82c0; box-shadow: none; }
 .tesoro-candado { display: grid; place-items: center; height: 86px; }
-.medalla-disco { display: grid; place-items: center; width: 64px; height: 64px; margin-top: 4px; border-radius: 50%; background: var(--oro); color: var(--sobre-color); border: 3px solid var(--oro-osc); }
-.medalla-tarjeta.cerrada .medalla-disco { background: #2a2650; border-color: #4d4690; color: #8a82c0; }
+/* sprites apilados (js/ui/apilado.js): pixel art a tamaño entero, sin suavizar */
+.apilado { image-rendering: pixelated; max-width: 100%; }
+.apilado.sin-imagen { visibility: hidden; }
+.pipo-gira { display: flex; justify-content: center; filter: drop-shadow(0 5px 0 rgba(0, 0, 0, 0.35)); }
+.medalla-3d { position: relative; display: grid; place-items: center; }
+.medalla-3d .apilado { filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35)); }
+.medalla-tarjeta.cerrada .apilado { filter: brightness(0.3) saturate(0.4); }
+.medalla-candado { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; color: #c9c2f2; }
 
 /* Pipo chiquito de las tarjetas: quieto, sin balanceo ni parpadeo (son 16 a la vez) */
 .pipo.mini, .pipo.mini * { animation: none !important; }
@@ -42,3 +48,5 @@
 .premio.con-extras .medalla > svg { width: clamp(64px, 12dvh, 96px); }
 .premio.con-extras .premio-estrella svg { width: clamp(40px, 8dvh, 56px); }
 .premio.con-extras .premio-titulo { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+.premio-vitrina { display: flex; align-items: flex-end; justify-content: center; gap: 12px; }
+.chip-medalla .apilado { margin: -14px 0; } /* la medalla chiquita sobresale del chip */
