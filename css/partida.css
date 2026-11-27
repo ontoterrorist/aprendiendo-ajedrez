@@ -10,7 +10,14 @@
 .nivel-estrellas { display: flex; gap: 2px; }
 .nivel-estrellas .llena { color: var(--oro); }
 .nivel-estrellas .vacia { color: #c9c3df; }
-.consigna .boton { flex: none; }
+/* Al terminar aparecen las estrellas y "Otra partida". En vertical la fila se parte en dos (el texto arriba, a todo el ancho)
+   en vez de aplastarlo en una columna de seis líneas. En horizontal todo sigue en una fila: ahí la altura es lo escaso. */
+.partida-juego .consigna .boton { flex: none; }
+.partida-juego .ganadas:empty { display: none; }
+@media (max-aspect-ratio: 11/10) {
+  .partida-juego .consigna { flex-wrap: wrap; justify-content: center; }
+  .partida-juego .consigna-texto { flex: 1 1 100%; }
+}
 
 /* Celular apaisado: los niveles se ponen en fila para que quepan sin desplazarse */
 @media (min-aspect-ratio: 11/10) and (max-height: 480px) {

@@ -126,9 +126,9 @@ export default {
     {
       tipo: 'partida',
       id: 'u15-partida',
-      texto: 'Ahora jugamos una partida de verdad. Tu llevas las blancas. Elige como juega Pipo.',
+      texto: '¡Una partida de verdad! Tú llevas las blancas. Elige cómo juega Pipo.',
       niveles: ['facil', 'medio', 'dificil'],
     },
-    { tipo: 'premio', texto: '¡Terminaste el camino! Ya sabes jugar al ajedrez.' },
+    { tipo: 'premio', texto: '¡Terminaste el camino! Ya sabes jugar.' },
   ],
 };
