@@ -68,16 +68,19 @@ const casco = () => `
   ${forma('M56 40Q100 52 144 40L143 48Q100 60 57 48Z', '#8996b0', '#56627e')}
   ${forma('M91 8H109V17H91Z', ORO, ORO_OSC, 2.5)}`;
 
+// Los ojos de Pipo miden 15 x 17 y están en (78, 80) y (122, 80): los accesorios de la cara los dejan ver enteros.
 const gafas = () => `
-  <circle cx="78" cy="80" r="17.5" fill="#bfe6ff" fill-opacity="0.22" stroke="#4b2e12" stroke-width="3.5"/>
-  <circle cx="122" cy="80" r="17.5" fill="#bfe6ff" fill-opacity="0.22" stroke="#4b2e12" stroke-width="3.5"/>
-  ${linea('M95.5 79Q100 73 104.5 79M60.5 77L50 73M139.5 77L150 73', '#4b2e12', 3.5)}
-  ${linea('M68 72L73 67M112 72L117 67', '#fff', 2.5)}`;
+  <circle cx="78" cy="80" r="19.5" fill="#bfe6ff" fill-opacity="0.18" stroke="#e8573a" stroke-width="3.5"/>
+  <circle cx="122" cy="80" r="19.5" fill="#bfe6ff" fill-opacity="0.18" stroke="#e8573a" stroke-width="3.5"/>
+  ${linea('M97.5 78Q100 73 102.5 78M58.5 76L48 72M141.5 76L152 72', '#e8573a', 3.5)}
+  ${linea('M66 68L71 63M110 68L115 63', '#fff', 2.5)}`;
 
+/** Antifaz de héroe: turquesa y delgado, con huecos grandes para que Pipo se vea siempre alegre (nada de bandido). */
 const antifaz = () => `
-  <path fill-rule="evenodd" ${t('#3f3fa6', '#1d1d5c')} d="M52 68Q60 54 78 55Q100 62 122 55Q140 54 148 68Q152 90 140 99Q122 101 112 95Q100 91 88 95Q78 101 60 99Q48 90 52 68Z
-    M64 80a14 15.5 0 1 0 28 0a14 15.5 0 1 0-28 0Z M108 80a14 15.5 0 1 0 28 0a14 15.5 0 1 0-28 0Z"/>
-  ${linea('M58 66Q64 60 72 60M128 60Q136 60 142 66', '#8a8af0', 2.5)}`;
+  <path fill-rule="evenodd" ${t('#35c9b5', '#14806f')} d="M47 70Q55 57 78 58Q100 63 122 58Q145 57 153 70Q157 93 143 104Q122 107 112 99Q100 95 88 99Q78 107 57 104Q43 93 47 70Z
+    M58 80a20 21 0 1 0 40 0a20 21 0 1 0-40 0Z M102 80a20 21 0 1 0 40 0a20 21 0 1 0-40 0Z"/>
+  ${estrella(100, 80, 6.5, '#fff', '#14806f', 1.5)}
+  ${linea('M52 70Q56 63 66 62M148 70Q144 63 134 62', '#a6f3e6', 2.5)}`;
 
 // ---------- detrás del cuerpo ----------
 const capa = () => `
@@ -151,13 +154,16 @@ const varita = () => `
   ${chispa(166, 90)}${chispa(197, 134)}`;
 
 /** Definiciones: id -> { detras, delante, cabeza } (cada parte es una función que da el SVG en texto). */
+/** Los gorros se apoyan un poco más arriba para dejar ver las cejas: Pipo siempre muestra su expresión. */
+const sobreLasCejas = (dibujo) => () => `<g transform="translate(0 -7)">${dibujo()}</g>`;
+
 const DEFINICIONES = {
-  gorra: { cabeza: gorra },
-  sombrero: { cabeza: sombrero },
+  gorra: { cabeza: sobreLasCejas(gorra) },
+  sombrero: { cabeza: sobreLasCejas(sombrero) },
   capa: { detras: capa },
-  corona: { cabeza: corona },
+  corona: { cabeza: sobreLasCejas(corona) },
   escudo: { delante: escudo },
-  casco: { cabeza: casco },
+  casco: { cabeza: sobreLasCejas(casco) },
   botas: { delante: botas },
   gafas: { cabeza: gafas },
   antorcha: { delante: antorcha },

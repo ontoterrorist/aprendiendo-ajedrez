@@ -1,16 +1,16 @@
 // Pipo: caballito de ajedrez de madera con bufanda roja. Dibujo original.
 // Cada parte lleva una clase para animarla desde css/avatar.css:
 //   p-todo (balanceo y saltos) · p-cabeza · p-orejas · p-ojos (blanco, pupila, parpado, feliz)
-//   p-cejas · p-boca (b-sonrisa, b-abierta, b-o, b-recta, b-hm) · p-bufanda (p-cola)
+//   p-cejas · p-boca (b-sonrisa, b-sonrisita, b-picaro, b-abierta, b-o) · p-bufanda (p-cola)
 //   p-pensando (puntitos) · p-animo (rayitas de ánimo) · p-brillos (celebración) · p-accesorio (gorras y capas, unidad 2+)
 import { svgDesdeTexto } from '../ui/dom.js';
 
 const ojo = (lado, x) => `
   <g class="ojo ojo-${lado}" transform="translate(${x} 80)">
-    <ellipse class="blanco" rx="12.5" ry="14.5"/>
-    <g class="pupila"><circle r="7.5"/><circle class="brillito" cx="2.6" cy="-3" r="2.6"/></g>
-    <ellipse class="parpado" rx="13.5" ry="15.5"/>
-    <path class="feliz" d="M-11 5Q0 -11 11 5"/>
+    <ellipse class="blanco" rx="15" ry="17"/>
+    <g class="pupila"><circle r="10"/><circle class="brillito" cx="3.6" cy="-4.6" r="3.8"/><circle class="brillito" cx="-3.8" cy="4.2" r="1.9"/></g>
+    <ellipse class="parpado" rx="16" ry="18"/>
+    <path class="feliz" d="M-13 6Q0 -13 13 6"/>
   </g>`;
 
 const MARKUP = `
@@ -32,25 +32,25 @@ const MARKUP = `
     </g>
     <g class="p-cabeza">
       <g class="p-orejas">
-        <g class="oreja oreja-i"><path class="madera" d="M60 62Q46 26 60 12Q80 22 90 46Z"/><path class="interior" d="M63 52Q56 32 62 22Q73 30 80 44Z"/></g>
-        <g class="oreja oreja-d"><path class="madera" d="M140 62Q154 26 140 12Q120 22 110 46Z"/><path class="interior" d="M137 52Q144 32 138 22Q127 30 120 44Z"/></g>
+        <g class="oreja oreja-i"><path class="madera" d="M58 64Q42 26 57 8Q84 18 93 48Z"/><path class="interior" d="M62 54Q54 32 61 20Q74 28 82 44Z"/></g>
+        <g class="oreja oreja-d"><path class="madera" d="M142 64Q158 26 143 8Q116 18 107 48Z"/><path class="interior" d="M138 54Q146 32 139 20Q126 28 118 44Z"/></g>
       </g>
       <path class="melena" d="M52 74Q34 82 40 106Q44 90 54 90ZM148 74Q166 82 160 106Q156 90 146 90Z"/>
       <ellipse class="cara" cx="100" cy="84" rx="48" ry="45"/>
       <path class="veta" d="M62 50Q70 44 80 46M122 44Q132 44 140 52"/>
       <path class="melena" d="M74 50Q100 0 126 50Q112 34 100 54Q88 34 74 50Z"/>
-      <ellipse class="hocico" cx="100" cy="110" rx="30" ry="21"/>
-      <ellipse class="nariz" cx="90" cy="108" rx="3.4" ry="4.6"/><ellipse class="nariz" cx="110" cy="108" rx="3.4" ry="4.6"/>
-      <circle class="mejilla" cx="62" cy="104" r="9"/><circle class="mejilla" cx="138" cy="104" r="9"/>
+      <ellipse class="hocico" cx="100" cy="112" rx="30" ry="20"/>
+      <ellipse class="nariz" cx="90" cy="110" rx="3.4" ry="4.4"/><ellipse class="nariz" cx="110" cy="110" rx="3.4" ry="4.4"/>
+      <ellipse class="mejilla" cx="60" cy="103" rx="10" ry="7"/><ellipse class="mejilla" cx="140" cy="103" rx="10" ry="7"/>
       <g class="p-ojos">${ojo('i', 78)}${ojo('d', 122)}</g>
-      <g class="p-cejas"><path class="ceja ceja-i" d="M64 60Q78 52 92 60"/><path class="ceja ceja-d" d="M108 60Q122 52 136 60"/></g>
+      <g class="p-cejas"><path class="ceja ceja-i" d="M65 57Q78 47 91 56"/><path class="ceja ceja-d" d="M109 56Q122 47 135 57"/></g>
       <g class="p-boca">
-        <path class="b-sonrisa" d="M86 121Q100 133 114 121"/>
-        <path class="b-abierta" d="M84 119Q100 148 116 119Z"/>
-        <ellipse class="b-lengua" cx="100" cy="132" rx="7" ry="4.5"/>
-        <ellipse class="b-o" cx="100" cy="126" rx="6.5" ry="8.5"/>
-        <path class="b-recta" d="M91 124H109"/>
-        <path class="b-hm" d="M89 125Q94.5 120 100 125T111 125"/>
+        <path class="b-sonrisa" d="M85 121Q100 136 115 121"/>
+        <path class="b-abierta" d="M83 119Q100 150 117 119Z"/>
+        <ellipse class="b-lengua" cx="100" cy="129.5" rx="8" ry="4.2"/>
+        <ellipse class="b-o" cx="100" cy="127" rx="6" ry="8"/>
+        <path class="b-sonrisita" d="M91 122Q100 129 109 122"/>
+        <path class="b-picaro" d="M88 124Q100 131 113 120"/>
       </g>
     </g>
     <g class="p-animo"><path d="M34 46L18 38M30 66L12 66M166 46L182 38M170 66L188 66"/></g>
