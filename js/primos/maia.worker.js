@@ -22,6 +22,7 @@ importScripts(new URL('../../vendor/ort/ort.wasm.min.js', self.location.href).hr
 ort.env.wasm.wasmPaths = new URL('../../vendor/ort/', self.location.href).href;
 // Un solo hilo: no hace falta aislamiento entre orígenes para este modelo y evita crear más workers dentro del worker.
 ort.env.wasm.numThreads = 1;
+ort.env.logLevel = 'error'; // ORT avisa de su CPU al arrancar y no hay nada que hacer con ese aviso
 
 let sesion = null;
 
@@ -31,7 +32,7 @@ async function iniciar(modeloUrl) {
   if (!respuesta) return postMessage({ tipo: 'estado', estado: 'sin-modelo' });
   // 'basic' y no el 'all' por defecto: los autores midieron que 'basic' da exactamente las salidas del modelo sin
   // optimizar, mientras 'all' mueve las probabilidades hasta 0,64 puntos y arranca más lento.
-  sesion = await ort.InferenceSession.create(await respuesta.arrayBuffer(), { graphOptimizationLevel: 'basic' });
+  sesion = await ort.InferenceSession.create(await respuesta.arrayBuffer(), { graphOptimizationLevel: 'basic', logSeverityLevel: 3 }); // 3 = solo errores: ORT avisa de su CPU y nada más
   return postMessage({ tipo: 'estado', estado: 'listo' });
 }
 

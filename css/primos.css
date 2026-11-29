@@ -56,3 +56,9 @@
 .primos-final { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .primos-final[hidden] { display: none; }
 .primos-nota { margin: 0; text-align: center; font-size: 0.9rem; color: var(--tinta-suave); }
+ 
+/* Con la partida en curso, en pantallas bajas (celular apaisado) el tablero necesita el alto que ocupa la barra de arriba. */ 
+@media (max-height: 700px) { .app[data-diapositiva="primos-partida"] .herramientas { display: none; } } 
+ 
+/* Apaisado: tres filas del alto de su contenido y una cuarta que se lleva el resto, para que el tablero ocupe todo el alto aunque haya poco texto al lado. */ 
+@media (min-aspect-ratio: 11/10) { .herr-con-tablero.primos-partida { grid-template-rows: repeat(3, min-content) minmax(0, 1fr); } } 

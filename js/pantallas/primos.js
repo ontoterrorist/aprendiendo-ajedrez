@@ -40,6 +40,7 @@ export async function mostrarPrimos(app) {
   let destruida = false;
 
   const volverAPipo = () => {
+    shell.pantalla('herramienta', 'primos'); // quita la marca de "partida en curso": vuelve la barra de arriba
     sesion?.destruir();
     sesion = null;
     restaurarGuia?.();
@@ -156,6 +157,7 @@ export async function mostrarPrimos(app) {
       frases: (banco) => comentarista?.deBanco(banco) ?? '',
     });
     restaurarGuia = shell.ponerGuia(primoAvatar);
+    shell.diapositiva('primos-partida'); // en pantallas bajas la barra de arriba se esconde para darle sitio al tablero (css/primos.css)
 
     const { tablero, caja } = crearCajaTablero({ ...app, animar: app.animar() }, undefined);
     caja.classList.add('herr-tablero');
