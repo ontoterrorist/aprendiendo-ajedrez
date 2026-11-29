@@ -83,12 +83,17 @@ function trazarCamino(lista, trazo) {
   trazo.replaceChildren(s('path', { d: `M${centros[0].join(' ')} ${curvas.join(' ')}` }));
 }
 
-/** Deja la isla actual a media pantalla (sin animación: el niño llega y ya está ahí). */
+/**
+ * Deja la isla actual a media altura de lo que se ve (sin animación: el niño llega y ya está ahí).
+ * El encabezado (título y pestañas de zona) es fijo y tapa la parte de arriba: en un celular bajo, centrar en todo el alto
+ * dejaba la isla escondida debajo de las pestañas.
+ */
 function centrarEn(mapa, isla) {
   if (!isla) return;
   const r = isla.getBoundingClientRect();
   const m = mapa.getBoundingClientRect();
-  mapa.scrollTop += r.top - m.top - (m.height - r.height) / 2;
+  const tapado = mapa.querySelector('.mapa-tope')?.getBoundingClientRect().height ?? 0;
+  mapa.scrollTop += r.top - m.top - tapado - (m.height - tapado - r.height) / 2;
 }
 
 export async function mostrarMapa(app, zonaId = 'aventura') {

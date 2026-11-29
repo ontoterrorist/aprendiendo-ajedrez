@@ -127,7 +127,45 @@ Cada `data/lecciones/uNN.js` exporta `{ id, numero, titulo, diapositivas }`. Los
 - **Descarga.** Maia-3 pesa unos 58 MB: se baja una sola vez, la primera vez que se juega, con aviso de wifi y barra de progreso, y queda en una caché propia (`primos-maia-v1`) que no se borra al actualizar la app. Quien no quiera esperar elige **Jugar en modo ahorro**: Stockfish (1,7 MB) con la fuerza limitada, sin descargar nada más. El código y el arte de los primos sí entran en el precache; los motores no.
 - **Aislamiento entre orígenes.** Stockfish necesita memoria compartida, y eso exige que la página esté aislada (cabeceras COOP `same-origin` y COEP `require-corp`). GitHub Pages no deja poner cabeceras, así que las agrega el service worker (`conAislamiento` en `sw.js`). En la primera visita la página todavía no está aislada: la pantalla de primos se recarga una sola vez por visita cuando el service worker ya la controla. Si aun así Stockfish no está disponible, el primo juega igual pero no comenta las jugadas. Maia no necesita nada de esto (corre con un solo hilo).
 - **Si algo falla** (sin conexión antes de bajar el modelo, un navegador muy viejo), el rival cae al minimax de `js/motor/` y la partida sigue.
-- **Calibración.** `node tools/torneo-primos.mjs` hace que los primos jueguen entre sí con los motores reales y ajusta un Elo observado. Resultados de la última corrida en la sección siguiente.
+- **Calibración.** `node tools/torneo-primos.mjs` hace que los primos jueguen entre sí con los motores reales y ajusta un Elo observado. Resultados de la última corrida abajo.
+
+### Rendimiento
+
+Medido en un equipo de escritorio con `node tools/latencia-primos.mjs` y en las partidas reales de `tools/humo-primos.mjs`:
+
+- Maia-3 tarda en cargar un segundo y contesta en 150 a 340 ms por jugada; en una partida completa (con el juez y el comentarista) el primo responde en una mediana de 530 ms y como máximo 780 ms.
+- Stockfish carga en unos 400 ms y juzga cada jugada del niño en menos de 120 ms (la app le da como máximo 3 s y sigue sin comentar si no responde).
+- Memoria: el heap de JavaScript queda en unos 20 MB (el modelo vive en el motor de WebAssembly, que no se ve ahí).
+- **No está medido en un celular real.** Chrome no frena los workers donde corren los motores, así que la simulación de CPU lenta no sirve para esto. Si en un aparato de gama media una jugada pasa de 2 s, la salida es el "modo ahorro" (Stockfish limitado), que ya existe y se elige al jugar.
+
+### Calibración (88 partidas entre primos, Maia-3 y Stockfish reales)
+
+Cada primo juega 4 partidas (2 con cada color) contra su vecino de arriba y de abajo, y contra el que está 3 puestos más allá; tope de 140 jugadas (4 partidas se resolvieron por material). El "Elo observado" es un ajuste de máxima verosimilitud anclado al promedio nominal (`--partidas=4 --pestanas=4 --saltos=1,3`, unos 12 minutos en un equipo de escritorio).
+
+| Primo | Elo del primo | Estilo | Partidas | Puntos | Elo observado |
+| --- | --- | --- | --- | --- | --- |
+| Pupi | 800 | natural | 8 | 3 | 997 |
+| Pepo | 900 | natural | 12 | 4,5 | 965 |
+| Pipa | 1000 | natural | 12 | 5 | 1050 |
+| Pipón | 1100 | natural | 16 | 11 | 1233 |
+| Pipina | 1200 | natural | 16 | 7 | 1121 |
+| Popo | 1300 | natural | 16 | 6,5 | 1141 |
+| Pepa | 1400 | natural | 16 | 5,5 | 1195 |
+| Pipolo | 1500 | natural | 16 | 6,5 | 1334 |
+| Pipita | 1600 | dinámico | 16 | 9,5 | 1668 |
+| Pipote | 1700 | posicional | 16 | 8,5 | 1732 |
+| Pipeta | 1800 | dinámico | 12 | 8,5 | 1921 |
+| Pipín | 1900 | posicional | 12 | 8,5 | 1984 |
+| Pipolina | 2000 | dinámico | 8 | 4 | 1858 |
+
+Qué se lee ahí, con honestidad: con 8 a 16 partidas por primo, el ruido es de unas decenas de puntos y la tabla solo permite juicios gruesos.
+
+- El orden general se sostiene: los de 1600 o más superan a los de 1500 o menos, y dentro de ese grupo suben de a poco.
+- Entre Pupi, Pepo y Pipa (800 a 1000) no se nota diferencia (se les ve en torno a 1000), y Pipón sale 100 puntos más fuerte de lo previsto. Para niños de 6 a 10 años el tramo bajo sigue siendo fácil, pero el escalón entre 800 y 1000 es más parejo que el nombre sugiere.
+- Pipolina (2000) sale unos 140 puntos bajo su Elo con solo 8 partidas, la mitad tablas: es lo que cabe esperar de un estilo agresivo contra Pipín, que es posicional y sólido.
+- Maia-3 está entrenado con partidas de Lichess, así que su Elo es el de esa escala (no el FIDE, ni el de un colegio); "1000" es un jugador casual de Lichess, bastante más fuerte que un niño que acaba de aprender.
+
+No se tocó ningún parámetro a partir de estos números: con tan pocas partidas, ajustar sería perseguir ruido. Si se quiere afinar, correr `node tools/torneo-primos.mjs --partidas=12` (unos 35 minutos) y mirar la tendencia.
 
 ## Decisiones de diseño
 
