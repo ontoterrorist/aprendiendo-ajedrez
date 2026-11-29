@@ -22,6 +22,21 @@ test('la lista guarda lo imprescindible y deja fuera pruebas y herramientas', as
   assert.ok(!archivos.includes('sw.js'), 'el service worker no se guarda a sí mismo: el navegador lo revisa aparte');
 });
 
+test('ni Maia-3, ni ONNX Runtime ni Stockfish viajan en el precache: se bajan al usarlos (js/primos/descarga.js)', async () => {
+  const { archivos } = await calcularPrecache();
+  assert.ok(!archivos.some((a) => a.startsWith('vendor/')), 'vendor/ no debe entrar al precache');
+  assert.ok(!archivos.some((a) => /\.(onnx|nnue)$/.test(a) || /(ort|sf_19).*\.wasm$/.test(a)), 'modelo o motor pesado en el precache');
+  for (const a of ['js/primos/maia.worker.js', 'js/primos/stockfish.worker.js', 'data/primos.js', 'data/primos/pupi.js', 'assets/primos/pupi-reposo.png']) {
+    assert.ok(archivos.includes(a), `falta ${a}`); // el código y el arte sí: pesan poco y la pantalla debe abrir sin conexión
+  }
+});
+
+test('el service worker pone las cabeceras de aislamiento que necesita Stockfish', async () => {
+  const sw = await leer('sw.js');
+  assert.match(sw, /Cross-Origin-Opener-Policy.*same-origin/);
+  assert.match(sw, /Cross-Origin-Embedder-Policy.*require-corp/);
+});
+
 test('toda unidad disponible tiene su archivo guardado en la lista', async () => {
   const { UNIDADES } = await import('../data/unidades.js');
   const { archivos } = await calcularPrecache();
