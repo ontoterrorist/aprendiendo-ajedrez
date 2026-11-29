@@ -9,9 +9,9 @@
 .rejilla-perfiles, .fichas-opciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px; }
 .perfil, .ficha-opcion { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 112px; padding: 8px 6px; border: 3px solid var(--borde); border-radius: 18px; background: var(--papel); box-shadow: var(--sombra); }
 .perfil:active, .ficha-opcion:active { transform: translateY(3px); }
-.ficha-disco { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--fondo-2); border: 3px solid var(--oro-osc); color: var(--tinta); }
+.ficha-disco { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--papel); border: 3px solid var(--oro-osc); color: var(--tinta); }
 .ficha-nombre { font-size: 0.95rem; font-weight: 800; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
-.perfil[aria-pressed="true"], .ficha-opcion[aria-pressed="true"] { background: #43341c; border-color: var(--naranja-osc); box-shadow: 0 0 0 4px rgba(255, 122, 61, 0.35), var(--sombra); }
+.perfil[aria-pressed="true"], .ficha-opcion[aria-pressed="true"] { background: var(--acento-puesto); border-color: var(--acento-osc); box-shadow: 0 0 0 4px var(--acento-halo), var(--sombra); }
 /* la marca de "elegido" es una forma (check), no solo el borde de color */
 .perfil[aria-pressed="true"]::after, .ficha-opcion[aria-pressed="true"]::after { content: ""; position: absolute; top: -9px; right: -9px; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--tinta); background: var(--verde-osc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; }
 
@@ -26,7 +26,7 @@
 .enlace-adultos { color: var(--tinta); }
 
 /* ---------- zona de adultos ---------- */
-.adultos-titulo { margin: 8px 0; font-size: 1.4rem; font-weight: 900; color: var(--naranja); }
+.adultos-titulo { margin: 8px 0; font-size: 1.4rem; font-weight: 900; color: var(--acento); }
 .adultos-puerta { display: flex; flex-direction: column; align-items: stretch; gap: 12px; max-width: 420px; margin: 12px auto; }
 .adultos-puerta .adultos-titulo { margin-top: 0; }
 .adultos-pregunta { margin: 0; font-size: 2rem; font-weight: 900; text-align: center; }
@@ -40,17 +40,17 @@
 .adultos-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .unidades-lista, .errores-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.unidad-fila { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 6px 0; border-bottom: 2px dashed #3a3470; }
+.unidad-fila { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 6px 0; border-bottom: 2px dashed var(--linea); }
 .unidad-fila:last-child { border-bottom: 0; }
 .unidad-fila-nombre { font-weight: 800; }
 .unidad-fila-dato { display: inline-flex; align-items: center; gap: 4px; font-size: 0.95rem; color: var(--tinta-suave); }
 .unidad-fila.pronto { opacity: 0.7; }
 .barra-avance { display: block; height: 12px; border: 2px solid var(--borde); border-radius: 8px; background: var(--hueco); overflow: hidden; }
 .barra-avance-relleno { display: block; height: 100%; background: var(--oro); }
-.errores-lista li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 2px dashed #3a3470; }
+.errores-lista li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 2px dashed var(--linea); }
 .errores-lista li:last-child { border-bottom: 0; }
 
 .interruptor { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; padding: 6px 14px; border: 3px solid var(--borde); border-radius: 16px; background: var(--papel); text-align: left; }
-.interruptor-estado { display: inline-flex; align-items: center; gap: 4px; padding: 2px 12px 2px 8px; border-radius: 20px; background: #3a3470; font-weight: 900; }
+.interruptor-estado { display: inline-flex; align-items: center; gap: 4px; padding: 2px 12px 2px 8px; border-radius: 20px; background: var(--linea); font-weight: 900; }
 .interruptor[aria-checked="true"] .interruptor-estado { background: var(--verde); color: var(--sobre-color); }
 .boton-peligro.confirmando { border-color: var(--rojo); color: var(--rojo); }

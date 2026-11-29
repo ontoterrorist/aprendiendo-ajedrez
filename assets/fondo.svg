@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260">
   <!-- Baldosa del fondo: estrellitas y unas casillas de tablero muy tenues. Dibujo propio, sin recursos externos. -->
-  <g fill="#8f84e0" opacity="0.07">
+  <g fill="#8f8f8f" opacity="0.07">
     <rect x="24" y="150" width="26" height="26"/>
     <rect x="76" y="150" width="26" height="26"/>
     <rect x="50" y="176" width="26" height="26"/>
@@ -10,15 +10,15 @@
     <rect x="192" y="52" width="22" height="22"/>
   </g>
   <g opacity="0.6">
-    <circle cx="150" cy="40" r="2.2" fill="#ffd36b"/>
-    <circle cx="228" cy="104" r="1.8" fill="#c9bfff"/>
+    <circle cx="150" cy="186" r="2.2" fill="#ffd36b"/>
+    <circle cx="228" cy="104" r="1.8" fill="#d4d4d4"/>
     <circle cx="70" cy="110" r="2" fill="#8fd4ff"/>
-    <circle cx="24" cy="236" r="1.6" fill="#c9bfff"/>
+    <circle cx="24" cy="236" r="1.6" fill="#d4d4d4"/>
     <circle cx="118" cy="232" r="2" fill="#ffd36b"/>
-    <circle cx="40" cy="30" r="1.6" fill="#ffffff"/>
+    <circle cx="40" cy="200" r="1.6" fill="#ffffff"/>
     <circle cx="236" cy="190" r="1.8" fill="#ffffff"/>
     <path d="M200 120l2.2 5.2 5.2 2.2-5.2 2.2-2.2 5.2-2.2-5.2-5.2-2.2 5.2-2.2z" fill="#ffc83d"/>
-    <path d="M96 60l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z" fill="#c9bfff"/>
+    <path d="M96 60l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z" fill="#d4d4d4"/>
     <path d="M180 226l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z" fill="#8fd4ff"/>
   </g>
 </svg>

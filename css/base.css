@@ -1,27 +1,33 @@
 /* Base: colores, tipografía grande y redondeada, botones de al menos 48 px. Sin recursos externos. */
 :root {
   --fuente: ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-  /* Noche de ajedrez: fondo azul-violeta oscuro y colores vivos de juguete que brillan encima.
-     Regla: el texto normal es claro (--tinta); sobre un color vivo (naranja, verde, oro) va texto oscuro (--sobre-color).
+  /* Noche de ajedrez: negro hollín con un solo acento lima (paleta soot-pale-lime de taste-skill-25), sin violeta.
+     Los colores vivos de juguete (verde, oro, rojo, azul) quedan para lo que significan algo: acierto, estrellas, error, foco.
+     Regla: el texto normal es claro (--tinta); sobre un color vivo (acento, verde, oro) va texto oscuro (--sobre-color).
      tests/contraste.test.mjs comprueba los pares (AA, 4.5:1). */
-  --fondo: #12102a;
-  --fondo-2: #231f4f;
-  --cielo: #0a0920;
-  --tinta: #faf7ff;
-  --tinta-suave: #b9b1e8;
-  --sobre-color: #1a1238;
-  --papel: #252052;
-  --papel-2: #322c6b;
-  --hueco: #181538;
-  --borde: #7e73da;
-  --naranja: #ffa23d;
-  --naranja-osc: #b24e0a;
+  --fondo: #0f0f0f;
+  --cielo: #050505;
+  --tinta: #ffffff;
+  --tinta-suave: #b3b3b3;
+  --sobre-color: #0f0f0f;
+  --papel: #1a1a1a;
+  --papel-2: #262626;
+  --hueco: #0a0a0a;
+  --borde: #707070;
+  /* lo que está cerrado o apagado, y las estrellas y puntitos vacíos: grises, nunca un color */
+  --apagado-fondo: #1c1c1c;
+  --apagado-borde: #4d4d4d;
+  --apagado-texto: #9a9a9a;
+  --vacio: #6b6b6b;
+  --linea: #333333;
+  --acento: #dafa9c;
+  --acento-osc: #6f8a2e;
+  --acento-puesto: #2a3318; /* fondo de lo que está elegido o puesto */
+  --acento-halo: rgba(218, 250, 156, 0.35);
   --azul: #5b8def;
   --azul-osc: #2f5fc4;
   --verde: #46d3a2;
   --verde-osc: #137a57;
-  --rosa: #ff7eb6;
-  --lila: #9b7bea;
   --rojo: #d7263d;
   --oro: #ffc83d;
   --oro-osc: #b86f00;
@@ -38,8 +44,8 @@
 html, body {
   height: 100%;
   margin: 0;
-  /* noche que sube del violeta al negro azulado, con estrellitas y casillas muy tenues (assets/fondo.svg, propio) */
-  background: url("../assets/fondo.svg") 0 0 / 260px, linear-gradient(180deg, var(--cielo) 0%, var(--fondo) 55%, #1d1846 100%) no-repeat fixed;
+  /* noche que sube del negro al gris hollín, con estrellitas y casillas muy tenues (assets/fondo.svg, propio) */
+  background: url("../assets/fondo.svg") 0 0 / 260px, linear-gradient(180deg, var(--cielo) 0%, var(--fondo) 55%, var(--papel) 100%) no-repeat fixed;
   background-color: var(--fondo);
   color: var(--tinta);
   font-family: var(--fuente);
@@ -76,13 +82,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 /* al tocarlo se hunde y se aprieta un poquito */
 .boton:active { transform: translateY(4px) scale(0.98); box-shadow: var(--brillo), 0 1px 0 rgba(0, 0, 0, 0.45); }
-.boton-principal { background: var(--naranja); color: var(--sobre-color); border-color: var(--naranja-osc); box-shadow: var(--brillo), 0 5px 0 var(--naranja-osc); }
+.boton-principal { background: var(--acento); color: var(--sobre-color); border-color: var(--acento-osc); box-shadow: var(--brillo), 0 5px 0 var(--acento-osc); }
 .boton-verde { background: var(--verde); color: var(--sobre-color); border-color: var(--verde-osc); box-shadow: var(--brillo), 0 5px 0 var(--verde-osc); }
-.boton-principal:active { box-shadow: var(--brillo), 0 1px 0 var(--naranja-osc); }
+.boton-principal:active { box-shadow: var(--brillo), 0 1px 0 var(--acento-osc); }
 .boton-verde:active { box-shadow: var(--brillo), 0 1px 0 var(--verde-osc); }
 .boton-suave { background: var(--papel-2); }
 .boton-chico { min-height: 48px; min-width: 48px; padding: 0 16px; font-size: 1rem; }
-.boton:disabled, .boton[aria-disabled="true"] { background: #2a2650; color: #8a82c0; border-color: #4d4690; box-shadow: none; cursor: not-allowed; }
+.boton:disabled, .boton[aria-disabled="true"] { background: var(--apagado-fondo); color: var(--apagado-texto); border-color: var(--apagado-borde); box-shadow: none; cursor: not-allowed; }
 
 .boton-icono {
   display: inline-grid;

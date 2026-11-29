@@ -10,13 +10,13 @@ CX, CY, RADIO = 13, 15, 12  # centro continuo y radio de la moneda (24 px de di√
 GROSOR = 6                  # grosor de la moneda; el pedestal es 2 px m√°s hondo
 
 ORO, ORO_CLARO, ORO_OSC = color('#ffc83d'), color('#ffe58a'), color('#c98a12')
-PIEDRA, PIEDRA_CLARA, PIEDRA_OSC = color('#7b6bb0'), color('#a999d8'), color('#5d4f94')
+PIEDRA, PIEDRA_CLARA, PIEDRA_OSC = color('#8a8a8a'), color('#b8b8b8'), color('#5c5c5c')
 LISTON, LISTON_OSC = color('#e2415a'), color('#b02a42')
 
 # Emblemas de 12x12 con sus colores propios (se leen bien sobre cualquier fondo oscuro).
 PALETA_EMBLEMA = {k: color(v) for k, v in {
     'W': '#fff6e0', 'R': '#e2415a', 'B': '#4a7bd8', 'Y': '#ffd84a',
-    'O': '#ff8a2a', 'G': '#52e0a0', 'S': '#f4c98c', 'D': '#7a5ab8',
+    'O': '#ff8a2a', 'G': '#52e0a0', 'S': '#f4c98c', 'D': '#4a2f1a',
 }.items()}
 
 EMBLEMAS = {
@@ -40,11 +40,11 @@ EMBLEMAS = {
 MEDALLAS = {
     'primera-isla': ('cohete', '#2b3a8f'),
     'domador-caballo': ('caballo', '#1f7a5a'),
-    'primer-mate': ('rey', '#5a2d91'),
+    'primer-mate': ('rey', '#4f6b12'),
     'sin-pistas': ('estrella', '#14808c'),
     'estrellas-25': ('estrella', '#a8326a'),
-    'racha-3': ('fuego', '#4a2a78'),
-    'racha-10': ('fuego', '#1d1a3a'),
+    'racha-3': ('fuego', '#4a4a4a'),
+    'racha-10': ('fuego', '#161616'),
     'repaso': ('repetir', '#2b5fb0'),
     'rey-del-tablero': ('trofeo', '#7a3d10'),
 }

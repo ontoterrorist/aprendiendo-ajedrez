@@ -23,14 +23,14 @@ const contraste = (a, b) => {
 // [texto, fondo]: todos los pares donde la app pone letras sobre un color de la paleta
 // Tema oscuro: texto claro (tinta) sobre superficies oscuras, y texto oscuro (sobre-color) sobre colores vivos.
 const PARES = [
-  ['tinta', 'fondo'], ['tinta', 'papel'], ['tinta', 'papel-2'], ['tinta', 'hueco'], ['tinta', 'cielo'], ['tinta', 'fondo-2'],
+  ['tinta', 'fondo'], ['tinta', 'papel'], ['tinta', 'papel-2'], ['tinta', 'hueco'], ['tinta', 'cielo'],
   ['tinta-suave', 'papel'], ['tinta-suave', 'fondo'], ['tinta-suave', 'hueco'],
-  ['sobre-color', 'naranja'], ['sobre-color', 'verde'], ['sobre-color', 'oro'], ['sobre-color', 'rosa'], ['sobre-color', 'tinta'],
+  ['sobre-color', 'acento'], ['sobre-color', 'verde'], ['sobre-color', 'oro'], ['sobre-color', 'tinta'],
   ['tinta', 'verde-osc'], ['tinta', 'rojo'], ['tinta', 'azul-osc'],
-  ['naranja', 'fondo'], ['naranja', 'papel'], ['verde', 'papel'], ['oro', 'papel'],
+  ['acento', 'fondo'], ['acento', 'papel'], ['verde', 'papel'], ['oro', 'papel'],
 ];
 // Bordes, sombras y estrellas no son texto: para gráficos WCAG pide 3:1
-const GRAFICOS = [['oro', 'papel'], ['oro', 'fondo'], ['naranja', 'fondo'], ['verde', 'fondo'], ['borde', 'fondo'], ['borde', 'papel']];
+const GRAFICOS = [['oro', 'papel'], ['oro', 'fondo'], ['acento', 'fondo'], ['verde', 'fondo'], ['borde', 'fondo'], ['borde', 'papel'], ['vacio', 'fondo'], ['vacio', 'papel']];
 
 const comprobar = (tipo, minimo, [a, b]) => test(`contraste ${tipo}: ${a} sobre ${b}`, () => {
   const c = contraste(color(a), color(b));

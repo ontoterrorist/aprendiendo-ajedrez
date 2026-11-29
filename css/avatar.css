@@ -6,7 +6,7 @@
 .pipo .p-sombra { fill: rgba(0, 0, 0, 0.4); }
 
 /* decoraciones vectoriales: solo aparecen en su estado */
-.pipo .p-animo path { fill: none; stroke: var(--naranja); stroke-width: 6; stroke-linecap: round; }
+.pipo .p-animo path { fill: none; stroke: var(--acento); stroke-width: 6; stroke-linecap: round; }
 .pipo .p-pensando circle { fill: var(--papel-2); stroke: var(--tinta-suave); stroke-width: 3; }
 .pipo .p-brillos path { fill: var(--oro); stroke: var(--oro-osc); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: brillar 0.9s ease-in-out infinite; }
 .pipo .p-pensando, .pipo .p-brillos, .pipo .p-animo { display: none; }
