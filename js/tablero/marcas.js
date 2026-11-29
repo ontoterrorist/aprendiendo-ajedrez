@@ -4,7 +4,10 @@ import { s } from '../ui/dom.js';
 import { colDe, filaDe } from '../reglas/casillas.js';
 
 export const CASILLA = 100;
-export const posicion = (sq) => ({ x: colDe(sq) * CASILLA, y: (8 - filaDe(sq)) * CASILLA });
+/** Esquina de una casilla en el SVG. `voltea`: el tablero se ve desde las negras (a1 arriba a la derecha). */
+export const posicion = (sq, voltea = false) => (voltea
+  ? { x: (7 - colDe(sq)) * CASILLA, y: (filaDe(sq) - 1) * CASILLA }
+  : { x: colDe(sq) * CASILLA, y: (8 - filaDe(sq)) * CASILLA });
 
 // Estrella de 5 puntas calculada (radio exterior 37, interior 16): deja margen para no tocar el borde de la casilla.
 const ESTRELLA_PTS = Array.from({ length: 10 }, (_, i) => {
@@ -52,16 +55,16 @@ const FORMAS = {
 };
 
 /** Grupo SVG de una marca en la casilla `sq`. */
-export function crearMarca(sq, tipo) {
+export function crearMarca(sq, tipo, voltea = false) {
   const f = FORMAS[tipo];
   if (!f) throw new Error('Tipo de marca desconocido: ' + tipo);
-  const { x, y } = posicion(sq);
+  const { x, y } = posicion(sq, voltea);
   return s('g', { class: `marca marca-${tipo}`, transform: `translate(${x} ${y})`, 'data-sq': sq, 'data-tipo': tipo }, ...f());
 }
 
-export function crearFlecha(desde, hasta) {
-  const a = posicion(desde);
-  const b = posicion(hasta);
+export function crearFlecha(desde, hasta, voltea = false) {
+  const a = posicion(desde, voltea);
+  const b = posicion(hasta, voltea);
   const x1 = a.x + 50, y1 = a.y + 50, x2 = b.x + 50, y2 = b.y + 50;
   const largo = Math.hypot(x2 - x1, y2 - y1) || 1;
   const ux = (x2 - x1) / largo, uy = (y2 - y1) / largo;
@@ -75,8 +78,8 @@ export function crearFlecha(desde, hasta) {
 }
 
 /** Efectos de partículas: explotan en una casilla y se borran solos. */
-export function crearEfecto(sq, tipo) {
-  const { x, y } = posicion(sq);
+export function crearEfecto(sq, tipo, voltea = false) {
+  const { x, y } = posicion(sq, voltea);
   const n = tipo === 'captura' ? 8 : 10;
   const parts = [];
   for (let i = 0; i < n; i++) {

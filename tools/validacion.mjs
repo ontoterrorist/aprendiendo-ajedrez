@@ -1,17 +1,21 @@
 // Lógica del validador (pura, sin leer archivos): devuelve listas de problemas.
-import { crearPosicion } from '../js/reglas/posicion.js';
+import { crearPosicion, PosicionAjedrez } from '../js/reglas/posicion.js';
 import { esCasilla, leerFen } from '../js/reglas/casillas.js';
 import { expandir } from '../js/reglas/selectores.js';
 import { casillasAceptadas, jugadasQueCumplen, minimoRecoge } from '../js/reglas/objetivos.js';
 import { TIPOS_ERROR } from '../js/reglas/diagnostico.js';
 import { efectosDeMover } from '../js/reglas/movimiento-libre.js';
 import { NIVELES } from '../js/motor/niveles.js';
-import { ejerciciosDe } from '../js/lecciones.js';
+import { ejerciciosDe, idsDeDiapositiva } from '../js/lecciones.js';
+import { compilarLinea, sanesDe } from '../js/reglas/linea.js';
 
 const OBJETIVOS = ['llega', 'captura', 'mate1', 'corona', 'salJaque', 'recoge', 'toca'];
 const ACCIONES = ['marcar', 'flecha', 'mover', 'limpiar', 'reiniciar', 'coordenadas'];
 const TIPOS_MARCA = ['luz', 'sol', 'luna', 'x', 'objetivo', 'pista', 'zona', 'v1', 'v3', 'v5', 'v9'];
 const MAX_TEXTO = 110;
+const MAX_TEXTO_LINEA = 260; // lo que Pipo explica en una línea (apertura o partida clásica): más largo que en las lecciones infantiles
+const MAX_NOMBRE_VARIANTE = 40;
+const FINALES = ['mate', 'tablas', 'abandono'];
 
 const conjunto = (a) => new Set(a);
 const resta = (a, b) => [...a].filter((x) => !b.has(x));
@@ -133,6 +137,49 @@ function validarPasos(d, idx) {
   return errores;
 }
 
+/** Valida una diapositiva `linea`: jugadas legales, textos, variantes que de verdad se salen de la línea y final declarado. */
+export function validarLinea(d, idx) {
+  const errores = [];
+  const mal = (m) => errores.push(`diapositiva ${idx + 1}: ${m}`);
+  if (!d.id || !d.titulo) mal('línea sin id o título');
+  if (d.lado !== undefined && !['w', 'b'].includes(d.lado)) mal('"lado" debe ser "w" o "b"');
+  if (!Array.isArray(d.pasos) || d.pasos.length < 2) { mal('una línea necesita al menos 2 pasos'); return errores; }
+  if (d.intro && d.intro.length > MAX_TEXTO_LINEA) mal('"intro" muy larga');
+  if (d.final !== undefined && !FINALES.includes(d.final)) mal(`"final" debe ser uno de ${FINALES.join(', ')}`);
+
+  d.pasos.forEach((p, i) => {
+    if (!sanesDe(p.san).length) mal(`paso ${i + 1}: sin jugadas`);
+    if (!p.di) mal(`paso ${i + 1}: Pipo no dice nada ("di")`);
+    else if (p.di.length > MAX_TEXTO_LINEA) mal(`paso ${i + 1}: "di" de ${p.di.length} letras (máximo ${MAX_TEXTO_LINEA})`);
+    for (const a of p.hacer ?? []) {
+      try {
+        if (a.marcar !== undefined) { expandir(a.marcar); if (!TIPOS_MARCA.includes(a.tipo)) mal(`paso ${i + 1}: tipo de marca "${a.tipo}"`); }
+        else if (a.flecha) { if (!a.flecha.every(esCasilla)) mal(`paso ${i + 1}: casillas raras en flecha`); }
+        else mal(`paso ${i + 1}: en una línea "hacer" solo admite marcar y flecha`);
+      } catch (e) { mal(`paso ${i + 1}: ${e.message}`); }
+    }
+    for (const [k, v] of (p.variantes ?? []).entries()) {
+      if (!v.nombre || v.nombre.length > MAX_NOMBRE_VARIANTE) mal(`paso ${i + 1}, variante ${k + 1}: "nombre" falta o es muy largo`);
+      if (!v.di) mal(`paso ${i + 1}, variante ${k + 1}: Pipo no dice nada ("di")`);
+      else if (v.di.length > MAX_TEXTO_LINEA) mal(`paso ${i + 1}, variante ${k + 1}: "di" muy largo`);
+      const siguiente = d.pasos[i + 1] && sanesDe(d.pasos[i + 1].san)[0];
+      if (siguiente && sanesDe(v.san)[0] === siguiente) mal(`paso ${i + 1}, variante ${k + 1}: empieza igual que la línea principal`);
+    }
+  });
+  if (errores.length) return errores;
+
+  let compilada;
+  try { compilada = compilarLinea(d); } catch (e) { return [`diapositiva ${idx + 1}: ${e.message}`]; }
+  const todas = [...compilada.jugadas, ...compilada.pasos.flatMap((p) => p.variantes.flatMap((v) => v.jugadas))];
+  for (const j of todas) if (j.desc.promotion && j.desc.promotion !== 'q') mal(`${j.san}: solo se admite coronar en dama`);
+  if (compilada.jugadas.length < 4) mal('la línea es muy corta (mínimo 4 jugadas)');
+  const ultima = compilada.jugadas.at(-1);
+  const hayMate = ultima && PosicionAjedrez.desdeFen(ultima.fenDespues).esMate();
+  if (d.final === 'mate' && !hayMate) mal('declara "final: mate" pero la última jugada no da mate');
+  if (d.final !== 'mate' && hayMate) mal('la última jugada da mate: declara "final: \'mate\'"');
+  return errores;
+}
+
 /** Valida una lección entera (ya pasada por `preparar`). */
 export function validarLeccion(leccion, meta) {
   const errores = [];
@@ -155,12 +202,17 @@ export function validarLeccion(leccion, meta) {
         if (!d.id || !d.texto) mal(`diapositiva ${i + 1}: partida sin id o texto`);
         if (!d.niveles?.length || d.niveles.some((n) => !NIVELES[n])) mal(`diapositiva ${i + 1}: partida con niveles desconocidos`);
         break;
+      case 'linea': errores.push(...validarLinea(d, i).map((m) => `${leccion.id}: ${m}`)); break;
       default: mal(`diapositiva ${i + 1}: tipo desconocido "${d.tipo}"`);
     }
   });
 
   const ejercicios = ds.flatMap(ejerciciosDe);
-  if (ejercicios.length < 8 || ejercicios.length > 15) mal(`tiene ${ejercicios.length} ejercicios (deben ser de 8 a 15)`);
+  if (meta.zona === 'aventura') {
+    if (ejercicios.length < 8 || ejercicios.length > 15) mal(`tiene ${ejercicios.length} ejercicios (deben ser de 8 a 15)`);
+  } else if (!ds.some((d) => idsDeDiapositiva(d).length)) {
+    mal('no da ninguna estrella: agrega ejercicios o una línea');
+  }
   for (const ej of ejercicios) errores.push(...validarEjercicio(ej));
   return errores;
 }
@@ -169,9 +221,9 @@ export function idsRepetidos(lecciones) {
   const vistos = new Set();
   const repetidos = [];
   for (const l of lecciones) {
-    for (const ej of l.diapositivas.flatMap(ejerciciosDe)) {
-      if (vistos.has(ej.id)) repetidos.push(`id de ejercicio repetido: ${ej.id}`);
-      vistos.add(ej.id);
+    for (const id of l.diapositivas.flatMap(idsDeDiapositiva)) {
+      if (vistos.has(id)) repetidos.push(`id de ejercicio repetido: ${id}`);
+      vistos.add(id);
     }
   }
   return repetidos;

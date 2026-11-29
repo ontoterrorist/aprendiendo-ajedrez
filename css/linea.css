@@ -1,0 +1,21 @@
+/* Línea (apertura o partida clásica): cabecera, tablero, notación y botones de práctica. */
+.linea { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.linea > .caja-tablero { flex: 1; }
+.linea-cabecera { flex: none !important; margin: 0; text-align: center; font-size: 1rem; font-weight: 800; color: var(--tinta-suave); }
+.linea-notacion {
+  flex: none !important; margin: 0; padding: 4px 12px; min-height: 2.1em; max-height: 4.4em; overflow-y: auto;
+  background: var(--papel); border: 3px solid var(--tinta); border-radius: 16px;
+  font-size: 1.05rem; font-weight: 800; line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.linea-barra { flex: none !important; display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 48px; }
+.linea-estrellas { display: inline-flex; gap: 2px; }
+.linea-estrellas .llena { color: var(--oro); }
+.linea-estrellas .vacia { color: #c9c3df; }
+
+@media (max-width: 520px) {
+  .linea-barra .boton-texto { display: none; }
+}
+@media (min-aspect-ratio: 11/10) and (max-height: 480px) {
+  .linea-cabecera { display: none; }
+  .linea-notacion { max-height: 2.9em; font-size: 0.95rem; }
+}

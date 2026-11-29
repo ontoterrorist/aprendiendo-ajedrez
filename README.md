@@ -2,7 +2,16 @@
 
 Una app web para que niños de 6 a 10 años aprendan ajedrez desde cero, en español, con Pipo, un caballito de madera con bufanda roja que los acompaña.
 
-Son 15 unidades (del tablero a una partida completa). Cada una es un mazo de diapositivas: portada, explicación animada, "Tu turno" guiado, desafío y premio. Hay estrellas, medallas, un mapa de aventura, accesorios para Pipo, racha diaria y un repaso de los ejercicios que costaron.
+Son cuatro islas, 15 + 6 + 4 + 20 unidades:
+
+- **Aventura** (15): del tablero a una partida completa.
+- **Tácticas** (6): clavadas, horquillas, enfilada y rayos X, descubiertas, mate del pasillo, desviar y atraer.
+- **Aperturas** (4): la Italiana, el Gambito Escocés con blancas y un repertorio con 1...e5 con negras.
+- **Clásicas** (20): partidas famosas para memorizar y comprender, con Pipo explicando las ideas.
+
+Cada unidad es un mazo de diapositivas: portada, explicación animada, "Tu turno" guiado, desafío y premio. Las aperturas y las clásicas traen además una **línea** con dos modos: "Mira" (Pipo juega y explica) y "De memoria" (el niño pone sus jugadas). Hay estrellas, medallas, un mapa de aventura, accesorios para Pipo, racha diaria y un repaso de los ejercicios que costaron.
+
+Arriba hay una **barra de herramientas** siempre a mano: tablero libre (mueve los dos colores, carga o copia FEN y PGN), reloj de ajedrez, chuleta de bolsillo (valor de piezas, notación, mates básicos) y enlaces a Lichess.
 
 Es estática: HTML, CSS y JavaScript con módulos ES. No hay framework ni paso de compilación, no hay cuentas, analítica, anuncios ni recursos externos. Todo el progreso se queda en el navegador (`localStorage`).
 
@@ -45,7 +54,10 @@ Requiere Node 20 o superior. La app misma no necesita Node; solo las herramienta
 npm install              # solo para las pruebas de navegador (playwright-core, usa tu Chrome instalado)
 npm test                 # pruebas unitarias (reglas, diagnóstico de errores, motor, perfiles, partida, PWA...)
 node tools/validar.mjs   # valida TODOS los ejercicios (ver abajo)
-node tools/humo.mjs      # prueba de humo en navegador: recorre las 15 unidades en 4 tamaños de pantalla
+node tools/humo.mjs      # prueba de humo en navegador: recorre las 15 unidades de la aventura en 4 tamaños de pantalla
+node tools/humo-islas.mjs  # idem para las islas nuevas y las herramientas (móvil y horizontal)
+node tools/precache.mjs  # regenera precache.json (hacerlo cada vez que se agrega o quita un archivo)
+node tools/buscar-partida.mjs <apellido> <apellido> [--anio=1858]   # busca una partida en tus PGN
 ```
 
 ### Qué valida `tools/validar.mjs`
@@ -83,7 +95,9 @@ js/
   adultos/             zona de adultos
   audio/               efectos y música con WebAudio
   vendor/chess.js      chess.js (BSD-2), copiado dentro del repo
-data/lecciones/        una unidad por archivo: diapositivas y ejercicios (FEN, objetivo, soluciones, pistas)
+  herramientas/        barra superior: tablero libre, reloj, chuleta, Lichess
+data/unidades.js       zonas (islas) y unidades
+data/lecciones/        una unidad por archivo: diapositivas y ejercicios (FEN, objetivo, soluciones, pistas); GUIA.md explica el esquema
 assets/                iconos
 tests/, tools/         pruebas y herramientas (no viajan a producción)
 ```
@@ -96,7 +110,8 @@ Cada `data/lecciones/uNN.js` exporta `{ id, numero, titulo, diapositivas }`. Los
 
 - **Sin voz.** Pipo solo escribe; no se usa `speechSynthesis`. El botón de silencio apaga efectos y música.
 - **Los errores no castigan.** Pipo nunca dice "mal" ni "incorrecto". Las pistas escalan: un empujoncito, una pista visual y, al tercer error, "¿Te muestro?" con una demostración que el niño repite.
-- **El niño siempre lleva las blancas** y corona siempre en dama, para simplificar.
+- **En los ejercicios el niño siempre lleva las blancas** y corona siempre en dama, para simplificar. Solo en las líneas de memoria puede llevar las negras (campo `lado`).
+- **Las lecciones nuevas siguen siendo datos puros.** El esquema (incluida la diapositiva `linea`) está en `data/lecciones/GUIA.md`.
 - **Privacidad.** No sale ni un byte del dispositivo. Para cambiar de dispositivo, la zona de adultos exporta e importa el progreso como archivo.
 - **El motor usa partes internas de chess.js** (a través de un único adaptador, `js/motor/chess-rapido.js`) para ser unas 30 veces más rápido. Si actualizas chess.js, `tests/motor-rapido.test.mjs` te dice si algo cambió.
 

@@ -3,6 +3,7 @@
 import { writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { UNIDADES } from '../data/unidades.js';
 
 const irA = (pagina, hash) => pagina.waitForFunction((h) => location.hash === h, hash);
 const estrellasEnElMapa = async (pagina) => Number(await pagina.locator('[data-total-estrellas]').innerText());
@@ -78,7 +79,7 @@ export async function comprobarAdultos(c, pagina) {
   c.verificar((await c.contar('.adultos-panel')) === 0, 'la puerta dejó pasar con una suma equivocada');
   await resolverPuerta(c, pagina); // sigue en la puerta con otra suma
 
-  c.verificar((await c.contar('.unidad-fila')) === 15, 'el panel debería listar las 15 unidades');
+  c.verificar((await c.contar('.unidad-fila')) === UNIDADES.length, `el panel debería listar las ${UNIDADES.length} unidades`);
   c.verificar((await c.contar('.unidad-fila[data-unidad="u01"] .barra-avance')) === 1, 'falta la barra de avance de la unidad 1');
   c.verificar((await c.contar('.errores-lista li')) >= 1, 'los errores cometidos no aparecen en el panel');
   await c.comprobarTactil('el panel de adultos');

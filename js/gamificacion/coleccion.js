@@ -2,7 +2,7 @@
 import { UNIDADES } from '../../data/unidades.js';
 
 /** Los 15 accesorios, en el orden de las unidades que los regalan. */
-export const ACCESORIOS = UNIDADES.map((u) => ({ ...u.accesorio, unidad: u.id, numero: u.numero }));
+export const ACCESORIOS = UNIDADES.filter((u) => u.accesorio).map((u) => ({ ...u.accesorio, unidad: u.id, numero: u.numero }));
 
 export const accesorioPorId = (id) => ACCESORIOS.find((a) => a.id === id) ?? null;
 

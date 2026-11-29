@@ -4,6 +4,7 @@ import { crearPortada } from '../presentacion/diapositivas/portada.js';
 import { crearExplicacion } from '../presentacion/diapositivas/explicacion.js';
 import { crearEjercicios } from '../presentacion/diapositivas/ejercicios.js';
 import { crearPartida } from '../presentacion/diapositivas/partida.js';
+import { crearLinea } from '../presentacion/diapositivas/linea.js';
 import { crearPremio } from '../presentacion/diapositivas/premio.js';
 import { cargarLeccion, catalogoEjercicios } from '../lecciones.js';
 import { unidadPorId } from '../../data/unidades.js';
@@ -11,6 +12,7 @@ import { estadoUnidades } from '../gamificacion/progreso.js';
 import { medallasNuevas } from '../gamificacion/medallas.js';
 import { accesorioDeUnidad } from '../gamificacion/coleccion.js';
 import { ejerciciosParaRepasar, leccionDeRepaso } from '../gamificacion/repaso.js';
+import { rutaDeZona } from './mapa.js';
 import { TEXTOS } from '../textos/interfaz.js';
 
 const AVISO_DE = { cerrada: TEXTOS.unidadCerrada };
@@ -21,6 +23,7 @@ const FABRICAS = {
   tuTurno: crearEjercicios,
   desafio: crearEjercicios,
   partida: crearPartida,
+  linea: crearLinea,
   premio: crearPremio,
 };
 
@@ -110,7 +113,7 @@ async function montarMazo(app, leccion, meta, alCompletar) {
     crearVista,
     resueltos,
     servicios: { avatar, sonido, animar: ctx.animar },
-    alTerminar: () => { location.hash = '#/'; },
+    alTerminar: () => { location.hash = meta.zona ? rutaDeZona(meta.zona) : '#/'; }, // vuelve al mapa de su archipiélago
     alRefrescar: (vista) => shell.pintarCoordenadas({
       visible: !!vista.tablero, fijas: !!vista.coordenadasFijas, mostrando: !!vista.tablero?.verCoordenadas,
     }),

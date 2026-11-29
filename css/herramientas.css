@@ -1,0 +1,77 @@
+/* Barra horizontal de herramientas (arriba) y las pantallas de cada herramienta. */
+.herramientas {
+  grid-area: herr; display: flex; gap: 6px; padding: 6px 10px 2px; overflow-x: auto; scrollbar-width: none;
+  scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+}
+.herramientas::-webkit-scrollbar { display: none; }
+.herramienta {
+  flex: 1 0 auto; min-width: 62px; min-height: 52px; padding: 2px 10px; scroll-snap-align: start;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  border: 3px solid var(--tinta); border-radius: 18px; background: var(--papel);
+  box-shadow: var(--brillo), 0 4px 0 rgba(43, 38, 80, 0.2);
+  font-size: 0.8rem; font-weight: 800; line-height: 1.1;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.herramienta:active { transform: translateY(3px); box-shadow: var(--brillo), 0 1px 0 rgba(43, 38, 80, 0.2); }
+.herramienta[aria-current="page"] { background: var(--oro); border-color: var(--oro-osc); box-shadow: var(--brillo), 0 4px 0 var(--oro-osc); }
+@media (min-width: 700px) {
+  .herramienta { flex-direction: row; gap: 8px; font-size: 1rem; padding: 2px 18px; flex: 0 0 auto; }
+}
+/* En una lección el tablero necesita el sitio: en pantallas bajas la barra se esconde y se vuelve con el botón del mapa. */
+@media (max-height: 700px) { .app[data-pantalla="leccion"] .herramientas { display: none; } }
+@media (min-aspect-ratio: 11/10) and (max-height: 480px) {
+  .herramientas { padding-top: 2px; }
+  .herramienta { min-height: 48px; flex-direction: row; gap: 6px; }
+}
+
+/* una etiqueta corta (FEN, PGN) se ve siempre, aunque la pantalla sea angosta */
+.boton-accion.boton-con-etiqueta .boton-texto { display: inline !important; }
+
+/* ---------- pantalla de una herramienta ---------- */
+.herr { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 4px 10px 20px; display: flex; flex-direction: column; gap: 10px; }
+.herr-titulo { margin: 0; font-size: 1.35rem; font-weight: 900; color: var(--naranja-osc); text-align: center; }
+.herr-tablero { flex: 1; min-height: 0; }
+/* apaisado: el tablero ocupa toda la altura a la izquierda y los controles se apilan a la derecha */
+@media (min-aspect-ratio: 11/10) {
+  .herr-con-tablero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: min-content; align-content: start; column-gap: 12px; row-gap: 8px; }
+  .herr-con-tablero > .herr-tablero { grid-column: 1; grid-row: 1 / span 4; height: 100%; }
+  .herr-con-tablero > :not(.herr-tablero) { grid-column: 2; }
+}
+.herr-barra { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.herr-estado { margin: 0; text-align: center; font-size: 1.1rem; font-weight: 800; }
+.herr-notacion { margin: 0; padding: 4px 12px; max-height: 4.6em; overflow-y: auto; background: var(--papel); border: 3px solid var(--tinta); border-radius: 16px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+.herr-cargar { display: flex; flex-direction: column; gap: 8px; }
+.herr-cargar[hidden] { display: none; }
+.herr-cargar textarea { width: 100%; min-height: 96px; padding: 8px 10px; border: 3px solid var(--tinta); border-radius: 14px; font: inherit; font-size: 0.95rem; font-family: ui-monospace, Consolas, monospace; resize: vertical; background: #fff; color: var(--tinta); }
+.herr-tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; align-items: start; }
+.herr-tarjetas h3 { margin: 0 0 6px; font-size: 1.15rem; color: var(--naranja-osc); }
+.herr-tarjetas p, .herr-tarjetas li { margin: 0 0 4px; font-size: 1rem; line-height: 1.35; }
+.herr-tarjetas ul, .herr-tarjetas ol { margin: 0; padding-left: 1.2em; }
+.herr-tarjetas table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.herr-tarjetas th, .herr-tarjetas td { padding: 3px 6px; text-align: left; border-bottom: 2px solid #ece7f7; }
+.herr-tarjetas th { color: var(--tinta-suave); font-size: 0.9rem; }
+.herr-enlace { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--tinta); }
+.herr-enlace b { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; color: var(--azul-osc); }
+.herr-enlace span { font-weight: 700; font-size: 0.95rem; color: var(--tinta-suave); }
+.herr-enlace:focus-visible { outline-offset: 4px; }
+
+/* ---------- reloj ---------- */
+.reloj { display: grid; grid-template-rows: 1fr auto 1fr; gap: 10px; height: 100%; min-height: 0; padding: 4px 10px 14px; }
+.reloj-lado {
+  display: grid; place-items: center; min-height: 0; border: 4px solid var(--tinta); border-radius: 26px; background: var(--papel);
+  font-size: clamp(3rem, 16vw, 6.5rem); font-weight: 900; font-variant-numeric: tabular-nums; box-shadow: var(--brillo), var(--sombra);
+}
+.reloj-lado.activo { background: var(--verde); border-color: var(--verde-osc); }
+.reloj-lado.sin-tiempo { background: #ffd6da; border-color: var(--rojo); color: var(--rojo); }
+.reloj-lado[disabled] { cursor: default; }
+.reloj-lado small { display: block; text-align: center; font-size: 1rem; font-weight: 800; color: var(--tinta-suave); }
+.reloj.girado .reloj-lado[data-color="b"] { transform: rotate(180deg); }
+.reloj-centro { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.reloj-centro select { min-height: 48px; padding: 0 12px; border: 3px solid var(--tinta); border-radius: 24px; background: #fff; font: inherit; font-weight: 800; color: var(--tinta); }
+@media (min-aspect-ratio: 11/10) {
+  /* minmax(0, 1fr): sin el 0, el número grande ensancha la columna y el segundo reloj se sale de la pantalla */
+  .reloj { grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .reloj-lado { font-size: clamp(2.4rem, 9vw, 5.5rem); }
+  .reloj-centro { grid-column: 1 / -1; grid-row: 2; }
+  .reloj.girado .reloj-lado[data-color="b"] { transform: none; }
+}

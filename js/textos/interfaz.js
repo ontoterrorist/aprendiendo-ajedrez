@@ -2,6 +2,8 @@
 
 export const TEXTOS = {
   titulo: 'De Peón a Rey',
+  herramientas: 'Herramientas',
+  zonas: 'Archipiélagos',
   siguiente: 'Siguiente',
   atras: 'Atrás',
   alMapa: 'Al mapa',
