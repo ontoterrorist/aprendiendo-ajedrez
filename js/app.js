@@ -9,6 +9,7 @@ import { mostrarLeccion, mostrarRepaso } from './pantallas/leccion.js';
 import { mostrarColeccion } from './pantallas/coleccion.js';
 import { mostrarPerfiles } from './pantallas/perfiles.js';
 import { mostrarAdultos } from './pantallas/adultos.js';
+import { mostrarPrimos } from './pantallas/primos.js';
 import { herramientaPorId } from './herramientas/registro.js';
 import { registrarServiceWorker } from './pwa.js';
 
@@ -27,7 +28,7 @@ document.getElementById('app').replaceChildren(shell.el);
 
 const reducido = matchMedia('(prefers-reduced-motion: reduce)');
 const animar = () => almacen.ajustes.animaciones && !reducido.matches;
-const app = { shell, almacen, sonido, avatar, animar, ayudaPorDefecto, aviso: null };
+const app = { shell, almacen, sonido, avatar, animar, ayudaPorDefecto, aviso: null, primosAnunciados: new Set() };
 
 // Los navegadores solo dejan sonar el audio después de un toque del niño.
 const despertarAudio = () => { sonido.desbloquear(); sonido.actualizarMusica(); };
@@ -48,6 +49,7 @@ async function abrirPantalla() {
   if (location.hash === '#/coleccion') return mostrarColeccion(app);
   if (location.hash === '#/perfiles') return mostrarPerfiles(app);
   if (location.hash === '#/adultos') return mostrarAdultos(app);
+  if (location.hash === '#/primos') return mostrarPrimos(app);
   if (location.hash === '#/repaso') {
     const repaso = await mostrarRepaso(app);
     if (!repaso) irAlMapa();
