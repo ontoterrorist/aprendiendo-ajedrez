@@ -38,3 +38,22 @@ const comprobar = (tipo, minimo, [a, b]) => test(`contraste ${tipo}: ${a} sobre 
 });
 PARES.forEach((par) => comprobar('texto AA', 4.5, par));
 GRAFICOS.forEach((par) => comprobar('grafico', 3, par));
+
+// Las piezas del tablero (colores en css/tablero.css): el relleno se ve sobre la casilla oscura y el contorno sobre la clara (grafico, 3:1)
+const tablero = await readFile(new URL('../css/tablero.css', import.meta.url), 'utf8');
+const pieza = (bando) => {
+  const m = tablero.match(new RegExp(`\\.pz\\.${bando}\\s*\\{\\s*--pf:\\s*(#[0-9a-f]{6});\\s*--ps:\\s*(#[0-9a-f]{6})`, 'i'));
+  assert.ok(m, `faltan los colores de la pieza ${bando} en tablero.css`);
+  return { relleno: m[1], contorno: m[2] };
+};
+for (const bando of ['blanca', 'negra']) {
+  const { relleno, contorno } = pieza(bando);
+  test(`contraste grafico: relleno de la pieza ${bando} sobre la casilla oscura`, () => {
+    const c = contraste(relleno, color('casilla-oscura'));
+    assert.ok(c >= 3, `da ${c.toFixed(2)}:1 y se pide 3:1`);
+  });
+  test(`contraste grafico: contorno de la pieza ${bando} sobre la casilla clara`, () => {
+    const c = contraste(contorno, color('casilla-clara'));
+    assert.ok(c >= 3, `da ${c.toFixed(2)}:1 y se pide 3:1`);
+  });
+}

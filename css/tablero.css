@@ -18,7 +18,7 @@
 
 /* piezas: el color llega por variables que hereda el <use> */
 .pz.blanca { --pf: #fffaf0; --ps: #6a4326; --pd: #b08968; }
-.pz.negra { --pf: #3a3a3a; --ps: #0a0a0a; --pd: #d4d4d4; }
+.pz.negra { --pf: #2a2a2a; --ps: #0a0a0a; --pd: #d4d4d4; }
 .forma * { fill: var(--pf); stroke: var(--ps); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
 .forma .brillo { fill: #fff; stroke: none; opacity: 0.6; }
 .forma .det { fill: none; stroke: var(--pd); stroke-width: 3; }
