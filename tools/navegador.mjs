@@ -2,8 +2,8 @@
 import { chromium } from 'playwright-core';
 import { iniciarServidor } from './servir.mjs';
 
-export async function abrir({ ancho = 390, alto = 800, tactil = true, escala = 1, quieto = false, prefijo = '' } = {}) {
-  const { servidor, url } = await iniciarServidor(0, prefijo);
+export async function abrir({ ancho = 390, alto = 800, tactil = true, escala = 1, quieto = false, prefijo = '', cabeceras = {} } = {}) {
+  const { servidor, url } = await iniciarServidor(0, prefijo, cabeceras);
   const navegador = await chromium.launch({ channel: 'chrome' });
   const contexto = await navegador.newContext({
     viewport: { width: ancho, height: alto },

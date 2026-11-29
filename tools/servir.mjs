@@ -9,11 +9,11 @@ const RAIZ = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const TIPOS = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.webmanifest': 'application/manifest+json',
+  '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.wasm': 'application/wasm',
 };
 
 /** `prefijo`: sirve la app bajo una subcarpeta, como en usuario.github.io/repo/ (por ejemplo '/repo'). */
-export function iniciarServidor(puerto = 0, prefijo = '') {
+export function iniciarServidor(puerto = 0, prefijo = '', cabeceras = {}) {
   const servidor = http.createServer(async (req, res) => {
     try {
       let ruta = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -25,7 +25,7 @@ export function iniciarServidor(puerto = 0, prefijo = '') {
       const archivo = normalize(join(RAIZ, ruta));
       if (!archivo.startsWith(RAIZ)) throw new Error('fuera de la raíz');
       const datos = await readFile(archivo);
-      res.writeHead(200, { 'Content-Type': TIPOS[extname(archivo)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
+      res.writeHead(200, { 'Content-Type': TIPOS[extname(archivo)] ?? 'application/octet-stream', 'Cache-Control': 'no-store', ...cabeceras });
       res.end(datos);
     } catch {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });

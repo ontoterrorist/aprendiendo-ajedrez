@@ -7,13 +7,14 @@
 import { svgDesdeTexto } from '../ui/dom.js';
 
 const CARAS = ['reposo', 'contento', 'sorprendido', 'pensando'];
-const imagen = (cara) =>
-  `<image class="cara cara-${cara}" href="${new URL(`../../assets/pipo/${cara}.png`, import.meta.url).href}" x="0" y="0" width="200" height="240" preserveAspectRatio="none"/>`;
+const rutaDePipo = (cara) => new URL(`../../assets/pipo/${cara}.png`, import.meta.url).href;
+const imagen = (ruta) => (cara) =>
+  `<image class="cara cara-${cara}" href="${ruta(cara)}" x="0" y="0" width="200" height="240" preserveAspectRatio="none"/>`;
 
-const MARKUP = `
+const markup = (ruta) => `
   <ellipse class="p-sombra" cx="100" cy="232" rx="68" ry="7"/>
   <g class="p-todo">
-    <g class="p-cuerpo">${CARAS.map(imagen).join('')}</g>
+    <g class="p-cuerpo">${CARAS.map(imagen(ruta)).join('')}</g>
     <g class="p-cabeza"></g>
     <g class="p-animo"><path d="M34 46L18 38M30 66L12 66M166 46L182 38M170 66L188 66"/></g>
     <g class="p-pensando"><circle cx="150" cy="30" r="4"/><circle cx="164" cy="18" r="5.5"/><circle cx="182" cy="8" r="7.5"/></g>
@@ -24,13 +25,14 @@ const MARKUP = `
     <g class="p-accesorio"></g>
   </g>`;
 
-export function crearPipo() {
+/** Pipo, o un primo suyo: `ruta(cara)` da el PNG de cada cara y `etiqueta` lo que lee un lector de pantalla. */
+export function crearPipo({ ruta = rutaDePipo, etiqueta = 'Pipo, el caballito amigo' } = {}) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'pipo');
   svg.setAttribute('viewBox', '0 0 200 240');
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', 'Pipo, el caballito amigo');
+  svg.setAttribute('aria-label', etiqueta);
   svg.setAttribute('data-estado', 'reposo');
-  svg.append(...svgDesdeTexto(MARKUP));
+  svg.append(...svgDesdeTexto(markup(ruta)));
   return svg;
 }

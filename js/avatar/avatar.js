@@ -13,14 +13,17 @@ const TIEMPO_BASE_LECTURA = 900;
 const MS_POR_LETRA = 55;
 
 export class Avatar {
-  /** @param {{sonido: import('../audio/sonido.js').Sonido}} deps */
-  constructor({ sonido }) {
+  /**
+   * @param {{sonido: import('../audio/sonido.js').Sonido, opcionesSvg?: object, etiqueta?: string}} deps
+   *   `opcionesSvg` cambia la cara (un primo de Pipo) y `etiqueta` el nombre del botón para lectores de pantalla
+   */
+  constructor({ sonido, opcionesSvg, etiqueta = 'Pipo: tócame' }) {
     this.sonido = sonido;
-    this.svg = crearPipo();
+    this.svg = crearPipo(opcionesSvg);
     this.texto = h('p', { class: 'globo-texto', 'aria-live': 'polite' });
     this.acciones = h('div', { class: 'globo-acciones' });
     this.globo = h('div', { class: 'globo', hidden: true }, this.texto, this.acciones);
-    this.boton = h('button', { class: 'avatar-boton', type: 'button', 'aria-label': 'Pipo: tócame' }, this.svg);
+    this.boton = h('button', { class: 'avatar-boton', type: 'button', 'aria-label': etiqueta }, this.svg);
     this.el = h('div', { class: 'avatar' }, this.boton, this.globo);
 
     this.ultimoTexto = '';
