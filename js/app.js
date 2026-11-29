@@ -9,6 +9,7 @@ import { mostrarLeccion, mostrarRepaso } from './pantallas/leccion.js';
 import { mostrarColeccion } from './pantallas/coleccion.js';
 import { mostrarPerfiles } from './pantallas/perfiles.js';
 import { mostrarAdultos } from './pantallas/adultos.js';
+import { herramientaPorId } from './herramientas/registro.js';
 import { registrarServiceWorker } from './pwa.js';
 
 const almacen = new Almacen();
@@ -33,6 +34,15 @@ const despertarAudio = () => { sonido.desbloquear(); sonido.actualizarMusica(); 
 document.addEventListener('pointerdown', despertarAudio, { capture: true });
 document.addEventListener('keydown', despertarAudio, { capture: true });
 
+/** Una herramienta de la barra de arriba (se carga al abrirla). Si no existe, vuelve al mapa. */
+async function abrirHerramienta(id) {
+  const herramienta = herramientaPorId(id);
+  if (!herramienta) return mostrarMapa(app);
+  app.shell.pantalla('herramienta', id);
+  const modulo = await herramienta.cargar();
+  return modulo.mostrar(app);
+}
+
 /** Abre la pantalla que pide la dirección. Si la lección no existe o no está lista, vuelve al mapa. */
 async function abrirPantalla() {
   if (location.hash === '#/coleccion') return mostrarColeccion(app);
@@ -43,7 +53,11 @@ async function abrirPantalla() {
     if (!repaso) irAlMapa();
     return repaso;
   }
-  const pedida = location.hash.match(/^#\/leccion\/(u\d\d)$/);
+  const herramienta = location.hash.match(/^#\/herramienta\/([a-z]+)$/);
+  if (herramienta) return abrirHerramienta(herramienta[1]);
+  const zona = location.hash.match(/^#\/mapa\/([a-z]+)$/);
+  if (zona) return mostrarMapa(app, zona[1]);
+  const pedida = location.hash.match(/^#\/leccion\/([a-z]\d\d)$/);
   if (!pedida) return mostrarMapa(app);
   const leccion = await mostrarLeccion(app, pedida[1]);
   if (!leccion) irAlMapa();
@@ -52,8 +66,10 @@ async function abrirPantalla() {
 
 let pantalla = null;
 let turno = 0;
-async function mostrar() {
-  const mio = ++turno;
+let cola = Promise.resolve();
+
+async function cambiarPantalla(mio) {
+  if (mio !== turno) return; // el niño ya pidió otra cosa: esta ni siquiera empieza
   pantalla?.destruir();
   pantalla = null;
   avatar.quitarAcciones();
@@ -62,6 +78,14 @@ async function mostrar() {
   const nueva = await abrirPantalla();
   if (mio !== turno) nueva?.destruir(); // el niño ya fue a otra parte mientras cargaba
   else pantalla = nueva;
+}
+
+// Las pantallas se pintan de a una: si no, una que tarda en cargar (el mapa, un módulo) pisaba a la que el niño
+// abrió después, y al destruirse dejaba la escena vacía.
+function mostrar() {
+  const mio = ++turno;
+  cola = cola.then(() => cambiarPantalla(mio));
+  return cola;
 }
 
 window.addEventListener('hashchange', mostrar);

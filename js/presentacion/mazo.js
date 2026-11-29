@@ -11,7 +11,7 @@ import { TEXTOS } from '../textos/interfaz.js';
 
 const DURACION_TRANSICION = 280;
 const UMBRAL_DESLIZAR = 60; // px
-const esPractica = (d) => d.tipo === 'tuTurno' || d.tipo === 'desafio' || d.tipo === 'partida';
+const esPractica = (d) => ['tuTurno', 'desafio', 'partida', 'linea'].includes(d.tipo);
 
 export class Mazo {
   /**

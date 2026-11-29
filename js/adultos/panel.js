@@ -2,7 +2,7 @@
 // Se construye de nuevo (`alCambiar`) cuando algo cambia, así lo que se ve siempre es lo que hay guardado.
 import { h } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
-import { UNIDADES } from '../../data/unidades.js';
+import { ZONAS, unidadesDeZona } from '../../data/unidades.js';
 import { TEXTOS_ADULTOS as T } from '../textos/adultos.js';
 import { erroresFrecuentes } from './panel-datos.js';
 
@@ -85,7 +85,10 @@ export function crearPanel(app, datos, { alCambiar }) {
 
   return h('div', { class: 'adultos-panel' },
     estado,
-    seccion(T.progresoDe(perfil.nombre), h('ul', { class: 'unidades-lista' }, UNIDADES.map((u) => filaUnidad(u, datos, almacen.unidadCompleta(u.id))))),
+    seccion(T.progresoDe(perfil.nombre), ZONAS.map((z) => [
+      h('h4', { class: 'adultos-zona' }, z.nombre),
+      h('ul', { class: 'unidades-lista' }, unidadesDeZona(z.id).map((u) => filaUnidad(u, datos, almacen.unidadCompleta(u.id)))),
+    ])),
     seccion(T.erroresTitulo, errores.length
       ? h('ol', { class: 'errores-lista' }, errores.map((e) => h('li', { 'data-error': e.tipo }, h('span', {}, e.nombre), h('b', {}, T.veces(e.veces)))))
       : h('p', { class: 'adultos-vacio' }, T.sinErrores)),

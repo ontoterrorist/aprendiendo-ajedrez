@@ -103,6 +103,33 @@ export class PosicionAjedrez {
     return describir(this.chess.move({ from: m.from, to: m.to, promotion: m.promotion || undefined }));
   }
 
+  /** Juega una jugada en notación algebraica ("Nf3", "O-O", "exd5"). Lanza error si es ilegal. */
+  moverSan(san) { return describir(this.chess.move(san)); }
+
+  /** Las jugadas hechas hasta ahora: [{ san, color, numero }] (vacío si la posición viene de un FEN sin historial). */
+  jugadasHechas() {
+    return this.chess.history({ verbose: true }).map((m) => ({ san: m.san, color: m.color, numero: Number(m.before.split(' ')[5]) }));
+  }
+
+  /** Acepta un FEN o un PGN pegado (con o sin cabeceras). Lanza error si no es ninguno de los dos. */
+  static desdeTexto(texto) {
+    const limpio = String(texto ?? '').trim();
+    if (!limpio) throw new Error('vacío');
+    try { return PosicionAjedrez.desdeFen(limpio); } catch { /* no era un FEN: probamos como PGN */ }
+    const chess = new Chess();
+    chess.loadPgn(limpio);
+    return new PosicionAjedrez(chess);
+  }
+
+  /** Deshace la última jugada y la devuelve (null si no hay). */
+  deshacer() {
+    const m = this.chess.undo();
+    return m ? describir(m) : null;
+  }
+
+  /** PGN de lo jugado desde esta posición. */
+  pgn() { return this.chess.pgn(); }
+
   clon() { return new PosicionAjedrez(new Chess(this.chess.fen())); }
   fen() { return this.chess.fen(); }
   enJaque() { return this.chess.isCheck(); }

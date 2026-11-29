@@ -52,7 +52,7 @@ export async function comprobarRachaYRepaso(c, pagina, { idConError, idUnidadCon
 export async function comprobarTesoros(c, pagina, { accesoriosGanados, ultimoAccesorio }) {
   await c.pulsar('[data-ir="tesoros"]');
   await pagina.waitForSelector('.tesoros');
-  const total = UNIDADES.length + 1; // 15 accesorios y "sin nada"
+  const total = UNIDADES.filter((u) => u.accesorio).length + 1; // los accesorios de la aventura y "sin nada"
   c.verificar((await c.contar('.tesoro[data-accesorio]')) === total, `la colección debería tener ${total} tarjetas de accesorio`);
   const abiertas = await c.contar('.tesoro[data-accesorio]:not(.cerrado)');
   c.verificar(abiertas === accesoriosGanados + 1, `hay ${abiertas} accesorios abiertos y se esperaban ${accesoriosGanados + 1}`);

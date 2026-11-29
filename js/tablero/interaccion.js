@@ -9,9 +9,11 @@ function casillaEn(tablero, ev) {
   const ctm = tablero.svg.getScreenCTM();
   if (!ctm) return null;
   const pt = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(ctm.inverse());
-  const col = Math.floor(pt.x / CASILLA);
-  const fila = 8 - Math.floor(pt.y / CASILLA);
-  return col >= 0 && col < 8 && fila >= 1 && fila <= 8 ? COLUMNAS[col] + fila : null;
+  const x = Math.floor(pt.x / CASILLA);
+  const y = Math.floor(pt.y / CASILLA);
+  const col = tablero.voltea ? 7 - x : x;
+  const fila = tablero.voltea ? y + 1 : 8 - y;
+  return x >= 0 && x < 8 && y >= 0 && y < 8 ? COLUMNAS[col] + fila : null;
 }
 
 function puntoDelUsuario(tablero, ev) {

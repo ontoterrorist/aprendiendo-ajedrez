@@ -11,8 +11,10 @@ import { comprobarRachaYRepaso, comprobarTesoros } from './humo-tesoros.mjs';
 import { comprobarPerfiles, comprobarAdultos } from './humo-adultos.mjs';
 
 // Se juegan todas las unidades listas, en orden: el humo crece solo con cada unidad nueva.
-const LISTAS = UNIDADES.filter((u) => u.disponible).map((u) => u.id);
-const PRIMERA_PENDIENTE = UNIDADES.find((u) => !u.disponible)?.id;
+// Solo la aventura: las islas nuevas (tácticas, aperturas, clásicas) las recorre tools/humo-islas.mjs.
+const AVENTURA = UNIDADES.filter((u) => u.zona === 'aventura');
+const LISTAS = AVENTURA.filter((u) => u.disponible).map((u) => u.id);
+const PRIMERA_PENDIENTE = AVENTURA.find((u) => !u.disponible)?.id;
 
 const CLAVE = 'de-peon-a-rey:v1';
 const CAPTURAR = process.argv.includes('--capturas');

@@ -13,8 +13,9 @@ export class Tablero {
   /**
    * @param {{coordenadas?: boolean, animar?: boolean}} opciones
    */
-  constructor({ coordenadas = true, animar = true } = {}) {
+  constructor({ coordenadas = true, animar = true, voltea = false } = {}) {
     this.animar = animar;
+    this.voltea = voltea; // true: se ve desde las negras
     this.piezas = new Map(); // casilla → <g class="pieza">
     this.datos = new Map(); // casilla → {c,t}
     this.estrellasEn = new Map(); // casilla → marca
@@ -45,9 +46,13 @@ export class Tablero {
   }
 
   // ---------- dibujo base ----------
+  /** Esquina (x, y) de una casilla según la orientación del tablero. */
+  #pos(sq) { return posicion(sq, this.voltea); }
+
   #dibujarFondo() {
+    this.capaFondo.replaceChildren();
     for (const sq of TODAS) {
-      const { x, y } = posicion(sq);
+      const { x, y } = this.#pos(sq);
       this.capaFondo.append(s('rect', { class: esOscura(sq) ? 'casilla oscura' : 'casilla clara', x, y, width: CASILLA, height: CASILLA, 'data-sq': sq }));
     }
     this.capaFondo.append(
@@ -57,11 +62,24 @@ export class Tablero {
   }
 
   #dibujarCoordenadas() {
-    COLUMNAS.split('').forEach((letra, i) =>
-      this.capaCoords.append(s('text', { class: 'coord', x: i * CASILLA + 50, y: 800 + 34, 'text-anchor': 'middle' }, letra)));
+    this.capaCoords.replaceChildren();
+    COLUMNAS.split('').forEach((letra) =>
+      this.capaCoords.append(s('text', { class: 'coord', x: this.#pos(letra + '1').x + 50, y: 800 + 34, 'text-anchor': 'middle' }, letra)));
     for (let f = 1; f <= 8; f++) {
-      this.capaCoords.append(s('text', { class: 'coord', x: -24, y: (8 - f) * CASILLA + 50, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, String(f)));
+      this.capaCoords.append(s('text', { class: 'coord', x: -24, y: this.#pos('a' + f).y + 50, 'text-anchor': 'middle', 'dominant-baseline': 'central' }, String(f)));
     }
+  }
+
+  /** Gira el tablero (true = visto desde las negras). Conserva las piezas; borra marcas y flechas. */
+  orientar(voltea) {
+    if (voltea === this.voltea) return;
+    const guardadas = new Map(this.datos);
+    this.voltea = voltea;
+    this.#dibujarFondo();
+    this.#dibujarCoordenadas();
+    this.quitarFlechas();
+    this.quitarMarcas();
+    this.poner(guardadas);
   }
 
   coordenadas(visible) {
@@ -72,7 +90,7 @@ export class Tablero {
 
   // ---------- piezas ----------
   #crearPieza(sq, pieza) {
-    const { x, y } = posicion(sq);
+    const { x, y } = this.#pos(sq);
     const g = s('g', { class: 'pieza', 'data-sq': sq }, usoDePieza(pieza));
     g.style.transform = `translate(${x}px, ${y}px)`;
     this.capaPiezas.append(g);
@@ -104,7 +122,7 @@ export class Tablero {
     const pieza = this.datos.get(desc.from);
     this.datos.delete(desc.from);
     this.capaPiezas.append(g); // por encima de las demás
-    const { x, y } = posicion(desc.to);
+    const { x, y } = this.#pos(desc.to);
     g.style.transform = `translate(${x}px, ${y}px)`;
     g.dataset.sq = desc.to;
     this.piezas.set(desc.to, g);
@@ -119,12 +137,12 @@ export class Tablero {
         this.datos.delete(desc.capturadaEn);
       }
       comida.classList.add('comida');
-      this.capaEfectos.append(crearEfecto(desc.capturadaEn, 'captura'));
+      this.capaEfectos.append(crearEfecto(desc.capturadaEn, 'captura', this.voltea));
       setTimeout(() => comida.remove(), this.animar ? 320 : 0);
     }
     if (desc.promotion) {
       g.replaceChildren(usoDePieza(this.datos.get(desc.to)));
-      this.capaEfectos.append(crearEfecto(desc.to, 'corona'));
+      this.capaEfectos.append(crearEfecto(desc.to, 'corona', this.voltea));
     }
     const recogida = this.estrellasEn.has(desc.to);
     if (recogida) this.quitarEstrella(desc.to);
@@ -136,7 +154,7 @@ export class Tablero {
   #moverTorreEnroque({ from, to }) {
     const t = this.piezas.get(from);
     if (!t) return;
-    const { x, y } = posicion(to);
+    const { x, y } = this.#pos(to);
     t.style.transform = `translate(${x}px, ${y}px)`;
     this.piezas.delete(from);
     this.piezas.set(to, t);
@@ -148,7 +166,7 @@ export class Tablero {
   devolver(sq) {
     const g = this.piezas.get(sq);
     if (!g) return;
-    const { x, y } = posicion(sq);
+    const { x, y } = this.#pos(sq);
     g.classList.remove('arrastrando');
     g.style.transform = `translate(${x}px, ${y}px)`;
   }
@@ -165,7 +183,7 @@ export class Tablero {
   // ---------- marcas ----------
   marcar(squares, tipo) {
     const capa = esInsignia(tipo) ? this.capaEfectos : this.capaMarcas;
-    for (const sq of [].concat(squares)) capa.append(crearMarca(sq, tipo));
+    for (const sq of [].concat(squares)) capa.append(crearMarca(sq, tipo, this.voltea));
   }
 
   quitarMarcas(tipo) {
@@ -175,7 +193,7 @@ export class Tablero {
   }
 
   flecha(desde, hasta) {
-    this.capaFlechas.append(crearFlecha(desde, hasta));
+    this.capaFlechas.append(crearFlecha(desde, hasta, this.voltea));
   }
 
   quitarFlechas() {
@@ -186,7 +204,7 @@ export class Tablero {
   estrellas(lista) {
     for (const sq of this.estrellasEn.keys()) this.quitarEstrella(sq, false);
     for (const sq of lista) {
-      const m = crearMarca(sq, 'objetivo');
+      const m = crearMarca(sq, 'objetivo', this.voltea);
       m.dataset.meta = '1';
       this.capaMarcas.append(m);
       this.estrellasEn.set(sq, m);
@@ -196,11 +214,11 @@ export class Tablero {
   quitarEstrella(sq, conEfecto = true) {
     this.estrellasEn.get(sq)?.remove();
     this.estrellasEn.delete(sq);
-    if (conEfecto) this.capaEfectos.append(crearEfecto(sq, 'estrella'));
+    if (conEfecto) this.capaEfectos.append(crearEfecto(sq, 'estrella', this.voltea));
   }
 
   efecto(sq, tipo) {
-    this.capaEfectos.append(crearEfecto(sq, tipo));
+    this.capaEfectos.append(crearEfecto(sq, tipo, this.voltea));
   }
 
   /** Quita marcas, flechas y selección (no las estrellas ni las piezas). */
@@ -223,7 +241,7 @@ export class Tablero {
 
   /** Posición de pantalla del centro de una casilla (para que Pipo mire hacia allí). */
   centroDe(sq) {
-    const { x, y } = posicion(sq);
+    const { x, y } = this.#pos(sq);
     const pt = this.svg.createSVGPoint();
     pt.x = x + 50;
     pt.y = y + 50;

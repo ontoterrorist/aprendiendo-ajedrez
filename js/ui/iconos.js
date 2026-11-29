@@ -36,6 +36,16 @@ const ICONOS = {
   rayo: relleno('M13 2L4 14h6l-1 8 9-12h-6z'),
   trofeo: relleno('M7 3h10v6a5 5 0 0 1-10 0zM5 4h2v4a3 3 0 0 1-2-3zM19 4h-2v4a3 3 0 0 0 2-3zM11 14h2v3h3v3H8v-3h3z'),
   perfil: `<circle cx="12" cy="8" r="4.5" fill="currentColor"/>` + relleno('M3 21c1-5 5-7 9-7s8 2 9 7z'),
+  voltear: trazo('M7 4L3 8l4 4M3 8h14a4 4 0 0 1 4 4M17 20l4-4-4-4M21 16H7a4 4 0 0 1-4-4'),
+  libro: relleno('M4 4h7a2 2 0 0 1 1 .3A2 2 0 0 1 13 4h7v15h-7a2 2 0 0 0-1 1 2 2 0 0 0-1-1H4z') + `<path d="M12 5v14" stroke="#fff" stroke-width="1.6"/>`,
+  reloj: `<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/>` + trazo('M12 8v5l3 2M9 2h6'),
+  externo: trazo('M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'),
+  deshacer: trazo('M9 6L4 11l5 5M4 11h10a6 6 0 0 1 0 12'),
+  rehacer: trazo('M15 6l5 5-5 5M20 11H10a6 6 0 0 0 0 12'),
+  nuevo: trazo('M12 4v16M4 12h16'),
+  cargar: trazo('M12 3v12M7 10l5 5 5-5M4 20h16'),
+  copiar: `<rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/>` + trazo('M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3'),
+  pausa: relleno('M6 4h4v16H6zM14 4h4v16h-4z'),
   mano: relleno('M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z'),
 };
 

@@ -2,7 +2,22 @@
 // Pipo vive aquí y no cambia entre pantallas, así recuerda cómo se siente.
 import { h } from './dom.js';
 import { icono } from './iconos.js';
+import { HERRAMIENTAS, rutaDeHerramienta } from '../herramientas/registro.js';
 import { TEXTOS } from '../textos/interfaz.js';
+
+const MAPA = { id: 'mapa', nombre: 'Mapa', icono: 'casa' };
+
+/** La barra horizontal de herramientas: el mapa y cada herramienta, con su icono y su nombre. */
+function crearBarraHerramientas() {
+  const botones = new Map([MAPA, ...HERRAMIENTAS].map((x) => [x.id, h('button', {
+    class: 'herramienta', type: 'button', 'data-herramienta': x.id, 'aria-label': x.nombre,
+    onClick: () => { location.hash = x.id === 'mapa' ? '#/' : rutaDeHerramienta(x.id); },
+  }, icono(x.icono, 24), h('span', { class: 'herramienta-nombre' }, x.nombre))]));
+  const el = h('nav', { class: 'herramientas', 'aria-label': TEXTOS.herramientas }, ...botones.values());
+  /** Marca la herramienta abierta (o el mapa); `null` no marca ninguna. */
+  const marcar = (id) => botones.forEach((b, k) => (k === id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+  return { el, marcar };
+}
 
 export function crearShell({ almacen, sonido, avatar, alInicio }) {
   const botonInicio = h('button', { class: 'boton-icono', type: 'button', 'aria-label': TEXTOS.inicio, onClick: alInicio }, icono('casa', 26));
@@ -12,13 +27,14 @@ export function crearShell({ almacen, sonido, avatar, alInicio }) {
   const botonSilencio = h('button', { class: 'boton-icono', type: 'button', 'data-rol': 'silencio' });
 
   const barra = h('header', { class: 'barra' }, botonInicio, titulo, puntos, botonCoord, botonSilencio);
+  const herramientas = crearBarraHerramientas();
   const escena = h('main', { class: 'escena' });
   const guia = h('section', { class: 'guia', 'aria-label': 'Pipo' }, avatar.el);
   const atras = h('button', { class: 'boton boton-nav', type: 'button', 'aria-label': TEXTOS.atras }, icono('flecha-izq', 26), h('span', { class: 'boton-texto' }, TEXTOS.atras));
   const centro = h('div', { class: 'nav-centro' });
   const siguiente = h('button', { class: 'boton boton-principal boton-nav', type: 'button' });
   const nav = h('nav', { class: 'nav', 'aria-label': 'Navegación' }, atras, centro, siguiente);
-  const el = h('div', { class: 'app', 'data-pantalla': 'mapa' }, barra, escena, guia, nav);
+  const el = h('div', { class: 'app', 'data-pantalla': 'mapa' }, barra, herramientas.el, escena, guia, nav);
 
   function pintarSilencio() {
     const mudo = almacen.ajustes.silencio;
@@ -46,7 +62,11 @@ export function crearShell({ almacen, sonido, avatar, alInicio }) {
 
   return {
     el, escena, puntos, atras, siguiente, centro, botonCoord, zona: el,
-    pantalla(nombre) { el.dataset.pantalla = nombre; delete el.dataset.diapositiva; },
+    pantalla(nombre, herramienta = null) {
+      el.dataset.pantalla = nombre;
+      delete el.dataset.diapositiva;
+      herramientas.marcar(herramienta ?? (nombre === 'mapa' ? 'mapa' : null));
+    },
     diapositiva(tipo) { el.dataset.diapositiva = tipo; },
     pintarCoordenadas,
   };

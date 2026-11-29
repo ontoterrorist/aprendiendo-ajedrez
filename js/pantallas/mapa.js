@@ -1,7 +1,8 @@
-// Mapa de aventura: 15 islas en un camino. Cada una abre cuando la anterior da al menos 1 estrella.
+// Mapa de aventura: las islas de cada archipiélago (zona) en un camino. En la aventura cada isla abre cuando la anterior da al menos 1 estrella;
+// las zonas libres (tácticas, aperturas, clásicas) están abiertas. Una pestaña por zona.
 import { h, s } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
-import { UNIDADES } from '../../data/unidades.js';
+import { ZONAS, unidadesDeZona, zonaPorId } from '../../data/unidades.js';
 import { estadoUnidades } from '../gamificacion/progreso.js';
 import { fechaLocal, rachaMostrada } from '../gamificacion/racha.js';
 import { cuantosParaRepasar } from '../gamificacion/repaso.js';
@@ -25,7 +26,7 @@ function nodo(u, { estado, nota }, esActual, alElegir) {
     h('button', {
       class: `isla ${estado}${esActual ? ' actual' : ''}`, type: 'button', 'data-unidad': u.id,
       'aria-disabled': String(bloqueada),
-      'aria-label': `${TEXTOS.unidad(u.numero)}: ${u.titulo}${bloqueada ? `. ${ETIQUETA[estado]}.` : ''}`,
+      'aria-label': `${zonaPorId(u.zona).etiqueta(u.numero)}: ${u.titulo}${bloqueada ? `. ${ETIQUETA[estado]}.` : ''}`,
       onClick: () => alElegir(u, estado),
     },
     h('span', { class: 'isla-numero' }, String(u.numero)),
@@ -35,6 +36,22 @@ function nodo(u, { estado, nota }, esActual, alElegir) {
 }
 
 const irA = (ruta) => () => { location.hash = ruta; };
+
+/** Dirección del mapa de una zona (la aventura es la raíz). */
+export const rutaDeZona = (id) => (id === 'aventura' ? '#/' : `#/mapa/${id}`);
+
+/** Pestañas de archipiélagos, con cuántas islas ya tienen estrellas. */
+function pestanas(zonaActual, datos) {
+  return h('nav', { class: 'mapa-zonas', role: 'tablist', 'aria-label': TEXTOS.zonas },
+    ZONAS.map((z) => {
+      const islas = unidadesDeZona(z.id);
+      const hechas = islas.filter((u) => datos.get(u.id).nota > 0).length;
+      return h('button', {
+        class: 'zona-tab', type: 'button', role: 'tab', 'data-zona': z.id, 'aria-selected': String(z.id === zonaActual),
+        onClick: irA(rutaDeZona(z.id)),
+      }, icono(z.icono, 22), h('span', { class: 'zona-nombre' }, z.nombre), h('small', { class: 'zona-cuenta' }, `${hechas}/${islas.length}`));
+    }));
+}
 
 /** Encabezado del mapa: estrellas, racha (suave: solo aparece si hay), repaso (solo si hay algo) y tesoros. */
 function cabecera({ total, racha, repasos, perfil }) {
@@ -71,13 +88,14 @@ function centrarEn(mapa, isla) {
   mapa.scrollTop += r.top - m.top - (m.height - r.height) / 2;
 }
 
-export async function mostrarMapa(app) {
+export async function mostrarMapa(app, zonaId = 'aventura') {
   const { shell, almacen, avatar } = app;
+  const zona = zonaPorId(zonaId) ?? ZONAS[0];
   shell.pantalla('mapa');
   const datos = await estadoUnidades(almacen);
 
   let actualMarcada = false;
-  const items = UNIDADES.map((u) => {
+  const items = unidadesDeZona(zona.id).map((u) => {
     const d = datos.get(u.id);
     const esActual = d.estado === 'abierta' && d.nota === 0 && !actualMarcada;
     actualMarcada ||= esActual;
@@ -97,7 +115,7 @@ export async function mostrarMapa(app) {
   });
   const trazo = s('svg', { class: 'camino-trazo', 'aria-hidden': 'true', preserveAspectRatio: 'none' });
   const lista = h('ol', { class: 'camino' }, trazo, items);
-  const el = h('div', { class: 'mapa' }, encabezado, lista);
+  const el = h('div', { class: 'mapa', 'data-zona': zona.id }, h('div', { class: 'mapa-tope' }, encabezado, pestanas(zona.id, datos)), lista);
   shell.escena.replaceChildren(el);
 
   const observador = new ResizeObserver(() => trazarCamino(lista, trazo));
@@ -107,7 +125,8 @@ export async function mostrarMapa(app) {
 
   const aviso = app.aviso;
   app.aviso = null;
-  avatar.temaFrases = [TEXTOS.saludoMapa];
-  avatar.decir(aviso ?? TEXTOS.saludoMapa, { estado: aviso ? 'animando' : 'contento' });
+  const saludo = zona.saludo ?? TEXTOS.saludoMapa;
+  avatar.temaFrases = [saludo];
+  avatar.decir(aviso ?? saludo, { estado: aviso ? 'animando' : 'contento' });
   return { destruir() { observador.disconnect(); el.remove(); } };
 }

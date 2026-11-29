@@ -20,7 +20,8 @@ for (const meta of aRevisar) {
   lecciones.push(leccion);
   const errores = validarLeccion(leccion, meta);
   const total = leccion.diapositivas.flatMap(ejerciciosDe).length;
-  console.log(`${errores.length ? 'FALLA' : 'ok   '} ${meta.id} ${meta.titulo}: ${leccion.diapositivas.length} diapositivas, ${total} ejercicios`);
+  const lineas = leccion.diapositivas.filter((d) => d.tipo === 'linea').length;
+  console.log(`${errores.length ? 'FALLA' : 'ok   '} ${meta.id} ${meta.titulo}: ${leccion.diapositivas.length} diapositivas, ${total} ejercicios, ${lineas} líneas`);
   problemas.push(...errores);
 }
 problemas.push(...idsRepetidos(lecciones));

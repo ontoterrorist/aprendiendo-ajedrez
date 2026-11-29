@@ -16,7 +16,14 @@ Todo lo demás se hizo para esta app y no copia ningún juego ni marca:
 - El **set de piezas** y las marcas del tablero (`js/tablero/`).
 - Los **iconos** de la interfaz y de la aplicación (`assets/`).
 - Los **efectos de sonido y la música**: se sintetizan al momento con WebAudio. No hay archivos de audio.
-- Los **textos** y los **ejercicios** de las 15 unidades (`data/lecciones/`). Cada posición fue comprobada con `tools/validar.mjs`.
+- Los **textos** y los **ejercicios** de las unidades (`data/lecciones/`). Cada posición fue comprobada con `tools/validar.mjs`.
+- Las **herramientas** de la barra superior (tablero libre, reloj, chuleta).
+
+## Partidas y aperturas
+
+Las jugadas de las partidas clásicas y de los ejemplos de táctica son hechos históricos de dominio público (una partida de ajedrez no tiene autor). Se verificaron contra colecciones de partidas en PGN y, en algunos casos, contra el explorador de maestros de **Lichess** (lichess.org, datos abiertos). Los comentarios y explicaciones de Pipo son texto original de este proyecto, no copian el de ningún libro. La fuente de cada partida está citada en un comentario al inicio de su archivo en `data/lecciones/`.
+
+La app solo enlaza a Lichess desde la herramienta "Lichess" y esos enlaces se abren en otra pestaña; no carga nada de allí.
 - El **rival** de la unidad 15 (`js/motor/`): un minimax con poda alfa-beta escrito para este proyecto.
 
 ## Privacidad
