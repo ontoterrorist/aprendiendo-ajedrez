@@ -10,6 +10,9 @@ import { catalogoEjercicios } from '../lecciones.js';
 import { MAX_ESTRELLAS } from '../gamificacion/estrellas.js';
 import { TEXTOS } from '../textos/interfaz.js';
 import { TEXTOS_PERFILES } from '../textos/adultos.js';
+import { TEXTOS_PRIMOS } from '../textos/primos.js';
+import { PRIMOS } from '../../data/primos.js';
+import { progresoDePrimos } from '../primos/progreso-primos.js';
 
 const ETIQUETA = { pronto: TEXTOS.islaPronto, cerrada: TEXTOS.islaCerrada };
 
@@ -127,6 +130,22 @@ export async function mostrarMapa(app, zonaId = 'aventura') {
   app.aviso = null;
   const saludo = zona.saludo ?? TEXTOS.saludoMapa;
   avatar.temaFrases = [saludo];
-  avatar.decir(aviso ?? saludo, { estado: aviso ? 'animando' : 'contento' });
+  const nuevos = aviso ? [] : await primosNuevosParaAnunciar(app, datos);
+  if (nuevos.length) {
+    avatar.decir(TEXTOS_PRIMOS.avisoMapa(nuevos.map((p) => p.nombre)), {
+      estado: 'celebrando',
+      acciones: [{ texto: TEXTOS_PRIMOS.verPrimos, icono: 'primos', principal: true, onClick: () => { location.hash = '#/primos'; } }],
+    });
+  } else {
+    avatar.decir(aviso ?? saludo, { estado: aviso ? 'animando' : 'contento' });
+  }
   return { destruir() { observador.disconnect(); el.remove(); } };
+}
+
+/** Los primos que se desbloquearon y aún no se le contaron al niño (Pipo lo dice una sola vez por visita a la app). */
+async function primosNuevosParaAnunciar(app, datos) {
+  const { sinAvisar } = await progresoDePrimos(app.almacen, datos);
+  const nuevos = sinAvisar.filter((id) => !app.primosAnunciados.has(id));
+  nuevos.forEach((id) => app.primosAnunciados.add(id));
+  return PRIMOS.filter((p) => nuevos.includes(p.id));
 }

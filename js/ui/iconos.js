@@ -36,6 +36,7 @@ const ICONOS = {
   rayo: relleno('M13 2L4 14h6l-1 8 9-12h-6z'),
   trofeo: relleno('M7 3h10v6a5 5 0 0 1-10 0zM5 4h2v4a3 3 0 0 1-2-3zM19 4h-2v4a3 3 0 0 0 2-3zM11 14h2v3h3v3H8v-3h3z'),
   perfil: `<circle cx="12" cy="8" r="4.5" fill="currentColor"/>` + relleno('M3 21c1-5 5-7 9-7s8 2 9 7z'),
+  primos: `<circle cx="8" cy="8" r="3.6" fill="currentColor"/><circle cx="17" cy="9.5" r="3" fill="currentColor"/>` + relleno('M1.5 20c.6-4.6 3.4-6.6 6.5-6.6s5.9 2 6.5 6.6zM13.5 20c.3-3 1.6-5 3.6-5.6 2.6 0 4.9 1.6 5.4 5.6z'),
   voltear: trazo('M7 4L3 8l4 4M3 8h14a4 4 0 0 1 4 4M17 20l4-4-4-4M21 16H7a4 4 0 0 1-4-4'),
   // el lomo es un hueco (evenodd), no un trazo blanco: así se ve igual sobre fondo claro u oscuro
   libro: `<path fill-rule="evenodd" fill="currentColor" d="M4 4h7a2 2 0 0 1 1 .3A2 2 0 0 1 13 4h7v15h-7a2 2 0 0 0-1 1 2 2 0 0 0-1-1H4zM11.2 5.5v12.6h1.6V5.5z"/>`,
