@@ -28,7 +28,7 @@ const ICONOS = {
   tablero: `<rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>` +
     relleno('M3 3h9v9H3zM12 12h9v9h-9z'),
   balanza: trazo('M12 4v16M6 20h12M4 8h16') + trazo('M4 8l-2 6a3 3 0 0 0 6 0zM20 8l-2 6a3 3 0 0 0 6 0z'),
-  alerta: relleno('M12 2l11 19H1z') + `<path d="M12 9v5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.3" fill="#fff"/>`,
+  alerta: relleno('M12 2l11 19H1z') + `<path d="M12 9v5" style="stroke:var(--fondo)" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.3" style="fill:var(--fondo)"/>`,
   mate: relleno('M3 8l4 4 5-7 5 7 4-4-2 11H5z'),
   tablas: trazo('M5 9h14M5 15h14') + `<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>`,
   magia: relleno('M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6zM18 13l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z'),
@@ -37,7 +37,8 @@ const ICONOS = {
   trofeo: relleno('M7 3h10v6a5 5 0 0 1-10 0zM5 4h2v4a3 3 0 0 1-2-3zM19 4h-2v4a3 3 0 0 0 2-3zM11 14h2v3h3v3H8v-3h3z'),
   perfil: `<circle cx="12" cy="8" r="4.5" fill="currentColor"/>` + relleno('M3 21c1-5 5-7 9-7s8 2 9 7z'),
   voltear: trazo('M7 4L3 8l4 4M3 8h14a4 4 0 0 1 4 4M17 20l4-4-4-4M21 16H7a4 4 0 0 1-4-4'),
-  libro: relleno('M4 4h7a2 2 0 0 1 1 .3A2 2 0 0 1 13 4h7v15h-7a2 2 0 0 0-1 1 2 2 0 0 0-1-1H4z') + `<path d="M12 5v14" stroke="#fff" stroke-width="1.6"/>`,
+  // el lomo es un hueco (evenodd), no un trazo blanco: así se ve igual sobre fondo claro u oscuro
+  libro: `<path fill-rule="evenodd" fill="currentColor" d="M4 4h7a2 2 0 0 1 1 .3A2 2 0 0 1 13 4h7v15h-7a2 2 0 0 0-1 1 2 2 0 0 0-1-1H4zM11.2 5.5v12.6h1.6V5.5z"/>`,
   reloj: `<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/>` + trazo('M12 8v5l3 2M9 2h6'),
   externo: trazo('M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'),
   deshacer: trazo('M9 6L4 11l5 5M4 11h10a6 6 0 0 1 0 12'),

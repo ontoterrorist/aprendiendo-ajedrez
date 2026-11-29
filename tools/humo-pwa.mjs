@@ -22,7 +22,7 @@ try {
   verificar(alcance === `${url}/`, `el alcance del service worker es ${alcance} y se esperaba ${url}/`);
 
   const guardado = await pagina.evaluate(async () => {
-    const nombres = (await caches.keys()).filter((n) => n.startsWith('de-peon-a-rey-'));
+    const nombres = (await caches.keys()).filter((n) => n.startsWith('aprendiendo-ajedrez-'));
     const cache = nombres.length ? await caches.open(nombres[0]) : null;
     return { nombres, entradas: cache ? (await cache.keys()).length : 0 };
   });
@@ -33,7 +33,7 @@ try {
   await contexto.setOffline(true);
   await pagina.reload();
   await pagina.waitForSelector('.isla.abierta', { timeout: 10000 });
-  verificar((await pagina.title()) === 'De Pe\u00f3n a Rey', 'sin conexi\u00f3n la p\u00e1gina no carg\u00f3 con su t\u00edtulo');
+  verificar((await pagina.title()) === 'Aprendiendo Ajedrez', 'sin conexi\u00f3n la p\u00e1gina no carg\u00f3 con su t\u00edtulo');
   await pagina.locator('.isla[data-unidad="u01"]').click();
   await pagina.waitForSelector('.portada-titulo', { timeout: 10000 });
   verificar(/El tablero/i.test(await pagina.locator('.portada-titulo').innerText()), 'sin conexi\u00f3n la unidad 1 no abri\u00f3');

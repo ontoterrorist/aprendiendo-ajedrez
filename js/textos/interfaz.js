@@ -1,7 +1,7 @@
 // Textos de la interfaz en un solo lugar: botones, avisos y saludos. Cortos y sin castigo.
 
 export const TEXTOS = {
-  titulo: 'De Peón a Rey',
+  titulo: 'Aprendiendo Ajedrez',
   herramientas: 'Herramientas',
   zonas: 'Archipiélagos',
   siguiente: 'Siguiente',
@@ -31,6 +31,7 @@ export const TEXTOS = {
   tesorosAria: 'Mis tesoros: accesorios y medallas',
   accesoriosTitulo: 'Para Pipo',
   medallasTitulo: 'Medallas',
+  pipoGira: 'Pipo dando una vuelta',
   sinAccesorio: 'Sin nada',
   saludoTesoros: '¡Mira todo lo que has ganado! Tócalo para ponerme algo.',
   accesorioCerrado: (n) => `Termina la isla ${n} y será tuyo.`,
