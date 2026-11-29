@@ -7,7 +7,8 @@ pal({
   m: '#c07a35', M: '#7a4a1c',               // melena y trazos oscuros
   h: '#fff0d6', H: '#e8c99a',               // hocico
   p: '#ff9aa0', b: '#ff8aa0',               // interior de oreja, mejillas
-  r: '#ee3b50', R: '#a3182c', c: '#fff6d6', // bufanda y boca abierta
+  r: '#ee3b50', R: '#a3182c', c: '#fff6d6', // bufanda
+  F: '#a3182c',                             // interior de la boca (letra aparte: los primos repintan la bufanda)
   e: '#ffffff', i: '#2b2250', n: '#7a4a1c', // ojos y narices
 });
 
@@ -40,10 +41,10 @@ sprite('_cara_reposo', { w: 38, h: 46, mx: true }, ojosQuietos,
   px(15, 23, 'M'), px(16, 24, 'M'), hline(17, 24, 2, 'M'));
 sprite('_cara_contento', { w: 38, h: 46, mx: true },
   hline(13, 14, 3, 'i'), px(12, 15, 'i'), px(16, 15, 'i'),
-  rect(15, 23, 4, 3, 'R'), hline(16, 25, 3, 'p'), px(14, 22, 'M'));
+  rect(15, 23, 4, 3, 'F'), hline(16, 25, 3, 'p'), px(14, 22, 'M'));
 sprite('_cara_sorprendido', { w: 38, h: 46, mx: true },
   rect(13, 11, 4, 6, 'e'), rect(14, 13, 2, 3, 'i'), px(14, 13, 'e'),
-  rect(17, 23, 2, 3, 'R'), hline(16, 22, 3, 'M'));
+  rect(17, 23, 2, 3, 'F'), hline(16, 22, 3, 'M'));
 
 const pieza = (nombre, ...extra) =>
   sprite(nombre, { w: 38, h: 46, outline: 'k' },
