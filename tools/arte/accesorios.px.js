@@ -8,7 +8,7 @@ pal({
   k: '#33200f',
   o: '#ffc83d', O: '#b86f00', y: '#fff3b8',                 // oro
   r: '#d7263d', R: '#8f1426', q: '#ff8c9b',                 // rojo
-  b: '#4a7bd8', B: '#2a4aa0',                               // azul
+  b: '#4a7bd8', B: '#2a4aa0', L: '#8fb0f5',                 // azul (L = brillo)
   g: '#6fa84a', G: '#3e6b26', v: '#4d8434',                 // verde
   e: '#2fb386', E: '#1d8a64',                               // esmeralda
   p: '#7a4bc4', P: '#44267f', l: '#a07be0',                 // morado
@@ -108,25 +108,24 @@ simetrica('gafas', 'cabeza', null, [
   ellipse(14.5, 14.5, 4.6, 4.8, 'h', true), ellipse(14.5, 14.5, 5.4, 5.6, 'h', true), hline(8, 13, 2, 'h'), px(10, 10, 'f'), px(11, 9, 'f'),
 ]);
 
-// Antifaz de héroe tipo dominó: el ala sube hacia afuera, los bordes exteriores se inclinan y el de abajo baja hacia el
-// puente de la nariz; huecos grandes para que Pipo se vea siempre alegre (nada de bandido). Tapa las cejas, como todo antifaz.
+// Antifaz de héroe tipo dominó, azul: una banda sobre las cejas con una puntita que sube en la sien, agujeros de ojo en forma
+// de almendra inclinada (más altos por fuera, más bajos hacia la nariz), alas que se afinan hacia abajo y un puente estrecho.
+// Los agujeros dejan los ojos de Pipo (x 13..15, y 11..16) enteros y con un píxel de aire. Tapa las cejas, como todo antifaz.
 simetrica('antifaz', 'cabeza', null, [
   patronConContorno(3, 7, [
-    '................',
-    '................',
-    '...u............',
-    '...ujjjjjuuuuuuu',
-    '...uuuuuu      u',
-    '...uuuuuu      u',
-    '...uuuuuu      u',
-    '...uuuuuu      u',
-    '....uuuuu      u',
-    '....uuuuu      u',
-    '.....uuuu      u',
-    '.....uuuuuuuuuuu',
-    '........uuuuuuuu',
-    '................',
-  ], 'U'),
+    '.....bb.........',
+    '.....bLLLLbbbbbb',
+    '.....bbbbbbbbbbb',
+    '.....bbbb   bbbb',
+    '.....bbb     bbb',
+    '......bb      bb',
+    '.......bb     bb',
+    '.......bb      b',
+    '........bb     b',
+    '........bb    bb',
+    '.........bbbbbbb',
+    '..........bbbbbb',
+  ], 'B'),
 ]);
 
 // ---------- detrás del cuerpo ----------
@@ -163,10 +162,16 @@ simetrica('botas', 'delante', 'C', [
   hline(3, 38, 4, 'f'), hline(2, 40, 5, 'f'), hline(4, 42, 3, 'f'),
 ]);
 
-capa('antorcha', 'delante', 'k',
-  rect(34, 29, 2, 16, 'w'), rect(32, 26, 6, 3, 'z'),
+// Antorcha: el mango es fijo; la copa con la llama va en dos cuadros (llama1 y llama2) que el CSS alterna (css/avatar.css).
+// Cada cuadro lleva su propia copa para que el contorno de pxl no parta la unión con la llama.
+capa('antorcha', 'delante', 'k', rect(34, 29, 2, 16, 'w'));
+const copa = rect(32, 26, 6, 3, 'z');
+capa('antorcha', 'llama1', 'k', copa,
   poly([32, 26, 31, 20, 34, 15, 34, 19, 36, 13, 38, 20, 38, 26], 'i'),
   poly([33, 26, 33, 22, 35, 19, 37, 22, 37, 26], 'o'));
+capa('antorcha', 'llama2', 'k', copa,
+  poly([32, 26, 32, 21, 33, 14, 35, 18, 37, 16, 38, 21, 38, 26], 'i'),
+  poly([33, 26, 33, 23, 34, 20, 36, 21, 37, 23, 37, 26], 'o'));
 
 capa('espada', 'delante', 'W',
   rect(34, 15, 3, 21, 'd'), px(35, 14, 'd'), vline(35, 16, 19, 'y'),

@@ -5,6 +5,8 @@
 //   cabeza  -> piezas de la cabeza (gorros, gafas, antifaz). Se entregan dentro de `delante`,
 //              en un subgrupo `.acc-cabeza`, para que quien quiera pueda moverlo dentro de `.p-cabeza`
 //              y así acompañe los giros de la cabeza (estados "pensando" y "animando").
+//   otra    -> cualquier otra capa (llama1, llama2...) va dentro de `delante` en un subgrupo `.acc-<capa>`;
+//              el CSS decide cuál se ve (así la llama de la antorcha parpadea).
 import { s, svgDesdeTexto } from '../ui/dom.js';
 
 /** Capas de cada accesorio. El orden es el de la colección (lo comprueba un test). */
@@ -17,7 +19,7 @@ const CAPAS = {
   casco: ['cabeza'],
   botas: ['delante'],
   gafas: ['cabeza'],
-  antorcha: ['delante'],
+  antorcha: ['delante', 'llama1', 'llama2'],
   espada: ['delante'],
   banderin: ['delante'],
   varita: ['delante'],
@@ -27,6 +29,8 @@ const CAPAS = {
 };
 
 export const ACCESORIO_IDS = Object.keys(CAPAS);
+
+const PARTES_BASE = ['detras', 'delante', 'cabeza'];
 
 const imagen = (id, parte) =>
   `<image href="${new URL(`../../assets/accesorios/${id}-${parte}.png`, import.meta.url).href}" x="0" y="0" width="200" height="240" preserveAspectRatio="none"/>`;
@@ -43,5 +47,6 @@ export function crearAccesorio(id) {
   if (!Object.hasOwn(CAPAS, id)) return null;
   const delante = grupo(id, 'delante');
   if (CAPAS[id].includes('cabeza')) delante.append(grupo(id, 'cabeza', 'acc-cabeza'));
+  for (const parte of CAPAS[id].filter((p) => !PARTES_BASE.includes(p))) delante.append(grupo(id, parte, `acc-${parte}`));
   return { detras: grupo(id, 'detras'), delante };
 }

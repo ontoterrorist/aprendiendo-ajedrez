@@ -1,8 +1,10 @@
 {
-  "version": "2518acf79af2",
+  "version": "305b76735a04",
   "archivos": [
     "assets/accesorios/antifaz-cabeza.png",
     "assets/accesorios/antorcha-delante.png",
+    "assets/accesorios/antorcha-llama1.png",
+    "assets/accesorios/antorcha-llama2.png",
     "assets/accesorios/banderin-delante.png",
     "assets/accesorios/botas-delante.png",
     "assets/accesorios/capa-detras.png",
