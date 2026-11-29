@@ -6,7 +6,7 @@ import { botonAccion } from '../ui/botones.js';
 import { Avatar } from '../avatar/avatar.js';
 import { crearCajaTablero } from '../presentacion/cajaTablero.js';
 import { cargarDialogos, primoPorId, rutaDeCara } from '../../data/primos.js';
-import { estaAislada } from '../primos/capacidades.js';
+import { esperarControlDelServiceWorker, estaAislada } from '../primos/capacidades.js';
 import { GestorMotores, TOTAL_MAIA_MB } from '../primos/motores.js';
 import { crearSesionPrimo, registrarFinal } from '../primos/partida-primo.js';
 import { progresoDePrimos } from '../primos/progreso-primos.js';
@@ -15,9 +15,15 @@ import { TEXTOS_PRIMOS as T } from '../textos/primos.js';
 
 const CLAVE_RECARGA = 'primos-recarga'; // se recarga una sola vez por visita para que el service worker aísle la página
 
-/** Si el service worker ya manda pero esta página se cargó antes que él, una recarga basta para que Stockfish funcione. */
-function recargarSiHaceFalta(avatar) {
-  if (estaAislada() || !navigator.serviceWorker?.controller) return false;
+/**
+ * Si el service worker manda (o va a mandar en unos segundos, en la primera visita) pero esta página se cargó antes que él,
+ * una recarga basta para que Stockfish funcione. Las visitas siguientes ya llegan aisladas y no esperan nada.
+ */
+async function recargarSiHaceFalta(avatar) {
+  if (estaAislada()) return false;
+  const esperando = esperarControlDelServiceWorker();
+  if (!navigator.serviceWorker?.controller) avatar.decir(T.preparando, { estado: 'pensando' }); // solo se nota en la primera visita
+  if (!(await esperando)) return false;
   try {
     if (sessionStorage.getItem(CLAVE_RECARGA)) return false;
     sessionStorage.setItem(CLAVE_RECARGA, '1');
@@ -30,7 +36,8 @@ function recargarSiHaceFalta(avatar) {
 export async function mostrarPrimos(app) {
   const { shell, almacen, sonido, avatar } = app;
   shell.pantalla('herramienta', 'primos');
-  if (recargarSiHaceFalta(avatar)) return { destruir() {} };
+  if (await recargarSiHaceFalta(avatar)) return { destruir() {} };
+  if (location.hash !== '#/primos') return { destruir() {} }; // el niño se fue mientras esperábamos al service worker
 
   const motores = new GestorMotores();
   const el = h('div', { class: 'primos' });

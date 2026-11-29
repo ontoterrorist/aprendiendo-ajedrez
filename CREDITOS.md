@@ -6,6 +6,14 @@
 Está copiado dentro del repositorio, sin CDN, en `js/vendor/chess.js`. El texto completo de la licencia está en `js/vendor/chess.LICENSE`.
 Se usa para las reglas exactas: legalidad, jaque, mate, ahogado, enroque, captura al paso y coronación.
 
+### Los motores de los Primos de Pipo
+
+Todo viaja dentro del repositorio, en `vendor/`; no se pide nada a ningun servidor externo al jugar. Cada carpeta trae su `LICENSE` y un `ORIGEN.md` con la procedencia exacta y el codigo fuente correspondiente.
+
+- **Maia-3** (`vendor/maia3/`), de Monroe, Eilender, Chalmers, Tang y Anderson (CSSLab, Universidad de Toronto), GPL-3.0. Predice la jugada que haria una persona de un Elo dado: asi juegan los primos. Paper: arXiv 2605.19091. Obtenido del repositorio `CSSLab/maia-platform-frontend`, commit `3a0a1d6e`. `js/primos/maia-codec.js` es una adaptacion propia de su codificacion del tablero.
+- **ONNX Runtime Web 1.23.0** (`vendor/ort/`), Microsoft, MIT. Ejecuta el modelo de Maia en el navegador.
+- **Stockfish 19, red pequena** (`vendor/stockfish/`), compilado a WebAssembly por Lichess (`lichess-org/stockfish-web`), GPL-3.0; la red NNUE es del equipo de Stockfish. Juzga las jugadas del nino para que el primo las comente, vigila el estilo de los primos de 1600 en adelante y es el "modo ahorro" si no se descarga Maia.
+
 Las herramientas de desarrollo (`tools/` y `tests/`) usan `playwright-core` (Apache-2.0) solo en el computador de quien desarrolla. No viaja con la app y no se carga en el navegador de los niños.
 
 ## Obra original de este proyecto
@@ -40,3 +48,6 @@ Copyright (c) 2026 Ontoterrorist. Son varias licencias, cada una para lo suyo. E
 | Código propio (HTML, CSS, JS, service worker, `tools/`, `tests/`) | GPL-3.0 | [LICENSE](LICENSE) |
 | Textos, ejercicios y arte original (Pipo, piezas, íconos) | CC BY 4.0 | [LICENSE-CONTENIDO.md](LICENSE-CONTENIDO.md) |
 | `chess.js` | BSD-2-Clause (Jeff Hlywa) | `js/vendor/chess.LICENSE` |
+| Maia-3 (modelo y tabla de jugadas) | GPL-3.0 (CSSLab) | `vendor/maia3/LICENSE` |
+| Stockfish 19 y su red NNUE | GPL-3.0 | `vendor/stockfish/LICENSE` |
+| ONNX Runtime Web | MIT (Microsoft) | `vendor/ort/LICENSE` |

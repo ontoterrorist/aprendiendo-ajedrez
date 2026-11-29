@@ -51,6 +51,7 @@ export const TEXTOS_PRIMOS = {
   pensandoMotor: 'Despertando a tu primo...',
   motorFallo: 'No pude despertar a tu primo. Prueba otra vez, o juega en modo ahorro.',
   sinModoAhorro: 'El modo ahorro todavía no está listo en este aparato. Cuando tengas wifi puedes descargar a tus primos.',
+  preparando: 'Un momentito, estoy despertando a mis primos...',
   recargando: 'Voy a recargar un momento para que mis primos puedan jugar. ¡Ya vuelvo!',
 
   // en la partida

@@ -7,3 +7,20 @@ export const tieneRelaxedSimd = () => typeof WebAssembly !== 'undefined' && WebA
 
 /** Stockfish usa un hilo con memoria compartida: el navegador solo lo permite en páginas "aisladas" (COOP/COEP). */
 export const estaAislada = () => typeof crossOriginIsolated !== 'undefined' && crossOriginIsolated === true;
+
+/**
+ * Primera visita: el service worker aún se está instalando y no controla la página. Espera a que la tome (hasta `ms`).
+ * Devuelve true si la controla; false si no hay service worker registrado o no llega a tiempo (la página sigue sin aislar).
+ */
+export async function esperarControlDelServiceWorker(ms = 8000) {
+  const sw = typeof navigator !== 'undefined' ? navigator.serviceWorker : null;
+  if (!sw) return false;
+  if (sw.controller) return true;
+  if (!(await sw.getRegistration())) return false; // nadie lo registró (desarrollo en local, modo privado): esperar no sirve de nada
+  return new Promise((resolver) => {
+    const fin = (valor) => { clearTimeout(reloj); sw.removeEventListener('controllerchange', alCambiar); resolver(valor); };
+    const alCambiar = () => fin(!!sw.controller);
+    const reloj = setTimeout(() => fin(!!sw.controller), ms);
+    sw.addEventListener('controllerchange', alCambiar);
+  });
+}
