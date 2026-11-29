@@ -1,14 +1,14 @@
 {
-  "name": "De Peón a Rey",
-  "short_name": "De Peón a Rey",
+  "name": "Aprendiendo Ajedrez",
+  "short_name": "Aprendiendo Ajedrez",
   "description": "Aprende ajedrez desde cero con Pipo, el caballito de madera.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#fff4dc",
-  "theme_color": "#ff7a3d",
+  "background_color": "#0f0f0f",
+  "theme_color": "#0f0f0f",
   "icons": [
     { "src": "assets/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "assets/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

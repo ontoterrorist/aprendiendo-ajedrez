@@ -10,7 +10,7 @@
 .linea-barra { flex: none !important; display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 48px; }
 .linea-estrellas { display: inline-flex; gap: 2px; }
 .linea-estrellas .llena { color: var(--oro); }
-.linea-estrellas .vacia { color: #c9c3df; }
+.linea-estrellas .vacia { color: var(--tinta-suave); }
 
 @media (max-width: 520px) {
   .linea-barra .boton-texto { display: none; }

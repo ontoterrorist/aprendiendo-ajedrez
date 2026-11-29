@@ -3,6 +3,7 @@
 import { h } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { miniPipo } from '../avatar/vestuario.js';
+import { apilado, pipoGiratorio } from '../ui/apilado.js';
 import { ACCESORIOS, accesoriosDesbloqueados } from '../gamificacion/coleccion.js';
 import { MEDALLAS } from '../gamificacion/medallas.js';
 import { TEXTOS } from '../textos/interfaz.js';
@@ -59,11 +60,15 @@ export async function mostrarColeccion(app) {
       'aria-label': `${m.nombre}. ${frase}`,
       onClick: () => avatar.decir(frase, { estado: tengo ? 'celebrando' : 'atento' }),
     },
-    h('span', { class: 'medalla-disco' }, icono(tengo ? m.icono : 'candado', 32)),
+    // ganada: gira despacito; cerrada: quieta, en sombra y con candado (no depende solo del color)
+    h('span', { class: 'medalla-3d' },
+      apilado(`medalla-${m.id}`, { escala: 2, gira: tengo && app.animar() }),
+      tengo ? null : h('span', { class: 'medalla-candado', 'aria-hidden': 'true' }, icono('candado', 22))),
     h('span', { class: 'tesoro-nombre' }, m.nombre));
   }
 
   const el = h('div', { class: 'tesoros' },
+    h('div', { class: 'pipo-gira' }, pipoGiratorio(app.animar())),
     h('h2', { class: 'tesoros-titulo' }, TEXTOS.accesoriosTitulo),
     h('div', { class: 'rejilla-tesoros' }, [null, ...ACCESORIOS].map(tarjetaAccesorio)),
     h('h2', { class: 'tesoros-titulo' }, TEXTOS.medallasTitulo),

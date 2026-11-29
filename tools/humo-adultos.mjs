@@ -99,7 +99,7 @@ export async function comprobarAdultos(c, pagina) {
   const [descarga] = await Promise.all([pagina.waitForEvent('download'), c.pulsar('[data-rol="exportar"]')]);
   const copia = join(tmpdir(), `humo-copia-${Date.now()}.json`);
   await descarga.saveAs(copia);
-  c.verificar(descarga.suggestedFilename() === 'de-peon-a-rey-copia.json', `el archivo se llama ${descarga.suggestedFilename()}`);
+  c.verificar(descarga.suggestedFilename() === 'aprendiendo-ajedrez-copia.json', `el archivo se llama ${descarga.suggestedFilename()}`);
 
   await confirmar(c, '[data-rol="reiniciar"]');
   await pagina.waitForFunction(() => document.querySelector('.adultos-estado')?.textContent.includes('reiniciado'));

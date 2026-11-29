@@ -1,7 +1,7 @@
 // Service worker: guarda la app entera la primera vez y luego funciona sin conexión.
 // Todo con rutas relativas al lugar donde vive el worker, así sirve en usuario.github.io/repo/ igual que en la raíz.
 // La lista de archivos y la versión están en precache.json (la genera tools/precache.mjs).
-const PREFIJO = 'de-peon-a-rey-';
+const PREFIJO = 'aprendiendo-ajedrez-';
 const base = (ruta) => new URL(ruta, self.registration.scope).href;
 
 async function leerLista() {

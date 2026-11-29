@@ -37,5 +37,5 @@ export function iniciarServidor(puerto = 0, prefijo = '') {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { url } = await iniciarServidor(Number(process.argv[2] ?? 8080));
-  console.log(`De Peón a Rey en ${url}  (Ctrl+C para parar)`);
+  console.log(`Aprendiendo Ajedrez en ${url}  (Ctrl+C para parar)`);
 }

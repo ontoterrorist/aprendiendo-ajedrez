@@ -3,38 +3,38 @@
 /* borde inferior difuso: se nota que el camino sigue y no parece un corte */
 .app[data-pantalla="mapa"] .escena { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
 .mapa-cabecera { display: flex; justify-content: center; padding: 4px 0 12px; position: sticky; top: 0; z-index: 3; }
-.mapa-estrellas { display: inline-flex; align-items: center; gap: 8px; padding: 4px 18px 4px 12px; border: 3px solid var(--tinta); border-radius: 28px; background: var(--papel); font-size: 1.4rem; color: var(--oro); box-shadow: var(--sombra); }
+.mapa-estrellas { display: inline-flex; align-items: center; gap: 8px; padding: 4px 18px 4px 12px; border: 3px solid var(--borde); border-radius: 28px; background: var(--papel); font-size: 1.4rem; color: var(--oro); box-shadow: var(--sombra); }
 .mapa-estrellas b { color: var(--tinta); }
 
 .camino { list-style: none; margin: 0; padding: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .camino-trazo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
-.camino-trazo path { fill: none; stroke: #f2a93b; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 0.1 18; }
+.camino-trazo path { fill: none; stroke: var(--acento); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 0.1 18; }
 .isla-item { position: relative; z-index: 1; width: 150px; display: flex; flex-direction: column; align-items: center; gap: 4px; transform: translateX(var(--x, 0px)); }
 /* of-type: el <svg> del camino también es hijo de la lista y no debe contar */
 .isla-item:nth-of-type(4n + 1) { --x: -64px; }
 .isla-item:nth-of-type(4n + 3) { --x: 64px; }
 
 /* cada isla tiene su color (cinco tonos que se repiten); el borde oscuro y la base dan volumen */
-.isla-item { --tono: #ffd9a8; --tono-osc: #b24e0a; }
-.isla-item:nth-of-type(5n + 2) { --tono: #c6f3e1; --tono-osc: #137a57; }
-.isla-item:nth-of-type(5n + 3) { --tono: #d3e3ff; --tono-osc: #2f5fc4; }
-.isla-item:nth-of-type(5n + 4) { --tono: #ffd3e6; --tono-osc: #b8326f; }
-.isla-item:nth-of-type(5n + 5) { --tono: #e3d8ff; --tono-osc: #6a45c4; }
+.isla-item { --tono: var(--acento-puesto); --tono-osc: var(--acento); }
+.isla-item:nth-of-type(5n + 2) { --tono: #4a2c10; --tono-osc: #ff9f43; }
+.isla-item:nth-of-type(5n + 3) { --tono: #17306b; --tono-osc: #6a9bff; }
+.isla-item:nth-of-type(5n + 4) { --tono: #55163a; --tono-osc: #ff6fae; }
+.isla-item:nth-of-type(5n + 5) { --tono: #0d3f45; --tono-osc: #62d6e0; }
 
-.isla { position: relative; width: 100px; height: 100px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 5px solid var(--tono-osc); background: #fff; color: var(--tinta); box-shadow: var(--brillo), 0 6px 0 var(--tono-osc); transition: transform 0.12s; }
+.isla { position: relative; width: 100px; height: 100px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 5px solid var(--tono-osc); background: var(--papel); color: var(--tinta); box-shadow: var(--brillo), 0 6px 0 var(--tono-osc); transition: transform 0.12s; }
 .isla:active { transform: translateY(4px); box-shadow: var(--brillo), 0 2px 0 var(--tono-osc); }
 .isla.abierta { background: var(--tono); }
-.isla.cerrada, .isla.pronto { border-style: dashed; border-color: #9a92bd; background: #e9e5f5; color: #8c86a8; box-shadow: none; }
+.isla.cerrada, .isla.pronto { border-style: dashed; border-color: var(--apagado-borde); background: var(--apagado-fondo); color: var(--apagado-texto); box-shadow: none; }
 /* la siguiente aventura brilla con un halo dorado y una estrella que late (forma, no solo color) */
 .isla.actual { animation: anillo 1.6s ease-in-out infinite; }
 .isla.actual::after { content: ""; position: absolute; top: -12px; right: -10px; width: 30px; height: 30px; background: var(--oro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4l2.4 5 5.4.7-4 3.8 1 5.4L12 16.2 7.2 18.9l1-5.4-4-3.8 5.4-.7z' fill='%23fff' stroke='%23b86f00' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center / 24px no-repeat; border: 3px solid var(--oro-osc); border-radius: 50%; animation: latidoEstrella 1.2s ease-in-out infinite; }
-.isla-numero { position: absolute; top: -6px; left: -6px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--tinta); color: #fff; font-size: 1.05rem; font-weight: 900; }
+.isla-numero { position: absolute; top: -6px; left: -6px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--oro); color: var(--sobre-color); font-size: 1.05rem; font-weight: 900; }
 /* las etiquetas tapan el camino para que los puntos no atraviesen el texto */
-.isla-titulo, .isla-etiqueta, .isla-estrellas { background: rgba(255, 255, 255, 0.85); border-radius: 12px; padding: 0 8px; }
+.isla-titulo, .isla-etiqueta, .isla-estrellas { background: rgba(15, 15, 15, 0.88); border-radius: 12px; padding: 0 8px; }
 .isla-titulo { font-size: 1.05rem; font-weight: 800; text-align: center; line-height: 1.2; }
 .isla-estrellas { display: flex; gap: 2px; }
 .isla-estrellas .llena { color: var(--oro); }
-.isla-estrellas .vacia { color: #c9c3df; }
+.isla-estrellas .vacia { color: var(--vacio); }
 .isla-etiqueta { font-size: 0.95rem; color: var(--tinta-suave); }
 
 /* Celular apaisado: islas más chicas para que se vean varias a la vez */

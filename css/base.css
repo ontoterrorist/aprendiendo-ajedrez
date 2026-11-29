@@ -1,31 +1,42 @@
 /* Base: colores, tipografía grande y redondeada, botones de al menos 48 px. Sin recursos externos. */
 :root {
   --fuente: ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-  /* Colores vivos de juguete. Regla: sobre un color vivo (naranja, verde) va texto oscuro (--tinta);
-     el texto blanco solo va sobre los tonos -osc. tests/contraste.test.mjs comprueba los pares (AA, 4.5:1). */
-  --fondo: #fff4dc;
-  --fondo-2: #ffe8b8;
-  --cielo: #d9f0ff;
-  --tinta: #2b2650;
-  --tinta-suave: #5b5585;
-  --papel: #ffffff;
-  --naranja: #ffa23d;
-  --naranja-osc: #b24e0a;
+  /* Noche de ajedrez: negro hollín con un solo acento lima (paleta soot-pale-lime de taste-skill-25), sin violeta.
+     Los colores vivos de juguete (verde, oro, rojo, azul) quedan para lo que significan algo: acierto, estrellas, error, foco.
+     Regla: el texto normal es claro (--tinta); sobre un color vivo (acento, verde, oro) va texto oscuro (--sobre-color).
+     tests/contraste.test.mjs comprueba los pares (AA, 4.5:1). */
+  --fondo: #0f0f0f;
+  --cielo: #050505;
+  --tinta: #ffffff;
+  --tinta-suave: #b3b3b3;
+  --sobre-color: #0f0f0f;
+  --papel: #1a1a1a;
+  --papel-2: #262626;
+  --hueco: #0a0a0a;
+  --borde: #707070;
+  /* lo que está cerrado o apagado, y las estrellas y puntitos vacíos: grises, nunca un color */
+  --apagado-fondo: #1c1c1c;
+  --apagado-borde: #4d4d4d;
+  --apagado-texto: #9a9a9a;
+  --vacio: #6b6b6b;
+  --linea: #333333;
+  --acento: #dafa9c;
+  --acento-osc: #6f8a2e;
+  --acento-puesto: #2a3318; /* fondo de lo que está elegido o puesto */
+  --acento-halo: rgba(218, 250, 156, 0.35);
   --azul: #5b8def;
   --azul-osc: #2f5fc4;
   --verde: #46d3a2;
   --verde-osc: #137a57;
-  --rosa: #ff7eb6;
-  --lila: #9b7bea;
   --rojo: #d7263d;
   --oro: #ffc83d;
   --oro-osc: #b86f00;
-  --casilla-clara: #fff3d6;
-  --casilla-oscura: #74c9b0;
+  --casilla-clara: #ecdcb8;
+  --casilla-oscura: #3f8f86;
   --radio: 22px;
   --dur-mov: 0.34s;
-  --sombra: 0 5px 0 rgba(43, 38, 80, 0.2);
-  --brillo: inset 0 3px 0 rgba(255, 255, 255, 0.55); /* el reflejo de arriba que hace gorditos a los botones */
+  --sombra: 0 5px 0 rgba(0, 0, 0, 0.45);
+  --brillo: inset 0 3px 0 rgba(255, 255, 255, 0.16); /* el reflejo de arriba que hace gorditos a los botones */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -33,8 +44,8 @@
 html, body {
   height: 100%;
   margin: 0;
-  /* cielo suave que baja a crema, con nubecitas y confeti muy tenues (assets/fondo.svg, propio) */
-  background: url("../assets/fondo.svg") 0 0 / 260px, linear-gradient(180deg, var(--cielo) 0%, #fff8e8 40%, var(--fondo) 100%) no-repeat fixed;
+  /* noche que sube del negro al gris hollín, con estrellitas y casillas muy tenues (assets/fondo.svg, propio) */
+  background: url("../assets/fondo.svg") 0 0 / 260px, linear-gradient(180deg, var(--cielo) 0%, var(--fondo) 55%, var(--papel) 100%) no-repeat fixed;
   background-color: var(--fondo);
   color: var(--tinta);
   font-family: var(--fuente);
@@ -60,7 +71,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   min-height: 52px;
   min-width: 52px;
   padding: 0 22px;
-  border: 3px solid var(--tinta);
+  border: 3px solid var(--borde);
   border-radius: 30px;
   background: var(--papel);
   font-size: 1.1rem;
@@ -70,14 +81,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   user-select: none;
 }
 /* al tocarlo se hunde y se aprieta un poquito */
-.boton:active { transform: translateY(4px) scale(0.98); box-shadow: var(--brillo), 0 1px 0 rgba(43, 38, 80, 0.2); }
-.boton-principal { background: var(--naranja); color: var(--tinta); border-color: var(--naranja-osc); box-shadow: var(--brillo), 0 5px 0 var(--naranja-osc); }
-.boton-verde { background: var(--verde); color: var(--tinta); border-color: var(--verde-osc); box-shadow: var(--brillo), 0 5px 0 var(--verde-osc); }
-.boton-principal:active { box-shadow: var(--brillo), 0 1px 0 var(--naranja-osc); }
+.boton:active { transform: translateY(4px) scale(0.98); box-shadow: var(--brillo), 0 1px 0 rgba(0, 0, 0, 0.45); }
+.boton-principal { background: var(--acento); color: var(--sobre-color); border-color: var(--acento-osc); box-shadow: var(--brillo), 0 5px 0 var(--acento-osc); }
+.boton-verde { background: var(--verde); color: var(--sobre-color); border-color: var(--verde-osc); box-shadow: var(--brillo), 0 5px 0 var(--verde-osc); }
+.boton-principal:active { box-shadow: var(--brillo), 0 1px 0 var(--acento-osc); }
 .boton-verde:active { box-shadow: var(--brillo), 0 1px 0 var(--verde-osc); }
-.boton-suave { background: #fff; }
+.boton-suave { background: var(--papel-2); }
 .boton-chico { min-height: 48px; min-width: 48px; padding: 0 16px; font-size: 1rem; }
-.boton:disabled, .boton[aria-disabled="true"] { background: #e6e0f0; color: #8c86a8; border-color: #b7b0cf; box-shadow: none; cursor: not-allowed; }
+.boton:disabled, .boton[aria-disabled="true"] { background: var(--apagado-fondo); color: var(--apagado-texto); border-color: var(--apagado-borde); box-shadow: none; cursor: not-allowed; }
 
 .boton-icono {
   display: inline-grid;
@@ -85,19 +96,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
   width: 52px;
   height: 52px;
   padding: 0;
-  border: 3px solid var(--tinta);
+  border: 3px solid var(--borde);
   border-radius: 50%;
   background: var(--papel);
   box-shadow: var(--brillo), var(--sombra);
 }
 .boton-icono.boton-chico { width: 48px; height: 48px; }
 .boton-icono:active { transform: translateY(4px) scale(0.97); box-shadow: var(--brillo); }
-.boton-icono[aria-pressed="true"] { background: var(--oro); }
+.boton-icono[aria-pressed="true"] { background: var(--oro); color: var(--sobre-color); }
 .boton-icono[aria-disabled="true"] { opacity: 0.55; box-shadow: none; } /* cerrado a propósito: sigue tocable para que Pipo explique */
 
 .tarjeta {
   background: var(--papel);
-  border: 3px solid var(--tinta);
+  border: 3px solid var(--borde);
   border-radius: var(--radio);
   box-shadow: var(--sombra);
   padding: 14px 18px;

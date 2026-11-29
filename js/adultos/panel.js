@@ -6,7 +6,7 @@ import { ZONAS, unidadesDeZona } from '../../data/unidades.js';
 import { TEXTOS_ADULTOS as T } from '../textos/adultos.js';
 import { erroresFrecuentes } from './panel-datos.js';
 
-const ARCHIVO_COPIA = 'de-peon-a-rey-copia.json';
+const ARCHIVO_COPIA = 'aprendiendo-ajedrez-copia.json';
 
 const seccion = (titulo, ...contenido) => h('section', { class: 'adultos-seccion tarjeta' }, h('h3', { class: 'adultos-titulo' }, titulo), contenido);
 

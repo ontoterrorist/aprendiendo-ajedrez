@@ -42,13 +42,13 @@
 .herr-notacion { margin: 0; padding: 4px 12px; max-height: 4.6em; overflow-y: auto; background: var(--papel); border: 3px solid var(--tinta); border-radius: 16px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
 .herr-cargar { display: flex; flex-direction: column; gap: 8px; }
 .herr-cargar[hidden] { display: none; }
-.herr-cargar textarea { width: 100%; min-height: 96px; padding: 8px 10px; border: 3px solid var(--tinta); border-radius: 14px; font: inherit; font-size: 0.95rem; font-family: ui-monospace, Consolas, monospace; resize: vertical; background: #fff; color: var(--tinta); }
+.herr-cargar textarea { width: 100%; min-height: 96px; padding: 8px 10px; border: 3px solid var(--tinta); border-radius: 14px; font: inherit; font-size: 0.95rem; font-family: ui-monospace, Consolas, monospace; resize: vertical; background: var(--papel-2); color: var(--tinta); }
 .herr-tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; align-items: start; }
 .herr-tarjetas h3 { margin: 0 0 6px; font-size: 1.15rem; color: var(--naranja-osc); }
 .herr-tarjetas p, .herr-tarjetas li { margin: 0 0 4px; font-size: 1rem; line-height: 1.35; }
 .herr-tarjetas ul, .herr-tarjetas ol { margin: 0; padding-left: 1.2em; }
 .herr-tarjetas table { width: 100%; border-collapse: collapse; font-size: 1rem; }
-.herr-tarjetas th, .herr-tarjetas td { padding: 3px 6px; text-align: left; border-bottom: 2px solid #ece7f7; }
+.herr-tarjetas th, .herr-tarjetas td { padding: 3px 6px; text-align: left; border-bottom: 2px solid var(--papel-2); }
 .herr-tarjetas th { color: var(--tinta-suave); font-size: 0.9rem; }
 .herr-enlace { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--tinta); }
 .herr-enlace b { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; color: var(--azul-osc); }
@@ -62,12 +62,12 @@
   font-size: clamp(3rem, 16vw, 6.5rem); font-weight: 900; font-variant-numeric: tabular-nums; box-shadow: var(--brillo), var(--sombra);
 }
 .reloj-lado.activo { background: var(--verde); border-color: var(--verde-osc); }
-.reloj-lado.sin-tiempo { background: #ffd6da; border-color: var(--rojo); color: var(--rojo); }
+.reloj-lado.sin-tiempo { background: #4a1218; border-color: var(--rojo); color: #ffb3ba; }
 .reloj-lado[disabled] { cursor: default; }
 .reloj-lado small { display: block; text-align: center; font-size: 1rem; font-weight: 800; color: var(--tinta-suave); }
 .reloj.girado .reloj-lado[data-color="b"] { transform: rotate(180deg); }
 .reloj-centro { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
-.reloj-centro select { min-height: 48px; padding: 0 12px; border: 3px solid var(--tinta); border-radius: 24px; background: #fff; font: inherit; font-weight: 800; color: var(--tinta); }
+.reloj-centro select { min-height: 48px; padding: 0 12px; border: 3px solid var(--tinta); border-radius: 24px; background: var(--papel-2); font: inherit; font-weight: 800; color: var(--tinta); }
 @media (min-aspect-ratio: 11/10) {
   /* minmax(0, 1fr): sin el 0, el número grande ensancha la columna y el segundo reloj se sale de la pantalla */
   .reloj { grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
