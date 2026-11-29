@@ -24,5 +24,5 @@ Indica también si hiciste cambios.
 
 ## Qué NO cubre
 
-- El **código** va con licencia MIT (ver `LICENSE`).
+- El **código** va con licencia GPL-3.0 (ver `LICENSE`).
 - **chess.js** (`js/vendor/`) es de Jeff Hlywa, con licencia BSD-2-Clause (ver `js/vendor/chess.LICENSE`).

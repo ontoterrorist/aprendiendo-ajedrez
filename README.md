@@ -119,4 +119,4 @@ Cada `data/lecciones/uNN.js` exporta `{ id, numero, titulo, diapositivas }`. Los
 
 ## Créditos y licencias
 
-El código es MIT ([LICENSE](LICENSE)). Los textos, ejercicios y el arte original son CC BY 4.0 ([LICENSE-CONTENIDO.md](LICENSE-CONTENIDO.md)). El detalle y los créditos de terceros están en [CREDITOS.md](CREDITOS.md).
+El código es GPL-3.0 ([LICENSE](LICENSE)); hasta el commit `c42d1d1` fue MIT, y pasó a GPL al incorporar a los Primos de Pipo, que usan Maia-3 y Stockfish (ambos GPL-3.0). Los textos, ejercicios y el arte original son CC BY 4.0 ([LICENSE-CONTENIDO.md](LICENSE-CONTENIDO.md)). El detalle y los créditos de terceros están en [CREDITOS.md](CREDITOS.md).

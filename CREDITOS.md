@@ -33,10 +33,10 @@ La app no envía datos a ningún sitio: no hay cuentas, analítica, anuncios, fu
 
 ## Licencia del proyecto
 
-Copyright (c) 2026 Ontoterrorist. Son tres licencias, cada una para lo suyo:
+Copyright (c) 2026 Ontoterrorist. Son varias licencias, cada una para lo suyo. El código propio fue MIT hasta el commit `c42d1d1` y es GPL-3.0 desde que se incorporaron Maia-3 y Stockfish (GPL-3.0), porque la app los distribuye junto a su código:
 
 | Qué | Licencia | Archivo |
 | --- | --- | --- |
-| Código propio (HTML, CSS, JS, service worker, `tools/`, `tests/`) | MIT | [LICENSE](LICENSE) |
+| Código propio (HTML, CSS, JS, service worker, `tools/`, `tests/`) | GPL-3.0 | [LICENSE](LICENSE) |
 | Textos, ejercicios y arte original (Pipo, piezas, íconos) | CC BY 4.0 | [LICENSE-CONTENIDO.md](LICENSE-CONTENIDO.md) |
 | `chess.js` | BSD-2-Clause (Jeff Hlywa) | `js/vendor/chess.LICENSE` |
