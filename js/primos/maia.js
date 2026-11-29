@@ -2,12 +2,7 @@
 // El worker se inyecta (`crearWorker`) para poder probarlo con uno falso.
 import { politicaDeLogits, prepararEntrada, softmaxValor } from './maia-codec.js';
 import { NOMBRE_CACHE, URL_JUGADAS, URL_MODELO } from './archivos.js';
-
-// Maia-3 se comporta de forma continua entre 400 y 2500 (medido con tools/torneo-primos.mjs). A 3000 se sale de lo
-// aprendido (el modelo dice "tablas" casi siempre), así que ningún Elo pasa de ahí.
-export const ELO_MIN = 400;
-export const ELO_MAX = 2500;
-export const acotarElo = (elo) => Math.max(ELO_MIN, Math.min(ELO_MAX, elo));
+import { acotarElo } from './elo.js';
 
 export class MaiaCliente {
   #worker;

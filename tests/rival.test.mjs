@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Chess } from '../js/vendor/chess.js';
-import { ELO_MAX, ELO_MIN, MaiaCliente, acotarElo } from '../js/primos/maia.js';
+import { ELO_MAX, ELO_MIN, acotarElo } from '../js/primos/elo.js';
+import { MaiaCliente } from '../js/primos/maia.js';
 import { NUM_JUGADAS } from '../js/primos/maia-codec.js';
 import { RivalMaia, RivalStockfish, crearRival } from '../js/primos/rival.js';
 

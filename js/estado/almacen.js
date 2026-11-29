@@ -4,6 +4,7 @@
 
 import { actualizarRacha, fechaLocal } from '../gamificacion/racha.js';
 import { MAX_PERFILES, datosIniciales, idLibre, leerRespaldo, perfilNuevo } from './modelo.js';
+import { nuevoElo } from '../primos/elo.js';
 
 const CLAVE = 'de-peon-a-rey:v1';
 
@@ -132,6 +133,30 @@ export class Almacen {
 
   registrarRepaso() {
     this.perfil.repasos += 1;
+    this.#guardar();
+  }
+
+  // ---------- primos de Pipo ----------
+
+  /** El Elo estimado del niño: es lo que Maia cree del rival. */
+  get eloNino() { return this.perfil.primos.eloNino; }
+
+  /** Primos a los que ya se les celebró el desbloqueo (para celebrarlo una sola vez). */
+  avisarPrimos(ids) {
+    for (const id of ids) if (!this.perfil.primos.avisados.includes(id)) this.perfil.primos.avisados.push(id);
+    this.#guardar();
+  }
+
+  /**
+   * Anota una partida contra un primo y actualiza el Elo estimado. Rendirse no cuenta: abandonar no castiga.
+   * @param {'gana'|'tablas'|'pierde'} resultado  desde el punto de vista del niño
+   */
+  registrarPartidaPrimo(id, resultado, eloPrimo) {
+    const campo = { gana: 'ganadas', tablas: 'tablas', pierde: 'perdidas' }[resultado];
+    if (!campo) return;
+    const { primos } = this.perfil;
+    (primos.record[id] ??= { ganadas: 0, tablas: 0, perdidas: 0 })[campo] += 1;
+    primos.eloNino = nuevoElo(primos.eloNino, eloPrimo, resultado);
     this.#guardar();
   }
 }
