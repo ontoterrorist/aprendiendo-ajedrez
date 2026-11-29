@@ -15,10 +15,12 @@ const MS_POR_LETRA = 55;
 export class Avatar {
   /**
    * @param {{sonido: import('../audio/sonido.js').Sonido, opcionesSvg?: object, etiqueta?: string}} deps
-   *   `opcionesSvg` cambia la cara (un primo de Pipo) y `etiqueta` el nombre del botón para lectores de pantalla
+   *   `opcionesSvg` cambia la cara (un primo de Pipo), `etiqueta` el nombre del botón para lectores de pantalla y
+   *   `frases(banco)` de dónde salen sus frases sueltas (al tocarlo, tras 20 s sin jugar): por defecto las de Pipo
    */
-  constructor({ sonido, opcionesSvg, etiqueta = 'Pipo: tócame' }) {
+  constructor({ sonido, opcionesSvg, etiqueta = 'Pipo: tócame', frases = elegir }) {
     this.sonido = sonido;
+    this.frases = frases;
     this.svg = crearPipo(opcionesSvg);
     this.texto = h('p', { class: 'globo-texto', 'aria-live': 'polite' });
     this.acciones = h('div', { class: 'globo-acciones' });
@@ -81,7 +83,7 @@ export class Avatar {
 
   /** Dice una frase al azar de un banco y pone el estado con el mismo nombre. */
   decirDeBanco(banco, estado = banco) {
-    return this.decir(elegir(banco), { estado });
+    return this.decir(this.frases(banco), { estado });
   }
 
   #ponerAcciones(acciones) {
@@ -125,9 +127,9 @@ export class Avatar {
       const frase = this.temaFrases[Math.floor(Math.random() * this.temaFrases.length)];
       this.decir(frase, { estado: 'atento' });
     } else if (azar < 0.75) {
-      this.decir(elegir('sorprendido'), { estado: 'sorprendido' });
+      this.decir(this.frases('sorprendido'), { estado: 'sorprendido' });
     } else {
-      this.decir(elegir('contento'), { estado: 'contento' });
+      this.decir(this.frases('contento'), { estado: 'contento' });
     }
   }
 }
