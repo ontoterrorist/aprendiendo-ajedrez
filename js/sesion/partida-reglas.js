@@ -1,13 +1,13 @@
 // Reglas puras de la partida contra Pipo (sin DOM): quién ganó y cómo se llama cada final.
 
-export const COLOR_NINO = 'w'; // el niño siempre lleva las blancas
+export const COLOR_NINO = 'w'; // contra Pipo el niño lleva las blancas; contra un primo puede elegir
 
 /**
  * ¿Terminó la partida? `pos` es una PosicionAjedrez.
  * Devuelve null si sigue, o { resultado: 'gana' | 'pierde' | 'tablas', motivo } con el motivo de las tablas.
  */
-export function final(pos) {
-  if (pos.esMate()) return { resultado: pos.turno === COLOR_NINO ? 'pierde' : 'gana', motivo: 'mate' };
+export function final(pos, colorNino = COLOR_NINO) {
+  if (pos.esMate()) return { resultado: pos.turno === colorNino ? 'pierde' : 'gana', motivo: 'mate' };
   if (pos.esAhogado()) return { resultado: 'tablas', motivo: 'ahogado' };
   if (pos.esTablas()) return { resultado: 'tablas', motivo: 'tablas' };
   return null;

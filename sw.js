@@ -4,6 +4,17 @@
 const PREFIJO = 'aprendiendo-ajedrez-';
 const base = (ruta) => new URL(ruta, self.registration.scope).href;
 
+// Stockfish (la pantalla "Primos") usa un hilo propio que comparte memoria con la página, y el navegador solo lo permite
+// si la página está "aislada" (cabeceras COOP/COEP). GitHub Pages no las manda, así que las pone este worker
+// (técnica de coi-serviceworker). Es seguro porque la app no carga nada de otros sitios al ejecutarse.
+function conAislamiento(respuesta) {
+  if (!respuesta || respuesta.status === 0 || respuesta.type === 'opaque' || respuesta.type === 'opaqueredirect') return respuesta;
+  const cabeceras = new Headers(respuesta.headers);
+  cabeceras.set('Cross-Origin-Opener-Policy', 'same-origin');
+  cabeceras.set('Cross-Origin-Embedder-Policy', 'require-corp');
+  return new Response(respuesta.body, { status: respuesta.status, statusText: respuesta.statusText, headers: cabeceras });
+}
+
 async function leerLista() {
   const r = await fetch(base('precache.json'), { cache: 'reload' }); // sin pasar por el caché del navegador
   if (!r.ok) throw new Error(`precache.json: ${r.status}`);
@@ -34,12 +45,12 @@ self.addEventListener('fetch', (evento) => {
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return; // nada externo pasa por aquí
   evento.respondWith((async () => {
     const guardado = await caches.match(request, { ignoreSearch: true });
-    if (guardado) return guardado;
+    if (guardado) return conAislamiento(guardado);
     try {
-      return await fetch(request);
+      return conAislamiento(await fetch(request));
     } catch (error) {
       // Sin red y sin esa ruta guardada: la página principal siempre está, y la app resuelve la ruta por sí misma.
-      if (request.mode === 'navigate') return (await caches.match(base('index.html'))) ?? Response.error();
+      if (request.mode === 'navigate') return conAislamiento((await caches.match(base('index.html'))) ?? Response.error());
       throw error;
     }
   })());
