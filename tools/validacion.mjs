@@ -13,7 +13,7 @@ const OBJETIVOS = ['llega', 'captura', 'mate1', 'corona', 'salJaque', 'recoge', 
 const ACCIONES = ['marcar', 'flecha', 'mover', 'limpiar', 'reiniciar', 'coordenadas'];
 const TIPOS_MARCA = ['luz', 'sol', 'luna', 'x', 'objetivo', 'pista', 'zona', 'v1', 'v3', 'v5', 'v9'];
 const MAX_TEXTO = 110;
-const MAX_TEXTO_LINEA = 260; // lo que Pipo explica en una línea (apertura o partida clásica): más largo que en las lecciones infantiles
+const MAX_TEXTO_LINEA = 260; // lo que Capi explica en una línea (apertura o partida clásica): más largo que en las lecciones infantiles
 const MAX_NOMBRE_VARIANTE = 40;
 const FINALES = ['mate', 'tablas', 'abandono'];
 
@@ -149,7 +149,7 @@ export function validarLinea(d, idx) {
 
   d.pasos.forEach((p, i) => {
     if (!sanesDe(p.san).length) mal(`paso ${i + 1}: sin jugadas`);
-    if (!p.di) mal(`paso ${i + 1}: Pipo no dice nada ("di")`);
+    if (!p.di) mal(`paso ${i + 1}: Capi no dice nada ("di")`);
     else if (p.di.length > MAX_TEXTO_LINEA) mal(`paso ${i + 1}: "di" de ${p.di.length} letras (máximo ${MAX_TEXTO_LINEA})`);
     for (const a of p.hacer ?? []) {
       try {
@@ -160,7 +160,7 @@ export function validarLinea(d, idx) {
     }
     for (const [k, v] of (p.variantes ?? []).entries()) {
       if (!v.nombre || v.nombre.length > MAX_NOMBRE_VARIANTE) mal(`paso ${i + 1}, variante ${k + 1}: "nombre" falta o es muy largo`);
-      if (!v.di) mal(`paso ${i + 1}, variante ${k + 1}: Pipo no dice nada ("di")`);
+      if (!v.di) mal(`paso ${i + 1}, variante ${k + 1}: Capi no dice nada ("di")`);
       else if (v.di.length > MAX_TEXTO_LINEA) mal(`paso ${i + 1}, variante ${k + 1}: "di" muy largo`);
       const siguiente = d.pasos[i + 1] && sanesDe(d.pasos[i + 1].san)[0];
       if (siguiente && sanesDe(v.san)[0] === siguiente) mal(`paso ${i + 1}, variante ${k + 1}: empieza igual que la línea principal`);

@@ -1,7 +1,7 @@
 // Partida clásica 2: Morphy – Duque de Brunswick y Conde Isouard, París 1858 ("La Ópera de Morphy").
 // Fuente de las jugadas: colección PGN de Eric (tools/buscar-partida.mjs morphy isouard), partida "Philidor: Paul Morphy vs. Count Isouard"
 // (Everyman, "1.e4 - A Comprehensive White Repertoire"), 17 jugadas; coincide con "The Best Chess Moves of All Time" (Chessable) y con la línea habitual.
-// Las jugadas son las de la partida; las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las jugadas son las de la partida; las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c02',

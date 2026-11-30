@@ -1,5 +1,5 @@
-/* Cascarón: barra superior, escena, zona de Pipo y navegación.
-   Vertical por defecto; en pantallas apaisadas Pipo y los botones pasan a una columna lateral. */
+/* Cascarón: barra superior, escena, zona de Capi y navegación.
+   Vertical por defecto; en pantallas apaisadas Capi y los botones pasan a una columna lateral. */
 #app { height: 100%; }
 
 .app {
@@ -24,9 +24,9 @@
 .app[data-pantalla="mapa"] .barra { padding-left: 62px; } /* el título queda centrado aunque no haya botón de inicio */
 .app[data-pantalla="leccion"] .barra-titulo { display: none; }
 
-/* ---------- zona de Pipo ---------- */
+/* ---------- zona de Capi ---------- */
 .guia { grid-area: guia; padding: 0 10px; min-width: 0; }
-.app[data-pantalla="mapa"], .app[data-pantalla="coleccion"], .app[data-pantalla="perfiles"], .app[data-pantalla="adultos"], .app[data-pantalla="herramienta"] { --tam-pipo: clamp(68px, 10dvh, 84px); } /* en el mapa Pipo acompaña: del alto de su globo, no más */
+.app[data-pantalla="mapa"], .app[data-pantalla="coleccion"], .app[data-pantalla="perfiles"], .app[data-pantalla="adultos"], .app[data-pantalla="herramienta"] { --tam-pipo: clamp(68px, 10dvh, 84px); } /* en el mapa Capi acompaña: del alto de su globo, no más */
 .app[data-diapositiva="portada"], .app[data-diapositiva="premio"] { --tam-pipo: clamp(96px, 19dvh, 170px); }
 
 /* ---------- navegación ---------- */
@@ -45,7 +45,7 @@
   .boton-nav:not(.boton-principal), .boton-accion { padding: 0; min-width: 52px; }
 }
 
-/* ---------- pantallas apaisadas: tablero a la izquierda, Pipo y botones a la derecha ---------- */
+/* ---------- pantallas apaisadas: tablero a la izquierda, Capi y botones a la derecha ---------- */
 @media (min-aspect-ratio: 11/10) {
   .app {
     grid-template-columns: minmax(0, 1fr) clamp(270px, 34vw, 420px);
@@ -74,7 +74,7 @@
   .barra { min-height: 52px; padding-top: 4px; }
   .boton-nav { min-height: 48px; }
   .nav { gap: 6px; padding: 2px 10px 6px; }
-  /* Pipo y su globo tienen que caber sobre los botones: por eso aquí Pipo es más chico, incluso en portada y premio */
+  /* Capi y su globo tienen que caber sobre los botones: por eso aquí Capi es más chico, incluso en portada y premio */
   .app, .app[data-pantalla="mapa"], .app[data-pantalla="coleccion"], .app[data-pantalla="perfiles"], .app[data-pantalla="adultos"], .app[data-pantalla="herramienta"], .app[data-diapositiva="portada"], .app[data-diapositiva="premio"] { --tam-pipo: clamp(52px, 17dvh, 90px); }
   .guia .globo { font-size: 1.05rem; padding: 6px 12px; }
   .guia .globo::before { top: -9px; }

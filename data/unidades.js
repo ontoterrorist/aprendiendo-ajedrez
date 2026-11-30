@@ -2,9 +2,9 @@
 // en data/lecciones/<id>.js y solo se carga cuando el jugador entra.
 // `icono`: id de icono SVG (js/ui/iconos.js) o código de pieza ('wr' = torre blanca).
 // `disponible`: false mientras la lección no esté escrita (se muestra "Pronto").
-// `numero`: puesto dentro de su zona (1, 2, 3...). `accesorio`: regalo para Pipo (solo la zona de aventura).
+// `numero`: puesto dentro de su zona (1, 2, 3...). `accesorio`: regalo para Capi (solo la zona de aventura).
 
-// `libre`: todas sus islas están abiertas desde el principio. `saludo`: lo que dice Pipo al llegar (la aventura usa el saludo normal del mapa).
+// `libre`: todas sus islas están abiertas desde el principio. `saludo`: lo que dice Capi al llegar (la aventura usa el saludo normal del mapa).
 export const ZONAS = [
   { id: 'aventura', nombre: 'Aventura', icono: 'cohete', libre: false, etiqueta: (n) => `Unidad ${n}` },
   { id: 'tacticas', nombre: 'Tácticas', icono: 'rayo', libre: true, etiqueta: (n) => `Táctica ${n}`, saludo: 'Aquí se afilan los ojos: cada isla es un truco. Elige la que quieras.' },

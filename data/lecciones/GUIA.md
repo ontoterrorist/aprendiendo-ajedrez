@@ -12,7 +12,7 @@ Son **datos puros**: nada de lógica. Modelos para copiar: `c01.js` (partida cl�
   `node tools/buscar-partida.mjs <apellido1> <apellido2> [--anio=1858] [--max=3]` busca en los 3797 PGN de la carpeta de Eric
   y devuelve las jugadas ya normalizadas. Si no aparece, usa el explorador de Lichess
   (`https://explorer.lichess.ovh/masters?play=e2e4,e7e5`) o la API de partidas de Lichess, y cita la fuente en un comentario del archivo.
-- Las explicaciones de Pipo son **originales** (se publican bajo CC BY 4.0). No copies comentarios de libros ni de cursos.
+- Las explicaciones de Capi son **originales** (se publican bajo CC BY 4.0). No copies comentarios de libros ni de cursos.
 - Cada paso de la línea se pone a prueba con el validador: `node tools/validar.mjs <id>` (debe terminar en "Todo en orden").
 - No toques archivos fuera de tus lecciones (`data/unidades.js`, `js/`, `css/`, `tools/` son del coordinador).
 
@@ -46,10 +46,10 @@ Mira `u14.js` para ver `explicacion`/`desafio` con tablero y marcas.
   lado: 'w',                  // 'w' o 'b': qué color lleva el niño en el modo "De memoria"
   fen: '...',                 // opcional; por defecto la posición inicial
   final: 'mate',              // 'mate' | 'tablas' | 'abandono' (obligatorio si la última jugada da mate)
-  intro: 'Lo que dice Pipo antes de empezar.',
+  intro: 'Lo que dice Capi antes de empezar.',
   pasos: [
     { san: 'e4 e5',                 // una o varias jugadas en SAN, separadas por espacio
-      di: 'Explicación de Pipo (máx. 260 caracteres).',
+      di: 'Explicación de Capi (máx. 260 caracteres).',
       hacer: [{ marcar: ['f7'], tipo: 'zona' }, { flecha: ['c4', 'f7'] }],   // opcional
       variantes: [{ nombre: '¿Y si 2…d6?', san: 'd6 d4', di: 'Qué pasa en esa otra idea.' }] },  // opcional
   ],
@@ -62,7 +62,7 @@ las variantes parten de la posición **al final** del paso (son alternativas a l
 
 Consejos de didáctica:
 - Agrupa 1 o 2 jugadas por paso (una de cada bando) y explica **la idea**, no solo "qué se jugó".
-- Marca con `hacer` lo que Pipo está señalando (la casilla débil, la amenaza). No pongas más de 2 o 3 marcas por paso.
+- Marca con `hacer` lo que Capi está señalando (la casilla débil, la amenaza). No pongas más de 2 o 3 marcas por paso.
 - Una variante por paso como máximo en partidas; en aperturas pueden ser varias (es lo que se aprende: "¿y si juega otra cosa?").
 - Partidas clásicas largas: recorta a la parte memorable (hasta unas 25 jugadas por bando, terminando en un momento natural: un mate, una
   ventaja decisiva o el abandono). Si recortas, di en `intro` cuánto dura la partida completa y cómo terminó.

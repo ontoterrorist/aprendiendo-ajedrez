@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { PRIMOS, cargarDialogos, primoPorId, rutaDeCara } from '../data/primos.js';
+import { HOMENAJE_GUIA, PRIMOS, cargarDialogos, primoPorId, rutaDeCara } from '../data/primos.js';
 import { UNIDADES } from '../data/unidades.js';
 import { estaDesbloqueado, estadoDeDesbloqueo, primosDesbloqueados, primosSinAvisar } from '../js/primos/desbloqueo.js';
 import { ELO_INICIAL_NINO, ELO_MAX, ELO_MIN, esperado, nuevoElo } from '../js/primos/elo.js';
@@ -20,8 +20,22 @@ test('hay 13 primos de 800 a 2000 de Elo en pasos de 100, con ids únicos', () =
   assert.equal(new Set(PRIMOS.map((p) => p.nombre)).size, 13);
 });
 
-test('los nombres son variaciones de Pipo, hay chicos y chicas, y desde 1600 alternan estilo dinámico y posicional', () => {
-  for (const p of PRIMOS) assert.match(p.nombre, /^P[eiou]p/);
+const sinTildes = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const empiezaComo = (nombre, apellido) => sinTildes(nombre).startsWith(sinTildes(apellido).slice(0, 3));
+
+test('cada nombre es una variación amistosa (más corta o con diminutivo, nunca igual) del apellido de un jugador real, y se explica', () => {
+  for (const p of [...PRIMOS, HOMENAJE_GUIA]) {
+    const { apellido, quien } = p.homenaje ?? p;
+    assert.ok(empiezaComo(p.nombre, apellido), `${p.nombre} no viene de ${apellido}`);
+    assert.notEqual(sinTildes(p.nombre), sinTildes(apellido), `${p.nombre} es el apellido tal cual: falta la variación amistosa`);
+    assert.ok(p.nombre.length <= 8, `${p.nombre} es largo para una tarjeta`);
+    assert.ok(quien.includes(apellido), `la frase de ${p.nombre} debe nombrar a ${apellido}`);
+  }
+  assert.ok(PRIMOS.filter((p) => /Chile/.test(p.homenaje.quien)).length >= 5, 'faltan jugadores chilenos');
+  assert.ok(PRIMOS.filter((p) => !/Chile/.test(p.homenaje.quien)).length >= 5, 'faltan jugadores del mundo');
+});
+
+test('hay chicos y chicas, y desde 1600 alternan estilo dinámico y posicional', () => {
   assert.ok(PRIMOS.some((p) => p.genero === 'f') && PRIMOS.some((p) => p.genero === 'm'));
   assert.ok(PRIMOS.filter((p) => p.elo < 1600).every((p) => p.estilo === 'natural'));
   assert.deepEqual(PRIMOS.filter((p) => p.elo >= 1600).map((p) => p.estilo), ['dinamico', 'posicional', 'dinamico', 'posicional', 'dinamico']);
@@ -29,7 +43,7 @@ test('los nombres son variaciones de Pipo, hay chicos y chicas, y desde 1600 alt
 
 test('cada primo tiene ficha completa y sus 4 caras existen', () => {
   for (const p of PRIMOS) {
-    for (const campo of ['id', 'nombre', 'genero', 'elo', 'estilo', 'temperatura', 'personalidad', 'paleta', 'rasgos', 'desbloqueo']) assert.ok(p[campo] !== undefined, `${p.id}.${campo}`);
+    for (const campo of ['id', 'nombre', 'genero', 'elo', 'estilo', 'temperatura', 'personalidad', 'paleta', 'rasgos', 'homenaje', 'desbloqueo']) assert.ok(p[campo] !== undefined, `${p.id}.${campo}`);
     assert.match(p.paleta.acento, /^#[0-9a-f]{6}$/i);
     for (const cara of ['reposo', 'contento', 'sorprendido', 'pensando']) assert.ok(existsSync(fileURLToPath(rutaDeCara(p.id, cara))), `${p.id}-${cara}.png`);
   }
@@ -79,13 +93,13 @@ test('sin haber jugado nada no hay ningún primo desbloqueado', () => {
   assert.deepEqual(ids(estadoDeDesbloqueo(perfilCon())), []);
 });
 
-test('Pupi se desbloquea al completar la unidad 10 y Pepo la 14', () => {
+test('Gomi se desbloquea al completar la unidad 10 y Morovi la 14', () => {
   assert.deepEqual(ids(estadoDeDesbloqueo(perfilCon(['u10']))), ['pupi']);
   assert.deepEqual(ids(estadoDeDesbloqueo(perfilCon(['u10', 'u14']))), ['pupi', 'pepo']);
   assert.deepEqual(ids(estadoDeDesbloqueo(perfilCon(['u14']))), ['pepo']); // cada uno por su cuenta
 });
 
-test('de Pipa a Pipolo se desbloquean con las tácticas 1 a 6, en orden', () => {
+test('de Menchi a Talito se desbloquean con las tácticas 1 a 6, en orden', () => {
   const orden = ['pipa', 'pipon', 'pipina', 'popo', 'pepa', 'pipolo'];
   orden.forEach((id, i) => {
     assert.equal(primoPorId(id).desbloqueo.unidad, `t0${i + 1}`);
@@ -99,10 +113,10 @@ test('de 1600 a 1900 se desbloquean con 12, 14, 16 y 18 estrellas de Tácticas',
   assert.deepEqual(con(12), ['pipita']);
   assert.deepEqual(con(14), ['pipita', 'pipote']);
   assert.deepEqual(con(16), ['pipita', 'pipote', 'pipeta']);
-  assert.deepEqual(con(18), ['pipita', 'pipote', 'pipeta', 'pipin']); // Pipolina pide además ganarle a Pipín
+  assert.deepEqual(con(18), ['pipita', 'pipote', 'pipeta', 'pipin']); // Gapri pide además ganarle a Vasqui
 });
 
-test('Pipolina pide 18 estrellas y haberle ganado a Pipín', () => {
+test('Gapri pide 18 estrellas y haberle ganado a Vasqui', () => {
   const pipolina = primoPorId('pipolina');
   const estado = (notasTacticas, record) => estadoDeDesbloqueo(perfilCon([], record), { notasTacticas });
   assert.equal(estaDesbloqueado(pipolina, estado(18, {})), false);

@@ -3,7 +3,7 @@
 // Elección: existe una partida Alekhine – Nimzowitsch en Bled 1931 (la misma base trae otra, Nimzowitsch – Alekhine, que ganó Alekhine con negras);
 // es corta, completa y muy clara para niños (rey en el centro y piezas sin desarrollar), así que se prefiere a la de San Remo 1930 (30+ jugadas).
 // El golpe final 18.Rd8+ se comprobó con un motor (Stockfish): es la mejor jugada. No está en el explorador de maestros de Lichess.
-// Las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c12',

@@ -1,4 +1,4 @@
-// Decisión del dueño del proyecto: la app NO usa voz sintetizada. Pipo solo escribe.
+// Decisión del dueño del proyecto: la app NO usa voz sintetizada. Capi solo escribe.
 // Esta prueba evita que un motor de voz vuelva a colarse sin que nadie lo decida.
 import test from 'node:test';
 import assert from 'node:assert/strict';

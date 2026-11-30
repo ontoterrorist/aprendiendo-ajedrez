@@ -1,7 +1,7 @@
-// Diálogos de Pipeta (piloto de carreras; juega al ataque)
+// Diálogos de Arbuni (piloto de carreras; juega al ataque)
 export const DIALOGOS = {
   saludo: [
-    '¡Motores encendidos! Soy Pipeta, prima de Pipo. ¡A la pista!',
+    '¡Motores encendidos! Soy Arbuni, prima de Capi. ¡A la pista!',
     'Cinturón puesto, casco listo. ¿Largamos esta partida?',
     '¡Bienvenido a mi circuito! Aquí se juega a toda velocidad.',
     'Tres, dos, uno... ¡bandera verde! ¡Vamos a jugar!',
@@ -9,7 +9,7 @@ export const DIALOGOS = {
   ],
   desbloqueo: [
     '¡Llegaste a la meta! Ahora puedes correr conmigo.',
-    '¡Pipeta quiere jugar contigo! Sube, que arrancamos.',
+    '¡Arbuni quiere jugar contigo! Sube, que arrancamos.',
     'Pasaste todas las curvas. ¡Te toca la pole position!',
     '¡Bandera a cuadros para ti! Ven a probar mi pista.',
     'Mi motor está listo y tú también. ¡Juguemos!',

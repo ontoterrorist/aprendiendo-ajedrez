@@ -147,7 +147,7 @@ export async function mostrarMapa(app, zonaId = 'aventura') {
   return { destruir() { observador.disconnect(); el.remove(); } };
 }
 
-/** Los primos que se desbloquearon y aún no se le contaron al niño (Pipo lo dice una sola vez por visita a la app). */
+/** Los primos que se desbloquearon y aún no se le contaron al niño (Capi lo dice una sola vez por visita a la app). */
 async function primosNuevosParaAnunciar(app, datos) {
   const { sinAvisar } = await progresoDePrimos(app.almacen, datos);
   const nuevos = sinAvisar.filter((id) => !app.primosAnunciados.has(id));

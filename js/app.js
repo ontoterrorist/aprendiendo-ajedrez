@@ -1,4 +1,4 @@
-// Arranque: crea los servicios (guardado, sonido, Pipo) y cambia de pantalla según la dirección (#/ o #/leccion/u02).
+// Arranque: crea los servicios (guardado, sonido, Capi) y cambia de pantalla según la dirección (#/ o #/leccion/u02).
 import { Almacen } from './estado/almacen.js';
 import { Sonido } from './audio/sonido.js';
 import { Avatar } from './avatar/avatar.js';
@@ -18,7 +18,7 @@ const sonido = new Sonido(() => almacen.ajustes);
 instalarPiezas();
 
 const avatar = new Avatar({ sonido });
-avatar.ponerAccesorio(almacen.perfil.accesorio); // Pipo recuerda lo que llevaba puesto
+avatar.ponerAccesorio(almacen.perfil.accesorio); // Capi recuerda lo que llevaba puesto
 const ayudaPorDefecto = () => avatar.decirDeBanco('animando');
 avatar.onAyuda = ayudaPorDefecto;
 

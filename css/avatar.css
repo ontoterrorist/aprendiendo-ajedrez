@@ -1,4 +1,4 @@
-/* Pipo (pixel art). El estado vive en data-estado del <svg>: aquí se elige la cara y se anima el cuerpo entero. */
+/* Capi (pixel art). El estado vive en data-estado del <svg>: aquí se elige la cara y se anima el cuerpo entero. */
 .avatar { display: flex; align-items: center; gap: 10px; min-width: 0; position: relative; }
 .avatar-boton { flex: none; width: var(--tam-pipo, 104px); padding: 0; border: 0; background: none; touch-action: manipulation; border-radius: 24px; }
 .pipo { width: 100%; height: auto; display: block; overflow: visible; --mx: 0; --my: 0; }
@@ -66,7 +66,7 @@
   border-radius: 28px;
   padding: 10px 18px;
   box-shadow: var(--brillo), var(--sombra);
-  transform-origin: 0 40px; /* nace desde la colita, junto a Pipo */
+  transform-origin: 0 40px; /* nace desde la colita, junto a Capi */
   font-size: clamp(1.05rem, 0.9rem + 1.1vw, 1.5rem);
   line-height: 1.25;
 }

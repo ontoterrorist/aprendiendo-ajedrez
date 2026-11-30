@@ -72,7 +72,7 @@ test('medallas: "Sin pistas" pide 3 estrellas en cada ejercicio de una unidad', 
   assert.ok(ids(medallasNuevas(perfecta, catalogo)).includes('sin-pistas'));
 });
 
-test('medallas: "Primer jaque mate" no se regala si Pipo mostró la jugada (1 estrella)', () => {
+test('medallas: "Primer jaque mate" no se regala si Capi mostró la jugada (1 estrella)', () => {
   assert.ok(!ids(medallasNuevas(perfil({ ejercicios: { m1: res(1) } }), catalogo)).includes('primer-mate'));
   assert.ok(ids(medallasNuevas(perfil({ ejercicios: { m1: res(2) } }), catalogo)).includes('primer-mate'));
 });

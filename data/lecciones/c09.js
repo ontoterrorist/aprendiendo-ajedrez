@@ -3,7 +3,7 @@
 // terminan 18.Kd2#): "Starting Out: The Dutch Defence" (N. McDonald, Everyman 2005), "Advanced Tactics & Combinations" (Toufighi, cap. 17)
 // y perle.pgn (cabecera "London (E.V), 1912"). Las versiones difieren solo en el orden de las primeras jugadas (llegan a la misma posición);
 // aquí va el de perle.pgn, que coincide con McDonald en 2.e4 fxe4 y con Toufighi en 7.Nf3 b6 8.Ne5 O-O 9.Bd3.
-// Las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c09',

@@ -1,6 +1,6 @@
 // Apertura 2: Gambito Escocés con blancas. 1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Nf6 5.e5 d5 6.Bb5 Ne4 7.Nxd4 Bd7 8.Bxc6 bxc6 9.O-O Bc5 10.f3 Ng5 11.f4 Ne4 12.Be3
 // Todas las líneas (principal y variantes) se comprobaron con el explorador de Lichess (partidas de maestros, lichess.ovh/masters).
-// Las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'a02',

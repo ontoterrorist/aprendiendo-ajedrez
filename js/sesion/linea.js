@@ -84,7 +84,7 @@ export class SesionLinea {
     }
   }
 
-  /** Pone la jugada en el tablero (animada) y, si cierra un paso, deja que Pipo lo comente. */
+  /** Pone la jugada en el tablero (animada) y, si cierra un paso, deja que Capi lo comente. */
   async #poner(jugada) {
     this.pos.moverSan(jugada.san);
     this.sonido.reproducir(jugada.desc.captured ? 'capturar' : 'mover');
@@ -153,7 +153,7 @@ export class SesionLinea {
     this.avatar.decir(this.pistas >= 2 ? T.pistaFlecha : T.pistaPieza, { estado: 'pensando' });
   }
 
-  /** "Muéstrame": Pipo juega la jugada por el jugador. Cuenta como ayuda (1 estrella). */
+  /** "Muéstrame": Capi juega la jugada por el jugador. Cuenta como ayuda (1 estrella). */
   async mostrar() {
     if (this.ocupado || this.terminada || this.esperada?.color !== this.lado) return;
     this.ayuda = true;

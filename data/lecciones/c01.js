@@ -1,5 +1,5 @@
 // Partida clásica 1: Légal – Saint Brie, París 1750. El "mate de Légal": sacrificar la dama para dar mate con piezas menores.
-// Las jugadas son las de la partida; las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las jugadas son las de la partida; las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c01',

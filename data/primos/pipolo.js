@@ -1,16 +1,16 @@
-// Diálogos de Pipolo (bromista y payaso, chistes blancos)
+// Diálogos de Talito (bromista y payaso, chistes blancos)
 export const DIALOGOS = {
   saludo: [
-    'Soy Pipolo, y mis chistes son como los peones: avanzan de a poco.',
+    'Soy Talito, y mis chistes son como los peones: avanzan de a poco.',
     '¡Hola! Prometo jugar en serio... ¡pero no prometo no reírme!',
     '¡Llegó el payaso de la familia! ¿Jugamos?',
-    'Hola, soy Pipolo. Mi mejor jugada es la risa.',
+    'Hola, soy Talito. Mi mejor jugada es la risa.',
   ],
   desbloqueo: [
-    '¡Taráaan! Pipolo quiere jugar contigo. ¡Con pocas bromas!',
+    '¡Taráaan! Talito quiere jugar contigo. ¡Con pocas bromas!',
     '¡Me desbloqueaste! Qué bueno, ya me aburría de mí.',
     '¡Ya puedes jugar conmigo! Ríete, que es gratis.',
-    '¡Sorpresa! Soy yo, Pipolo, ¡y vengo con chistes!',
+    '¡Sorpresa! Soy yo, Talito, ¡y vengo con chistes!',
   ],
   jaque: [
     '¡Jaque! Casi me da jaqueca.',

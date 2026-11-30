@@ -1,4 +1,4 @@
-// Una partida contra un primo de Pipo: arma la SesionPartida con el rival (Maia-3, o Stockfish limitado en "modo ahorro"),
+// Una partida contra un primo de Capi: arma la SesionPartida con el rival (Maia-3, o Stockfish limitado en "modo ahorro"),
 // la voz del primo y el juez que comenta las jugadas del niño. Sin DOM propio: el tablero y el avatar llegan de afuera.
 import { SesionPartida } from '../sesion/partida.js';
 import { NIVELES } from '../motor/niveles.js';

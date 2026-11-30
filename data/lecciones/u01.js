@@ -13,7 +13,7 @@ export default {
     {
       tipo: 'portada',
       titulo: 'El tablero',
-      texto: '¡Hola! Yo soy Pipo. Hoy vamos a conocer el tablero.',
+      texto: '¡Hola! Yo soy Capi. Hoy vamos a conocer el tablero.',
       estado: 'contento',
     },
     {

@@ -2,7 +2,7 @@
 // Enfilada: atacas una pieza valiosa; al apartarse deja al descubierto la que había detrás.
 // Rayos X: tu pieza "ve a través" de otra para vigilar o atacar lo que hay detrás.
 // La línea es una posición real de una partida de Lichess (lichess.org/A21SQZXP, jugada 19; datos CC0, problema Qa8en).
-// Las explicaciones de Pipo son originales (CC BY 4.0).
+// Las explicaciones de Capi son originales (CC BY 4.0).
 
 const ENFILADA_TORRE = '8/8/8/q3k3/8/8/8/6KR w - - 0 1';
 const BATERIA = '3r2k1/3p1ppp/8/8/8/8/3R1PPP/3R2K1 w - - 0 1';

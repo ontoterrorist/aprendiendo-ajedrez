@@ -1,7 +1,7 @@
 // Partida clásica 14: Donald Byrne – Robert J. Fischer, Nueva York 1956 (Memorial Rosenwald), "la Partida del Siglo".
 // Fuente de las jugadas: PGN de Adam Hunt, "Chess Strategy – Move by Move" (Everyman, 2013), contrastado con la cabecera
 // del PGN de Mihail Marin, "Learn from Fischer" (2020): Rosenwald, 17 de octubre de 1956, 0-1 en 41 jugadas (41…Tc2#).
-// Las explicaciones son de Pipo (originales, CC BY 4.0). Los ejercicios voltean los colores del FEN real porque juegan negras.
+// Las explicaciones son de Capi (originales, CC BY 4.0). Los ejercicios voltean los colores del FEN real porque juegan negras.
 
 export default {
   id: 'c14',

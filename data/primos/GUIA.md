@@ -1,9 +1,9 @@
-# Guía de los diálogos de los Primos de Pipo
+# Guía de los diálogos de los Primos de Capi
 
 Cada primo tiene un archivo `data/primos/<id>.js` que exporta **solo datos**:
 
 ```js
-// Diálogos de Pupi (...fuentes o notas si las hay)
+// Diálogos de Gomi (...fuentes o notas si las hay)
 export const DIALOGOS = {
   saludo: ['...', '...', '...'],
   // ... el resto de los momentos de la tabla de abajo
@@ -45,18 +45,18 @@ El coordinador los importa desde `data/primos.js`; no toques ese archivo ni ning
 
 | id | Nombre | Elo | Género | Quién es |
 | --- | --- | --- | --- | --- |
-| pupi | Pupi | 800 | niña | Extrovertida y risueña, habla rapidísimo, se entusiasma con todo. Exclama mucho |
-| pepo | Pepo | 900 | niño | Dormilón y despistado: bosteza, confunde cosas, sueña con siestas. Habla lento, con "mmm" y "zzz" suaves |
-| pipa | Pipa | 1000 | niña | Artista y soñadora: ve colores, formas y pinturas en el tablero. Metáforas bonitas |
-| pipon | Pipón | 1100 | niño | Musculoso y deportista: todo lo cuenta en flexiones, pesas y entrenamiento. Energía, pero buen compañero |
-| pipina | Pipina | 1200 | niña | Nerd y científica: datos curiosos verdaderos, experimentos, hipótesis. Habla como en un laboratorio |
-| popo | Popo | 1300 | niño | Introvertido y tímido: habla poquito y bajito, con "..." y frases cortas. Muy tierno |
-| pepa | Pepa | 1400 | niña | Capitana de equipo, competitiva y deportista: "¡equipo!", "buen partido", juego limpio |
-| pipolo | Pipolo | 1500 | niño | Bromista y payaso: juegos de palabras, chistes blancos, se ríe de sí mismo |
-| pipita | Pipita | 1600 | niña | Aventurera y temeraria (juega al ataque): todo es una expedición, un mapa, un tesoro |
-| pipote | Pipote | 1700 | niño | Sabio, tranquilo y jardinero (juega posicional): paciencia, semillas, raíces, estaciones |
-| pipeta | Pipeta | 1800 | niña | Piloto de carreras (juega al ataque): velocidad, motores, pista, banderas |
-| pipin | Pipín | 1900 | niño | Perfeccionista y arquitecto (juega posicional): planos, cimientos, medidas, orden |
-| pipolina | Pipolina | 2000 | niña | La campeona de la familia, teatral y dramática (juega al ataque): escenario, aplausos, final de gran obra |
+| pupi | Gomi | 800 | niña | Extrovertida y risueña, habla rapidísimo, se entusiasma con todo. Exclama mucho |
+| pepo | Morovi | 900 | niño | Dormilón y despistado: bosteza, confunde cosas, sueña con siestas. Habla lento, con "mmm" y "zzz" suaves |
+| pipa | Menchi | 1000 | niña | Artista y soñadora: ve colores, formas y pinturas en el tablero. Metáforas bonitas |
+| pipon | Fischi | 1100 | niño | Musculoso y deportista: todo lo cuenta en flexiones, pesas y entrenamiento. Energía, pero buen compañero |
+| pipina | Muzi | 1200 | niña | Nerd y científica: datos curiosos verdaderos, experimentos, hipótesis. Habla como en un laboratorio |
+| popo | Henri | 1300 | niño | Introvertido y tímido: habla poquito y bajito, con "..." y frases cortas. Muy tierno |
+| pepa | Marinita | 1400 | niña | Capitana de equipo, competitiva y deportista: "¡equipo!", "buen partido", juego limpio |
+| pipolo | Talito | 1500 | niño | Bromista y payaso: juegos de palabras, chistes blancos, se ríe de sí mismo |
+| pipita | Polgi | 1600 | niña | Aventurera y temeraria (juega al ataque): todo es una expedición, un mapa, un tesoro |
+| pipote | Karpi | 1700 | niño | Sabio, tranquilo y jardinero (juega posicional): paciencia, semillas, raíces, estaciones |
+| pipeta | Arbuni | 1800 | niña | Piloto de carreras (juega al ataque): velocidad, motores, pista, banderas |
+| pipin | Vasqui | 1900 | niño | Perfeccionista y arquitecto (juega posicional): planos, cimientos, medidas, orden |
+| pipolina | Gapri | 2000 | niña | La campeona de la familia, teatral y dramática (juega al ataque): escenario, aplausos, final de gran obra |
 
-Todos son primos de **Pipo**, el caballito de madera de bufanda roja; pueden mencionar a Pipo o a "la familia" de vez en cuando.
+Todos son primos de **Capi**, el caballito de madera de bufanda roja; pueden mencionar a Capi o a "la familia" de vez en cuando.

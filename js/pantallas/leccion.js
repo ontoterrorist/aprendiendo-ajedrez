@@ -1,4 +1,4 @@
-// Pantalla de una lección: arma el mazo de diapositivas de la unidad (o del Repaso con Pipo).
+// Pantalla de una lección: arma el mazo de diapositivas de la unidad (o del Repaso con Capi).
 import { Mazo } from '../presentacion/mazo.js';
 import { crearPortada } from '../presentacion/diapositivas/portada.js';
 import { crearExplicacion } from '../presentacion/diapositivas/explicacion.js';
@@ -27,11 +27,11 @@ const FABRICAS = {
   premio: crearPremio,
 };
 
-const META_REPASO = { id: 'repaso', numero: 0, titulo: 'Repaso con Pipo', icono: 'repetir' };
+const META_REPASO = { id: 'repaso', numero: 0, titulo: 'Repaso con Capi', icono: 'repetir' };
 
 /**
  * @returns {Promise<{destruir:Function}|null>} null si la unidad no existe, está cerrada o aún no está lista.
- * En ese caso deja en app.aviso lo que Pipo dirá en el mapa (así escribir la dirección a mano no salta el candado).
+ * En ese caso deja en app.aviso lo que Capi dirá en el mapa (así escribir la dirección a mano no salta el candado).
  */
 export async function mostrarLeccion(app, id) {
   const estado = (await estadoUnidades(app.almacen)).get(id)?.estado;
@@ -48,7 +48,7 @@ export async function mostrarLeccion(app, id) {
   });
 }
 
-/** Repaso con Pipo: los ejercicios que quedaron difíciles. Si no hay ninguno, vuelve al mapa con un aviso amable. */
+/** Repaso con Capi: los ejercicios que quedaron difíciles. Si no hay ninguno, vuelve al mapa con un aviso amable. */
 export async function mostrarRepaso(app) {
   const catalogo = await catalogoEjercicios();
   const lista = ejerciciosParaRepasar(app.almacen.perfil, catalogo);

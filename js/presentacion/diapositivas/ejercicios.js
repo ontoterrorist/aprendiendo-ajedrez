@@ -1,5 +1,5 @@
 // "Tu turno" (un ejercicio guiado) y "Desafío" (3 a 5 ejercicios, sin marcar las jugadas posibles).
-// Para avanzar hay que resolver el ejercicio o pedirle a Pipo que lo muestre.
+// Para avanzar hay que resolver el ejercicio o pedirle a Capi que lo muestre.
 import { h } from '../../ui/dom.js';
 import { icono } from '../../ui/iconos.js';
 import { ejerciciosDe } from '../../lecciones.js';

@@ -1,7 +1,7 @@
 // Táctica 1: Clavadas.
 // Clavada absoluta (la pieza de atrás es el rey: no puede moverse) y relativa (detrás hay algo valioso: moverse sale caro).
 // Cómo aprovecharla: atacar la pieza clavada, o usar que no puede defender ni capturar.
-// Las explicaciones de Pipo son originales (CC BY 4.0).
+// Las explicaciones de Capi son originales (CC BY 4.0).
 
 const ABSOLUTA = '4k3/ppp2ppp/2n5/1B6/8/8/PPP2PPP/4K3 w - - 0 1';
 const RELATIVA = '3qk3/ppp2ppp/5n2/6B1/8/8/PPP2PPP/4K3 w - - 0 1';

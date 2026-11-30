@@ -23,7 +23,7 @@ export const MEDALLAS = [
   { id: 'estrellas-25', nombre: 'Cazaestrellas', descripcion: 'Juntaste 25 estrellas.', icono: 'estrella', cumple: (c) => c.estrellas >= 25 },
   { id: 'racha-3', nombre: 'Tres días seguidos', descripcion: 'Jugaste tres días seguidos.', icono: 'fuego', cumple: (c) => c.racha.mejor >= 3 },
   { id: 'racha-10', nombre: '10 días seguidos', descripcion: 'Jugaste diez días seguidos.', icono: 'fuego', cumple: (c) => c.racha.mejor >= 10 },
-  { id: 'repaso', nombre: 'Repaso valiente', descripcion: 'Terminaste un repaso con Pipo.', icono: 'repetir', cumple: (c) => c.perfil.repasos >= 1 },
+  { id: 'repaso', nombre: 'Repaso valiente', descripcion: 'Terminaste un repaso con Capi.', icono: 'repetir', cumple: (c) => c.perfil.repasos >= 1 },
   { id: 'rey-del-tablero', nombre: 'Rey del tablero', descripcion: 'Terminaste la gran partida.', icono: 'trofeo', cumple: completa('u15') },
 ];
 

@@ -1,15 +1,15 @@
-// Diálogos de Pepo (900): dormilón y despistado, habla lento con "mmm" y "zzz"
+// Diálogos de Morovi (900): dormilón y despistado, habla lento con "mmm" y "zzz"
 export const DIALOGOS = {
   saludo: [
-    'Mmm... hola. Soy Pepo. ¿Ya empezamos? Zzz...',
+    'Mmm... hola. Soy Morovi. ¿Ya empezamos? Zzz...',
     'Ah, hola... ¿es de día? Bueno, juguemos.',
-    '*bostezo* Perdón... Hola, soy el primo de Pipo.',
+    '*bostezo* Perdón... Hola, soy el primo de Capi.',
     'Mmm, me estaba soñando un tablero. ¡Y era este!',
     'Hola... déjame estirarme un poquito y empezamos.',
   ],
   desbloqueo: [
     'Mmm... ¿me desbloqueaste? Qué bien. Quiero jugar contigo.',
-    'Hola... soy Pepo. Juguemos, y después una siesta.',
+    'Hola... soy Morovi. Juguemos, y después una siesta.',
     'Ah, viniste a buscarme. Mmm... qué amable.',
     'Zzz... ¿eh? ¡Ah, quieres jugar! Bueno, vamos.',
     'Me despertaste de un sueño bonito. Mmm... juguemos igual.',

@@ -1,6 +1,6 @@
-// Calibracion de los Primos de Pipo: juegan entre si con los motores de verdad (Maia-3 y, para los de estilo, el guardian de
+// Calibracion de los Primos de Capi: juegan entre si con los motores de verdad (Maia-3 y, para los de estilo, el guardian de
 // Stockfish) en Chrome, y de los resultados se ajusta un Elo observado para cada uno. Sirve para comprobar que la escala es
-// coherente (que Pipolo le gane mas veces a Popo que al reves), no para certificar un Elo.
+// coherente (que Talito le gane mas veces a Henri que al reves), no para certificar un Elo.
 // Uso: node tools/torneo-primos.mjs [--partidas=2] [--pestanas=4] [--saltos=1,3] [--plies=140] [--guardar=ruta.md]
 //   --saltos: a cuantos puestos de distancia se enfrentan (1 = vecinos). Cada pareja juega --partidas partidas, alternando colores.
 import { writeFile } from 'node:fs/promises';

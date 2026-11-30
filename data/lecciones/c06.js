@@ -1,7 +1,7 @@
 // Partida clásica 6: Steinitz – von Bardeleben, Hastings 1895. La cacería del rey por todo el tablero.
 // Fuente de las jugadas: PGN de la carpeta de Eric (tools/buscar-partida.mjs): "Advanced Tactics & Combinations Manual" (Toufighi, TLS, capítulo 8),
 // 69 semijugadas, 1-0, y "Art of Attack in Chess" (Vukovic, Everyman 2008); coinciden en todas las jugadas.
-// Se recorta tras 28…Kf8; la partida completa dura 35 jugadas y termina con 35.Qd6#. Las explicaciones son de Pipo (originales, CC BY 4.0).
+// Se recorta tras 28…Kf8; la partida completa dura 35 jugadas y termina con 35.Qd6#. Las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c06',

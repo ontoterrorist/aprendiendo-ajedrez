@@ -1,5 +1,5 @@
 // Motor de diapositivas ("mazo"): navegación con flechas, deslizando el dedo o con botones grandes,
-// barra de puntos, transiciones suaves y la puerta de los ejercicios (hay que resolverlos o pedir que Pipo los muestre).
+// barra de puntos, transiciones suaves y la puerta de los ejercicios (hay que resolverlos o pedir que Capi los muestre).
 //
 // Una "vista" es lo que devuelve crearVista(diapositiva):
 //   { el, activar(), destruir(), interactiva, tablero?, acciones?, puedeAvanzar?(), avanzar?(), retroceder?() }

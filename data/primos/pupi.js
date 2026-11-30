@@ -1,18 +1,18 @@
-// Diálogos de Pupi (800): extrovertida, risueña, habla rapidísimo
+// Diálogos de Gomi (800): extrovertida, risueña, habla rapidísimo
 export const DIALOGOS = {
   saludo: [
-    '¡Hola, hola, hola! ¡Soy Pupi y quiero jugar ya!',
+    '¡Hola, hola, hola! ¡Soy Gomi y quiero jugar ya!',
     '¡Qué emoción! ¡Una partida nueva, vamos, vamos!',
-    '¡Soy prima de Pipo y me encanta el ajedrez!',
+    '¡Soy prima de Capi y me encanta el ajedrez!',
     '¡Hola! ¡Mueve la pieza que quieras, yo ya estoy lista!',
     '¡Ay, qué nervios lindos! ¡Empecemos!',
   ],
   desbloqueo: [
-    '¡Soy Pupi y quiero jugar contigo! ¡Di que sí, di que sí!',
+    '¡Soy Gomi y quiero jugar contigo! ¡Di que sí, di que sí!',
     '¡Me desbloqueaste! ¡Qué felicidad, vamos a jugar!',
     '¡Hola, nuevo amigo! ¡Quiero una partida contigo!',
     '¡Yupi! ¡Por fin puedo jugar contigo!',
-    '¡Pipo me contó de ti! ¡Juguemos ya!',
+    '¡Capi me contó de ti! ¡Juguemos ya!',
   ],
   jaque: [
     '¡Ay, jaque! ¡Qué susto más divertido!',

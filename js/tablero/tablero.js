@@ -238,7 +238,7 @@ export class Tablero {
     for (const d of destinos) this.marcar(d.to, d.captured ? 'captura' : 'punto');
   }
 
-  /** Posición de pantalla del centro de una casilla (para que Pipo mire hacia allí). */
+  /** Posición de pantalla del centro de una casilla (para que Capi mire hacia allí). */
   centroDe(sq) {
     const { x, y } = this.#pos(sq);
     const pt = this.svg.createSVGPoint();

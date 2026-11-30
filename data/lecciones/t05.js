@@ -1,7 +1,7 @@
 // Táctica 5: Mate del pasillo.
 // Por qué ocurre (el rey encerrado por sus propios peones en la última fila), cómo darlo y cómo evitarlo con una ventanita (luft).
 // La línea final es un ejemplo típico (no una partida famosa); las jugadas están comprobadas con el validador.
-// Las explicaciones de Pipo son originales (CC BY 4.0).
+// Las explicaciones de Capi son originales (CC BY 4.0).
 
 const PASILLO = '6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1';
 const VENTANITA = '6k1/5pp1/7p/8/8/8/5PPP/R5K1 w - - 0 1';

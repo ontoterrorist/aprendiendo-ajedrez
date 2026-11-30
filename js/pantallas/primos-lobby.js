@@ -1,4 +1,4 @@
-// La sala de los primos de Pipo: una tarjeta por primo (con su silueta si sigue bloqueado) y la celebración al desbloquear uno.
+// La sala de los primos de Capi: una tarjeta por primo (con su silueta si sigue bloqueado) y la celebración al desbloquear uno.
 import { h } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { PRIMOS, cargarDialogos, primoPorId, rutaDeCara } from '../../data/primos.js';
@@ -60,6 +60,7 @@ export async function crearCelebracion(primo, { alSeguir, sonido, animar = true 
     h('div', { class: 'primo-marco grande' }, retrato(primo, 'contento')),
     h('h2', { class: 'primos-titulo' }, T.quiereJugar(primo.nombre)),
     h('p', { class: 'primo-cita' }, frase),
+    h('p', { class: 'primo-homenaje' }, T.homenaje(primo.nombre, primo.homenaje.quien)),
     boton);
   sonido?.reproducir('medalla');
   return { el, boton, frase };

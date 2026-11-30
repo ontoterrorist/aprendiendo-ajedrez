@@ -1,8 +1,8 @@
-// Diálogos de Pipote (sabio, tranquilo y jardinero; juega posicional)
+// Diálogos de Karpi (sabio, tranquilo y jardinero; juega posicional)
 export const DIALOGOS = {
   saludo: [
     'Bienvenido a mi jardín. Aquí las buenas jugadas se plantan con calma.',
-    'Soy Pipote, primo de Pipo. Sentémonos a jugar sin apuro.',
+    'Soy Karpi, primo de Capi. Sentémonos a jugar sin apuro.',
     'Una partida es como un huerto: se cuida pieza por pieza.',
     'Hola. Traje té y paciencia. ¿Empezamos a sembrar?',
     'Las raíces primero, las flores después. Hagamos una buena partida.',
@@ -10,7 +10,7 @@ export const DIALOGOS = {
   desbloqueo: [
     'Las semillas dieron fruto: ahora puedes jugar conmigo.',
     'Con paciencia llegaste hasta mi jardín. Pasa, pasa.',
-    'Pipote quiere jugar contigo. Traje herramientas y buen humor.',
+    'Karpi quiere jugar contigo. Traje herramientas y buen humor.',
     'Has crecido como un buen árbol. Será un gusto jugar contigo.',
     'Me dijeron que estabas listo. Ven, el huerto te espera.',
   ],

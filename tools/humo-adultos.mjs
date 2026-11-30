@@ -51,7 +51,7 @@ export async function comprobarPerfiles(c, pagina) {
   c.verificar((await estrellasEnElMapa(pagina)) === 0, 'el perfil nuevo no debería traer estrellas');
   c.verificar((await c.contar('[data-racha]')) === 0, 'el perfil nuevo no debería traer racha');
   c.verificar(/Ana/.test(await pagina.locator('[data-ir="perfiles"]').getAttribute('aria-label')), 'el botón de perfil no muestra a Ana');
-  c.verificar(/Ana/.test(await c.globo()), 'Pipo no saludó a Ana por su nombre');
+  c.verificar(/Ana/.test(await c.globo()), 'Capi no saludó a Ana por su nombre');
   const datos = await c.leer();
   c.verificar(Object.keys(datos.perfiles).length === 2 && datos.perfiles[datos.activo].avatar === 'wq', 'Ana no quedó guardada con su ficha');
 

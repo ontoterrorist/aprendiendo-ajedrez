@@ -1,4 +1,4 @@
-// Portada de la lección: Pipo presenta el tema.
+// Portada de la lección: Capi presenta el tema.
 import { h } from '../../ui/dom.js';
 import { icono } from '../../ui/iconos.js';
 import { zonaPorId } from '../../../data/unidades.js';

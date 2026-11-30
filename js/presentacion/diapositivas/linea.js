@@ -1,5 +1,5 @@
-// Línea: una apertura o una partida clásica, comentada por Pipo. Dos modos:
-//   Mira      → "Siguiente" avanza un paso (varias jugadas) y Pipo explica; las otras ideas salen como botones en su globo.
+// Línea: una apertura o una partida clásica, comentada por Capi. Dos modos:
+//   Mira      → "Siguiente" avanza un paso (varias jugadas) y Capi explica; las otras ideas salen como botones en su globo.
 //   De memoria → el jugador lleva un color y repite las jugadas; el rival contesta solo (js/sesion/linea.js).
 import { h, esperar } from '../../ui/dom.js';
 import { icono } from '../../ui/iconos.js';
@@ -63,7 +63,7 @@ export function crearLinea(slide, ctx) {
     return mia === generacion;
   }
 
-  // ---------- Pipo: el texto del paso y sus "otras ideas" ----------
+  // ---------- Capi: el texto del paso y sus "otras ideas" ----------
   function decirPaso(k) {
     const texto = k === INTRO ? (slide.intro ?? slide.titulo) : linea.pasos[k].di;
     const otras = k === INTRO ? [] : linea.pasos[k].variantes;

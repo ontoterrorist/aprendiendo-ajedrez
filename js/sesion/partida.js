@@ -1,6 +1,6 @@
-// Sesión de una partida completa contra Pipo (o contra un primo de Pipo). Por defecto el niño lleva las blancas.
+// Sesión de una partida completa contra Capi (o contra un primo de Capi). Por defecto el niño lleva las blancas.
 // Al tocar una pieza se marcan sus jugadas (es una partida, no un desafío). Los errores no cuentan para las estrellas:
-// solo las pistas. Pipo calla casi siempre; habla en un jaque, al pedir una pista, tras 20 s de silencio y al final.
+// solo las pistas. Capi calla casi siempre; habla en un jaque, al pedir una pista, tras 20 s de silencio y al final.
 import { PosicionAjedrez } from '../reglas/posicion.js';
 import { evaluarIntento } from '../reglas/diagnostico.js';
 import { elegirJugada } from '../motor/motor.js';
@@ -14,7 +14,7 @@ import { COLOR_NINO, EJERCICIO_LIBRE, final } from './partida-reglas.js';
 import { TIEMPO_INACTIVIDAD } from './ejercicio.js';
 
 const FEN_INICIAL = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-const PAUSA_DE_PIPO = 450; // ms: que se note que Pipo piensa y la jugada del niño termine de verse
+const PAUSA_DE_PIPO = 450; // ms: que se note que Capi piensa y la jugada del niño termine de verse
 
 export class SesionPartida {
   /**
@@ -23,12 +23,12 @@ export class SesionPartida {
    * @param {'w'|'b'} [o.colorNino]  con qué color juega el niño (si es 'b', el rival abre)
    * @param {(fen:string)=>Promise<{from:string,to:string}>|{from:string,to:string}} [o.rival]  elige la jugada del rival; por defecto, el minimax de `nivel`
    * @param {(o:{fenAntes:string, fenDespues:string, mov:object})=>void} [o.alMovimientoNino]  se avisa sin esperar: la partida no se detiene por esto
-   * @param {object} [o.textos]  frases de la partida (por defecto, las de Pipo); se leen al usarlas, así pueden ser getters con frases al azar
+   * @param {object} [o.textos]  frases de la partida (por defecto, las de Capi); se leen al usarlas, así pueden ser getters con frases al azar
    * @param {string} o.id  id del resultado (u15-partida-facil)
    * @param {(res:object)=>void} o.alTerminar  { id, resultado, motivo, pistas, estrellas }
    * @param {(tipo:string)=>void} [o.alError]
    * @param {(cambio:string)=>void} [o.alCambiar]  avisa de cambios de estado (para repintar botones)
-   * @param {number} [o.pausaRival]  ms de espera antes de que Pipo mueva (se puede acortar al probar)
+   * @param {number} [o.pausaRival]  ms de espera antes de que Capi mueva (se puede acortar al probar)
    * @param {string} [o.fen]  posición de partida (la normal, salvo en las pruebas)
    */
   constructor({
@@ -40,7 +40,7 @@ export class SesionPartida {
     this.pos = PosicionAjedrez.desdeFen(fen);
     this.pistas = 0;
     this.terminada = false;
-    this.ocupado = false; // Pipo piensa o hay una animación en curso
+    this.ocupado = false; // Capi piensa o hay una animación en curso
     this.destruida = false;
     this.temporizador = null;
   }
@@ -106,7 +106,7 @@ export class SesionPartida {
     return true;
   }
 
-  // ---------- el turno del niño y el de Pipo ----------
+  // ---------- el turno del niño y el de Capi ----------
   async #aplicar(mov) {
     const desc = this.pos.mover(mov);
     this.sonido.reproducir(desc.captured ? 'capturar' : 'mover');
@@ -195,7 +195,7 @@ export class SesionPartida {
     this.tablero.quitarFlechas();
   }
 
-  /** Primera pista: la pieza que Pipo movería. Desde la segunda, también la flecha. Es una idea, no una orden. */
+  /** Primera pista: la pieza que Capi movería. Desde la segunda, también la flecha. Es una idea, no una orden. */
   pedirPista() {
     if (this.ocupado || this.terminada || this.pos.turno !== this.colorNino) return;
     this.pistas++;
@@ -211,7 +211,7 @@ export class SesionPartida {
     this.avatar.decir(this.pistas >= 2 ? this.textos.pistaFlecha : this.textos.pistaPieza, { estado: 'pensando' });
   }
 
-  /** "Terminar": Pipo pregunta primero (un toque sin querer no debe acabar la partida). */
+  /** "Terminar": Capi pregunta primero (un toque sin querer no debe acabar la partida). */
   preguntarTerminar() {
     if (this.terminada || this.destruida) return;
     this.avatar.decir(this.textos.terminarPregunta, {

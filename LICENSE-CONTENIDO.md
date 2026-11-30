@@ -12,7 +12,7 @@ Puedes copiar, redistribuir, adaptar y usar estos materiales, incluso con fines 
 ## Qué cubre
 
 - **Textos y ejercicios** de las 15 unidades: `data/lecciones/` y `data/unidades.js`.
-- **Arte original**: Pipo y sus accesorios (`js/avatar/`), el set de piezas y las marcas del tablero (`js/tablero/`), los íconos y las imágenes de `assets/`.
+- **Arte original**: Capi y sus accesorios (`js/avatar/`), el set de piezas y las marcas del tablero (`js/tablero/`), los íconos y las imágenes de `assets/`.
 
 ## Cómo dar crédito
 

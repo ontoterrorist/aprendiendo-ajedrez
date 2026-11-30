@@ -120,7 +120,7 @@ export class Almacen {
     this.#guardar();
   }
 
-  /** Accesorio que Pipo lleva puesto (null = ninguno). */
+  /** Accesorio que Capi lleva puesto (null = ninguno). */
   ponerAccesorio(id) {
     this.perfil.accesorio = id;
     this.#guardar();
@@ -136,7 +136,7 @@ export class Almacen {
     this.#guardar();
   }
 
-  // ---------- primos de Pipo ----------
+  // ---------- primos de Capi ----------
 
   /** El Elo estimado del niño: es lo que Maia cree del rival. */
   get eloNino() { return this.perfil.primos.eloNino; }

@@ -1,4 +1,4 @@
-// La gran partida: el niño elige cómo juega Pipo (tres niveles) y juega una partida completa con las blancas.
+// La gran partida: el niño elige cómo juega Capi (tres niveles) y juega una partida completa con las blancas.
 // Para avanzar hay que terminar al menos una partida (ganar, hacer tablas o dejarla). Siempre se gana 1 estrella o más.
 import { h } from '../../ui/dom.js';
 import { icono } from '../../ui/iconos.js';

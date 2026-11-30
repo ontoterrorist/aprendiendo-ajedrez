@@ -1,5 +1,5 @@
-// Accesorios de Pipo (15), en pixel art (assets/accesorios/*.png, hechos con tools/arte/accesorios.px.js).
-// Cada capa mide 40x48 px, igual que Pipo, y se dibuja a 5x en el viewBox 200x240: encajan sin ajustes.
+// Accesorios de Capi (15), en pixel art (assets/accesorios/*.png, hechos con tools/arte/accesorios.px.js).
+// Cada capa mide 40x48 px, igual que Capi, y se dibuja a 5x en el viewBox 200x240: encajan sin ajustes.
 //   detras  -> va DETRÁS del cuerpo (capa, trono, mochila...)
 //   delante -> va encima de todo (escudo, botas, espada...)
 //   cabeza  -> piezas de la cabeza (gorros, gafas, antifaz). Se entregan dentro de `delante`,

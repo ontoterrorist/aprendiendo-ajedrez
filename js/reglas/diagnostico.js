@@ -1,5 +1,5 @@
 // Diagnóstico del error: no basta con saber que la jugada no sirvió,
-// hay que saber POR QUÉ, para que Pipo responda a lo que de verdad pasó.
+// hay que saber POR QUÉ, para que Capi responda a lo que de verdad pasó.
 // Todo es lógica pura (sin DOM) para poder probarla con Node.
 import { colDe, filaDe } from './casillas.js';
 import { geometria, camino, filaInicialPeon } from './patron.js';

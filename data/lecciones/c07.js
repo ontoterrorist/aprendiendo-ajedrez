@@ -2,7 +2,7 @@
 // Fuente de las jugadas: PGN de la carpeta de Eric (tools/buscar-partida.mjs, cabecera Event "59: Lodz", 1907, 0-1, 50 semijugadas) del curso
 // "Advanced Tactics & Combinations Manual" (Toufighi, TLS); coincide con la versión de otro PGN de la carpeta. La partida se muestra completa.
 // Los ejercicios usan la posición con los colores volteados (arriba/abajo y blancas/negras) porque en los ejercicios siempre mueven las blancas.
-// Las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c07',

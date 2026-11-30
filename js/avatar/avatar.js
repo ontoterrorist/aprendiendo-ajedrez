@@ -1,4 +1,4 @@
-// Pipo, el avatar: estados con animación, globo de texto y reacciones al toque. No habla en voz alta: solo escribe.
+// Capi, el avatar: estados con animación, globo de texto y reacciones al toque. No habla en voz alta: solo escribe.
 import { h, esperar } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { crearPipo } from './pipo-svg.js';
@@ -15,10 +15,10 @@ const MS_POR_LETRA = 55;
 export class Avatar {
   /**
    * @param {{sonido: import('../audio/sonido.js').Sonido, opcionesSvg?: object, etiqueta?: string}} deps
-   *   `opcionesSvg` cambia la cara (un primo de Pipo), `etiqueta` el nombre del botón para lectores de pantalla y
-   *   `frases(banco)` de dónde salen sus frases sueltas (al tocarlo, tras 20 s sin jugar): por defecto las de Pipo
+   *   `opcionesSvg` cambia la cara (un primo de Capi), `etiqueta` el nombre del botón para lectores de pantalla y
+   *   `frases(banco)` de dónde salen sus frases sueltas (al tocarlo, tras 20 s sin jugar): por defecto las de Capi
    */
-  constructor({ sonido, opcionesSvg, etiqueta = 'Pipo: tócame', frases = elegir }) {
+  constructor({ sonido, opcionesSvg, etiqueta = 'Capi: tócame', frases = elegir }) {
     this.sonido = sonido;
     this.frases = frases;
     this.svg = crearPipo(opcionesSvg);
@@ -49,7 +49,7 @@ export class Avatar {
 
   get estadoActual() { return this.svg.getAttribute('data-estado'); }
 
-  /** Pipo se pone (o se quita, con null) un accesorio. */
+  /** Capi se pone (o se quita, con null) un accesorio. */
   ponerAccesorio(id) {
     this.accesorio = id;
     vestir(this.svg, id);
@@ -119,7 +119,7 @@ export class Avatar {
     });
   }
 
-  /** Al tocar a Pipo: se ríe, salta, o dice algo del tema de la diapositiva. */
+  /** Al tocar a Capi: se ríe, salta, o dice algo del tema de la diapositiva. */
   reaccionar() {
     this.sonido.reproducir('toque');
     const azar = Math.random();

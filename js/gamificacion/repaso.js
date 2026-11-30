@@ -1,4 +1,4 @@
-// Repaso con Pipo: los ejercicios que no salieron con 3 estrellas vuelven más tarde, de unidades ya terminadas.
+// Repaso con Capi: los ejercicios que no salieron con 3 estrellas vuelven más tarde, de unidades ya terminadas.
 // Lógica pura. `catalogo` es la lista de ejercicios de todas las lecciones disponibles: [{ ej, unidad }].
 
 export const MAX_REPASO = 5; // una sesión corta: de 5 a 8 minutos
@@ -28,10 +28,10 @@ export function leccionDeRepaso(ejercicios) {
   return {
     id: 'repaso',
     numero: 0,
-    titulo: 'Repaso con Pipo',
+    titulo: 'Repaso con Capi',
     esRepaso: true,
     diapositivas: [
-      { tipo: 'portada', titulo: 'Repaso con Pipo', texto: 'Vamos a practicar lo que quedó difícil. ¡Tú puedes!', estado: 'animando' },
+      { tipo: 'portada', titulo: 'Repaso con Capi', texto: 'Vamos a practicar lo que quedó difícil. ¡Tú puedes!', estado: 'animando' },
       { tipo: 'desafio', titulo: 'Repaso', ejercicios },
       { tipo: 'premio', texto: '¡Repaso terminado! Cada vez te sale mejor.' },
     ],

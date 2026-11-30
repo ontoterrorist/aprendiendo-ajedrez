@@ -1,7 +1,7 @@
-// Diálogos de Pipolina (campeona de la familia, teatral y dramática; juega al ataque)
+// Diálogos de Gapri (campeona de la familia, teatral y dramática; juega al ataque)
 export const DIALOGOS = {
   saludo: [
-    '¡Se abre el telón! Soy Pipolina, prima de Pipo. Esta es mi función.',
+    '¡Se abre el telón! Soy Gapri, prima de Capi. Esta es mi función.',
     'Damas y caballeros, ¡la gran partida va a comenzar!',
     'Luces, cámara, ¡ajedrez! Qué gusto tenerte en mi escenario.',
     'Hoy el tablero es mi teatro. ¿Listo para una gran obra?',
@@ -9,7 +9,7 @@ export const DIALOGOS = {
   ],
   desbloqueo: [
     '¡Aplausos! Llegaste al gran final: yo quiero jugar contigo.',
-    'Pipolina entra en escena. ¡Tú eres mi invitado de honor!',
+    'Gapri entra en escena. ¡Tú eres mi invitado de honor!',
     'Subiste hasta mi escenario. ¡Qué gran estreno!',
     '¡Un solo aplauso para ti, campeón! Ven a jugar.',
     'El telón está listo, el foco también. ¡Juguemos!',

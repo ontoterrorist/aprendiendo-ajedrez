@@ -1,7 +1,7 @@
 // Partida clásica 17: Kasparov – Topalov, Hoogovens, Wijk aan Zee 1999 (ronda 4, 20 de enero). El sacrificio de torre 24.Rxd4!!
 // Fuentes: explorador de maestros de Lichess (id 9gFZXLl5: cabeceras y jugadas) y PGN de la carpeta de Eric
 // (Gallagher, "Starting Out: The Pirc/Modern"), con las mismas 44 jugadas. Esta lección llega hasta la jugada 36.
-// Las jugadas son las de la partida; las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las jugadas son las de la partida; las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c17',

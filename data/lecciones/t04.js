@@ -2,7 +2,7 @@
 // Jaque descubierto (la pieza que se aparta destapa un jaque), ataque descubierto (lo que se destapa ataca algo valioso)
 // y doble jaque (dos jaques a la vez: solo se sale moviendo el rey).
 // La línea final es Nimzowitsch – Ryckhoff, 1910 (PGN de la carpeta de Eric: "My System", comprobada con el validador).
-// Las explicaciones de Pipo son originales (CC BY 4.0).
+// Las explicaciones de Capi son originales (CC BY 4.0).
 
 const JAQUE_DESC = '4k3/ppp2ppp/8/8/4B3/8/PPP2PPP/4R1K1 w - - 0 1';
 const ATAQUE_DESC = '6k1/ppp1q1pp/8/8/8/8/PPP1BPPP/4R1K1 w - - 0 1';

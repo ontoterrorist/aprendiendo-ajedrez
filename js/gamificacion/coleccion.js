@@ -1,4 +1,4 @@
-// Colección: cada unidad terminada regala un accesorio para Pipo. Lógica pura.
+// Colección: cada unidad terminada regala un accesorio para Capi. Lógica pura.
 import { UNIDADES } from '../../data/unidades.js';
 
 /** Los 15 accesorios, en el orden de las unidades que los regalan. */

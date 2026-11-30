@@ -6,7 +6,7 @@
 // Fuentes: explorador de maestros de Lichess (id MXF8wCPS: "WCh 2013", Chennai IND, 2013.11.21, ronda 9, Anand 0-1 Carlsen) y PGN de la carpeta de Eric
 // (Everyman/Pattern Recognition, mismas 28 jugadas, la última 28...Qe1). Lleva el color del ganador: las negras (lado 'b').
 // Los ejercicios tienen los colores invertidos (blancas siempre al mover): el peón de Carlsen se ve como peón blanco.
-// Las jugadas son las de la partida; las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las jugadas son las de la partida; las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c20',
