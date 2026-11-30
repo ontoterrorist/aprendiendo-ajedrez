@@ -56,7 +56,7 @@ html, body {
   height: 100%;
   margin: 0;
   overflow-x: clip; /* la barra de arriba sangra a los lados con un ::before más ancho que la pantalla */
-  /* pradera que baja del verde hondo al verde de fondo, con casillas claras y chispitas muy tenues (assets/fondo.svg, propio) */
+  /* pradera que baja del verde hondo al verde de fondo, con chispitas muy tenues (assets/fondo.svg, propio) */
   background: url("../assets/fondo.svg") 0 0 / 260px, linear-gradient(180deg, var(--cielo) 0%, var(--fondo) 45%) no-repeat fixed;
   background-color: var(--fondo);
   color: var(--tinta);
