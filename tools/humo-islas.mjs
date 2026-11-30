@@ -1,6 +1,7 @@
 // Prueba de humo de las islas nuevas (tácticas, aperturas y clásicas) y de la barra de herramientas, en Chrome.
 // Recorre cada lección disponible: pasa las diapositivas, juega las líneas de memoria y resuelve los ejercicios con clics reales.
-// Uso: node tools/humo-islas.mjs [id ...] [--capturas]     (sin ids: todas las islas nuevas disponibles)
+// Uso: node tools/humo-islas.mjs [id ...] [--capturas] [--tam=movil|horizontal]     (sin ids: todas las islas nuevas disponibles)
+// Imprime una linea por isla (con su tiempo) para poder ver que avanza: recorrerlas todas con clics reales tarda decenas de minutos.
 import { mkdir } from 'node:fs/promises';
 import { UNIDADES } from '../data/unidades.js';
 import { preparar, ejerciciosDe } from '../js/lecciones.js';
@@ -11,7 +12,8 @@ import { irAEntrada } from './menu.mjs';
 const CAPTURAR = process.argv.includes('--capturas');
 const pedidas = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const islas = UNIDADES.filter((u) => u.zona !== 'aventura' && (pedidas.length ? pedidas.includes(u.id) : u.disponible));
-const TAMANOS = [{ nombre: 'movil', ancho: 390, alto: 800 }, { nombre: 'horizontal', ancho: 844, alto: 390 }];
+const SOLO_TAM = process.argv.find((a) => a.startsWith('--tam='))?.split('=')[1];
+const TAMANOS = [{ nombre: 'movil', ancho: 390, alto: 800 }, { nombre: 'horizontal', ancho: 844, alto: 390 }].filter((t) => !SOLO_TAM || t.nombre === SOLO_TAM);
 const fallos = [];
 
 // La diapositiva que se va (sale-izq/sale-der) todavía tiene su tablero un instante: solo cuenta la que se ve.
@@ -126,9 +128,17 @@ async function herramientas(tam) {
 }
 
 await mkdir('capturas', { recursive: true });
+/** Corre una parte y cuenta cuanto tardo y si dejo fallos nuevos. */
+async function medida(etiqueta, trabajo) {
+  const antes = fallos.length;
+  const inicio = Date.now();
+  await trabajo();
+  console.log(`  ${fallos.length > antes ? 'FALLA' : 'ok   '} ${etiqueta} (${((Date.now() - inicio) / 1000).toFixed(0)} s)`);
+}
+
 for (const tam of TAMANOS) {
-  await herramientas(tam);
-  for (const meta of islas) await recorrer(meta.id, tam);
+  await medida(`[${tam.nombre}] herramientas`, () => herramientas(tam));
+  for (const meta of islas) await medida(`[${tam.nombre}] ${meta.id}`, () => recorrer(meta.id, tam));
   console.log(`${tam.nombre}: ${islas.length} islas y herramientas recorridas`);
 }
 if (fallos.length) {
