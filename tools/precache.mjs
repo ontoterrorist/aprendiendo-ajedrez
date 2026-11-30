@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { join, resolve, sep } from 'node:path';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
-const CARPETAS = ['css', 'js', 'data', 'assets']; // lo que la app necesita; tests, tools y capturas no viajan
+// Lo que la app necesita; tests, tools y capturas no viajan. De vendor/ solo la letra (39 KB): los motores pesan mucho y
+// tienen su propia caché (primos-maia-v1), así que el resto de vendor/ queda fuera a propósito.
+const CARPETAS = ['css', 'js', 'data', 'assets', 'vendor/nunito'];
 const SUELTOS = ['index.html', 'manifest.json'];
 const IGNORAR = /\.(md|map)$/i;
 const ES_TEXTO = /\.(js|mjs|css|html|json|svg)$/i;

@@ -26,7 +26,7 @@
 .enlace-adultos { color: var(--tinta); }
 
 /* ---------- zona de adultos ---------- */
-.adultos-titulo { margin: 8px 0; font-size: 1.4rem; font-weight: 900; color: var(--acento); }
+.adultos-titulo { margin: 8px 0; font-size: 1.4rem; font-weight: 900; color: var(--tinta); text-shadow: var(--sombra-titulo); }
 .adultos-puerta { display: flex; flex-direction: column; align-items: stretch; gap: 12px; max-width: 420px; margin: 12px auto; }
 .adultos-puerta .adultos-titulo { margin-top: 0; }
 .adultos-pregunta { margin: 0; font-size: 2rem; font-weight: 900; text-align: center; }

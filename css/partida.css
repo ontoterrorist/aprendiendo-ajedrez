@@ -2,7 +2,7 @@
 .partida { height: 100%; min-height: 0; display: flex; flex-direction: column; }
 .partida-juego { flex: 1; }
 .partida-niveles { height: 100%; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: safe center; gap: 12px; padding: 4px 8px 12px; touch-action: pan-y; }
-.partida-elige { margin: 0 0 4px; text-align: center; font-size: clamp(1.4rem, 6vw, 2rem); font-weight: 900; color: var(--acento); }
+.partida-elige { margin: 0 0 4px; text-align: center; font-size: clamp(1.4rem, 6vw, 2rem); font-weight: 900; color: var(--tinta); text-shadow: var(--sombra-titulo); }
 .nivel-boton { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; min-height: 84px; padding: 8px 16px 8px 10px; border: 3px solid var(--borde); border-radius: 22px; background: var(--papel); box-shadow: var(--sombra); text-align: left; }
 .nivel-boton:active { transform: translateY(3px); box-shadow: none; }
 .nivel-ficha { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--papel); border: 3px solid var(--oro-osc); color: var(--tinta); }

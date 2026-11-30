@@ -1,5 +1,5 @@
 {
-  "version": "946ee8497b56",
+  "version": "334fb49a31a7",
   "archivos": [
     "assets/accesorios/antifaz-cabeza.png",
     "assets/accesorios/antorcha-delante.png",
@@ -262,6 +262,8 @@
     "js/ui/shell.js",
     "js/vendor/chess.LICENSE",
     "js/vendor/chess.js",
-    "manifest.json"
+    "manifest.json",
+    "vendor/nunito/LICENSE",
+    "vendor/nunito/nunito-latin-wght-normal.woff2"
   ]
 }

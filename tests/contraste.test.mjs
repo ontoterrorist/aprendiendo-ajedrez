@@ -21,13 +21,15 @@ const contraste = (a, b) => {
 };
 
 // [texto, fondo]: todos los pares donde la app pone letras sobre un color de la paleta
-// Tema oscuro: texto claro (tinta) sobre superficies oscuras, y texto oscuro (sobre-color) sobre colores vivos.
+// Tema pradera: texto claro (tinta) sobre verdes hondos, y texto oscuro (sobre-color) sobre colores vivos.
+// El naranja (acento) es el color de acción: va de relleno de botón con letra oscura, y como letra solo sobre paneles (papel), no sobre
+// el verde de fondo (ahí los títulos son blancos); sobre el fondo se le exige el 3:1 de los gráficos, más abajo.
 const PARES = [
   ['tinta', 'fondo'], ['tinta', 'papel'], ['tinta', 'papel-2'], ['tinta', 'hueco'], ['tinta', 'cielo'],
   ['tinta-suave', 'papel'], ['tinta-suave', 'fondo'], ['tinta-suave', 'hueco'],
   ['sobre-color', 'acento'], ['sobre-color', 'verde'], ['sobre-color', 'oro'], ['sobre-color', 'tinta'],
   ['tinta', 'verde-osc'], ['tinta', 'rojo'], ['tinta', 'azul-osc'],
-  ['acento', 'fondo'], ['acento', 'papel'], ['verde', 'papel'], ['oro', 'papel'],
+  ['acento', 'papel'], ['verde', 'papel'], ['oro', 'papel'],
 ];
 // Bordes, sombras y estrellas no son texto: para gráficos WCAG pide 3:1
 const GRAFICOS = [['oro', 'papel'], ['oro', 'fondo'], ['acento', 'fondo'], ['verde', 'fondo'], ['borde', 'fondo'], ['borde', 'papel'], ['vacio', 'fondo'], ['vacio', 'papel']];
