@@ -16,12 +16,31 @@
 @media (max-width: 520px) {
   .linea-barra .boton-texto { display: none; }
 }
-/* Pantalla vertical (celular): el tablero mide siempre lo mismo, todo el ancho disponible, diga lo que diga Capi. Antes tomaba lo que
-   sobraba de alto, y variaba con cada texto. Si el resto no cabe debajo, la línea se desplaza (el tablero no se toca). */
+/* Pantalla vertical (celular): el tablero mide siempre lo mismo, diga lo que diga Capi. Antes tomaba lo que sobraba de alto, y variaba
+   con cada texto; y si en cambio se le daba todo el ancho, con un globo largo la escena quedaba más baja que su contenido y el tablero
+   o los botones se salían de la pantalla.
+   Por eso la guía de Capi tiene aquí una altura tope (el texto largo se desplaza dentro de su globo) y el tablero se mide con el alto
+   de la pantalla: lo que mide todo lo demás (barra, notación, botones, navegación) más esa guía, y el resto es del tablero. */
 @media (max-aspect-ratio: 11/10) {
-  .linea { overflow-y: auto; overscroll-behavior: contain; justify-content: flex-start; }
+  .app[data-diapositiva="linea"] {
+    --guia-linea: 20dvh; /* altura tope de Capi y su globo */
+    --resto-linea: 336px; /* barra 70 + cabecera (2 líneas) 38 + notación 58 + botones 48 + navegación 76 + separaciones 46 */
+    --tam-pipo: clamp(52px, 8dvh, 72px);
+  }
+  .app[data-diapositiva="linea"] .guia { max-height: var(--guia-linea); overflow-y: auto; overscroll-behavior: contain; }
+  .app[data-diapositiva="linea"] .globo { font-size: 1rem; }
+  /* El título de la partida reserva siempre dos líneas: algunos ("Anand – Carlsen · Chennai, 2013 (partida 9)") no caben en una, y si no el tablero se movia */
+  .linea-cabecera { display: flex; align-items: center; justify-content: center; min-height: 2.4em; font-size: 0.95rem; line-height: 1.2; }
+  .linea { overflow-y: auto; overscroll-behavior: contain; justify-content: flex-start; } /* solo si la pantalla es de verdad muy baja */
   .linea > .caja-tablero { flex: none; container-type: normal; padding: 2px 0 4px; }
-  .linea .tablero { width: min(100%, 600px); }
+  .linea .tablero { width: min(100%, 600px, max(var(--minimo-tablero, 300px), calc(100dvh - var(--resto-linea) - var(--guia-linea)))); }
+}
+/* Celular vertical bajito (como 360x640): 300 px de tablero no caben con todo lo demás. Se quita el título de la partida, la notación
+   baja un poco, Capi se achica y el tablero puede llegar a 240 px (casillas de 30 px): sigue siendo legible, y no se sale de la pantalla. */
+@media (max-aspect-ratio: 11/10) and (max-height: 700px) {
+  .app[data-diapositiva="linea"] { --guia-linea: 16dvh; --resto-linea: 284px; --minimo-tablero: 240px; }
+  .linea-cabecera { display: none; }
+  .linea-notacion { height: 2.7em; }
 }
 /* Celular apaisado: el tablero ocupa todo el alto y la notación y los botones se van a su lado (antes quedaba chico, de unos 200 px).
    El ancho de la columna del tablero sale del cuadro de la escena: su alto, o lo que deje libre una columna de unos 150 px para lo demás (los botones se apilan en dos filas). */
