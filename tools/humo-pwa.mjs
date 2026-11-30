@@ -14,7 +14,7 @@ pagina.on('request', (r) => peticiones.push(r.url()));
 
 try {
   // 1. Primera visita con conexión: el service worker se instala y guarda todo.
-  await pagina.goto(`${url}/?sw`);
+  await pagina.goto(`${url}/?sw#/`); // el mapa; sin dirección abre la portada
   await pagina.waitForSelector('.isla.abierta');
   await pagina.evaluate(() => navigator.serviceWorker.ready);
   await pagina.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 10000 });

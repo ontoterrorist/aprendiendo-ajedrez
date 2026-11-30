@@ -7,6 +7,7 @@ import { Avatar } from '../avatar/avatar.js';
 import { crearCajaTablero } from '../presentacion/cajaTablero.js';
 import { cargarDialogos, primoPorId, rutaDeCara } from '../../data/primos.js';
 import { esperarControlDelServiceWorker, estaAislada } from '../primos/capacidades.js';
+import { registrarYa } from '../pwa.js';
 import { GestorMotores, TOTAL_MAIA_MB } from '../primos/motores.js';
 import { crearSesionPrimo, registrarFinal } from '../primos/partida-primo.js';
 import { progresoDePrimos } from '../primos/progreso-primos.js';
@@ -21,6 +22,7 @@ const CLAVE_RECARGA = 'primos-recarga'; // se recarga una sola vez por visita pa
  */
 async function recargarSiHaceFalta(avatar) {
   if (estaAislada()) return false;
+  await registrarYa(); // el registro normal espera a que la página esté libre; aquí hace falta ya, y es la misma promesa
   const esperando = esperarControlDelServiceWorker();
   if (!navigator.serviceWorker?.controller) avatar.decir(T.preparando, { estado: 'pensando' }); // solo se nota en la primera visita
   if (!(await esperando)) return false;

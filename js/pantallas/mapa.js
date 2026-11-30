@@ -6,8 +6,7 @@ import { rutaDeZona } from '../ui/rutas.js';
 import { ZONAS, unidadesDeZona, zonaPorId } from '../../data/unidades.js';
 import { estadoUnidades } from '../gamificacion/progreso.js';
 import { fechaLocal, rachaMostrada } from '../gamificacion/racha.js';
-import { cuantosParaRepasar } from '../gamificacion/repaso.js';
-import { catalogoEjercicios } from '../lecciones.js';
+import { catalogoLigero, cuantosParaRepasar } from '../gamificacion/repaso.js';
 import { MAX_ESTRELLAS } from '../gamificacion/estrellas.js';
 import { TEXTOS } from '../textos/interfaz.js';
 import { TEXTOS_PERFILES } from '../textos/adultos.js';
@@ -98,7 +97,7 @@ export async function mostrarMapa(app, zonaId = 'aventura') {
   const { shell, almacen, avatar } = app;
   const zona = zonaPorId(zonaId) ?? ZONAS[0];
   shell.pantalla('mapa', zona.id === 'aventura' ? 'mapa' : zona.id); // el menú marca la zona que se ve
-  const datos = await estadoUnidades(almacen);
+  const datos = estadoUnidades(almacen);
 
   let actualMarcada = false;
   const items = unidadesDeZona(zona.id).map((u) => {
@@ -112,11 +111,10 @@ export async function mostrarMapa(app, zonaId = 'aventura') {
   });
 
   const total = [...datos.values()].reduce((suma, d) => suma + d.suma, 0);
-  const catalogo = await catalogoEjercicios();
   const encabezado = cabecera({
     total,
     racha: rachaMostrada(almacen.perfil.racha, fechaLocal()),
-    repasos: cuantosParaRepasar(almacen.perfil, catalogo),
+    repasos: cuantosParaRepasar(almacen.perfil, catalogoLigero()),
     perfil: almacen.perfil,
   });
   const trazo = s('svg', { class: 'camino-trazo', 'aria-hidden': 'true', preserveAspectRatio: 'none' });

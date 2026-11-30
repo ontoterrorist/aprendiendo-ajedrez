@@ -33,7 +33,7 @@ export async function mostrarAdultos(app) {
   }
 
   async function panel(aviso = '') {
-    const datos = await estadoUnidades(app.almacen);
+    const datos = estadoUnidades(app.almacen);
     if (!vivo) return;
     const contenido = crearPanel(app, datos, { alCambiar: (frase) => panel(typeof frase === 'string' ? frase : '') });
     contenido.querySelector('.adultos-estado').textContent = aviso;

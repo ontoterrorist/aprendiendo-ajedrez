@@ -6,13 +6,18 @@ import { instalarPiezas } from './tablero/piezas.js';
 import { crearShell } from './ui/shell.js';
 import { mostrarMapa } from './pantallas/mapa.js';
 import { mostrarInicio } from './pantallas/inicio.js';
-import { mostrarLeccion, mostrarRepaso } from './pantallas/leccion.js';
-import { mostrarColeccion } from './pantallas/coleccion.js';
-import { mostrarPerfiles } from './pantallas/perfiles.js';
-import { mostrarAdultos } from './pantallas/adultos.js';
-import { mostrarPrimos } from './pantallas/primos.js';
 import { herramientaPorId } from './herramientas/registro.js';
 import { registrarServiceWorker } from './pwa.js';
+
+// Solo la portada y el mapa viajan con el arranque. Las demás pantallas (lección con su motor de ajedrez, primos, perfiles...)
+// se bajan al abrirlas: así la portada no espera módulos que nadie ha pedido.
+const diferida = (cargar, nombre) => async (...args) => (await cargar())[nombre](...args);
+const mostrarLeccion = diferida(() => import('./pantallas/leccion.js'), 'mostrarLeccion');
+const mostrarRepaso = diferida(() => import('./pantallas/leccion.js'), 'mostrarRepaso');
+const mostrarColeccion = diferida(() => import('./pantallas/coleccion.js'), 'mostrarColeccion');
+const mostrarPerfiles = diferida(() => import('./pantallas/perfiles.js'), 'mostrarPerfiles');
+const mostrarAdultos = diferida(() => import('./pantallas/adultos.js'), 'mostrarAdultos');
+const mostrarPrimos = diferida(() => import('./pantallas/primos.js'), 'mostrarPrimos');
 
 const almacen = new Almacen();
 const sonido = new Sonido(() => almacen.ajustes);
