@@ -5,6 +5,7 @@
 import { mkdir } from 'node:fs/promises';
 import { PosicionAjedrez } from '../js/reglas/posicion.js';
 import { abrir } from './navegador.mjs';
+import { irAEntrada } from './menu.mjs';
 
 const CAPTURAR = process.argv.includes('--capturas');
 const AISLADA = { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' };
@@ -89,7 +90,7 @@ async function recorrer(tam) {
     await pagina.goto(`${url}/#/`);
     await pagina.waitForSelector('.isla');
     ok(await pagina.evaluate(() => crossOriginIsolated), 'la página no está aislada (Stockfish no funcionaría)');
-    await clic(pagina, '.herramienta[data-herramienta="primos"]');
+    await irAEntrada(pagina, 'primos');
     await pagina.waitForSelector('.primo-tarjeta');
     ok((await pagina.locator('.primo-tarjeta').count()) === 13, 'la sala no muestra los 13 primos');
     ok((await pagina.locator('.primo-tarjeta.cerrada').count()) === 13, 'con un perfil nuevo todos deberían estar bloqueados');
@@ -106,7 +107,7 @@ async function recorrer(tam) {
     await pagina.waitForSelector('.isla');
     await pagina.waitForFunction(() => document.querySelector('.globo-texto')?.textContent.includes('quiere'), null, { timeout: 5000 })
       .catch(() => fallos.push(`${marca} el mapa no avisó de los primos nuevos`));
-    await clic(pagina, '.herramienta[data-herramienta="primos"]');
+    await irAEntrada(pagina, 'primos');
     await pagina.waitForSelector('.primos-celebracion[data-primo="pupi"]');
     await foto(pagina, tam, 'celebracion');
     ok((await botonesChicos(pagina)).length === 0, 'botones chicos en la celebración');

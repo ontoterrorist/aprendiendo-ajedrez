@@ -1,10 +1,11 @@
-// Arranque: crea los servicios (guardado, sonido, Capi) y cambia de pantalla según la dirección (#/ o #/leccion/u02).
+// Arranque: crea los servicios (guardado, sonido, Capi) y cambia de pantalla según la dirección (sin nada = portada, #/ = mapa, #/leccion/u02).
 import { Almacen } from './estado/almacen.js';
 import { Sonido } from './audio/sonido.js';
 import { Avatar } from './avatar/avatar.js';
 import { instalarPiezas } from './tablero/piezas.js';
 import { crearShell } from './ui/shell.js';
 import { mostrarMapa } from './pantallas/mapa.js';
+import { mostrarInicio } from './pantallas/inicio.js';
 import { mostrarLeccion, mostrarRepaso } from './pantallas/leccion.js';
 import { mostrarColeccion } from './pantallas/coleccion.js';
 import { mostrarPerfiles } from './pantallas/perfiles.js';
@@ -46,6 +47,7 @@ async function abrirHerramienta(id) {
 
 /** Abre la pantalla que pide la dirección. Si la lección no existe o no está lista, vuelve al mapa. */
 async function abrirPantalla() {
+  if (location.hash === '' || location.hash === '#/inicio') return mostrarInicio(app); // sin dirección = la portada; el mapa es #/
   if (location.hash === '#/coleccion') return mostrarColeccion(app);
   if (location.hash === '#/perfiles') return mostrarPerfiles(app);
   if (location.hash === '#/adultos') return mostrarAdultos(app);

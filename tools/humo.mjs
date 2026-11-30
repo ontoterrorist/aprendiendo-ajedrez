@@ -281,7 +281,7 @@ async function recorrer(tam) {
   const { pagina, url, consola, cerrar } = await abrir({ ancho: tam.ancho, alto: tam.alto, tactil: tam.tactil, quieto: !!tam.quieto });
   const c = new Humo(tam, pagina);
   try {
-    await pagina.goto(`${url}/`);
+    await pagina.goto(`${url}/#/`); // sin dirección abre la portada; el mapa es #/
     await pagina.waitForSelector('.isla.abierta');
     if (SOLO_PERFILES) {
       await sembrarAvance(pagina);

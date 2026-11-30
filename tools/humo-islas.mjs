@@ -6,6 +6,7 @@ import { UNIDADES } from '../data/unidades.js';
 import { preparar, ejerciciosDe } from '../js/lecciones.js';
 import { compilarLinea, ladoDe } from '../js/reglas/linea.js';
 import { abrir } from './navegador.mjs';
+import { irAEntrada } from './menu.mjs';
 
 const CAPTURAR = process.argv.includes('--capturas');
 const pedidas = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -93,7 +94,7 @@ async function herramientas(tam) {
   try {
     await pagina.goto(url + '/#/');
     for (const id of ['tablero', 'reloj', 'chuleta', 'lichess']) {
-      await pagina.locator(`.herramienta[data-herramienta="${id}"]`).click();
+      await irAEntrada(pagina, id);
       await pagina.waitForSelector('.herr, .reloj');
       if (id === 'tablero') {
         await jugarUci(pagina, 'e2e4');
@@ -111,7 +112,7 @@ async function herramientas(tam) {
         if (t.startsWith('5:00')) fallos.push(`${marca}: el reloj de las blancas no avanza (${t})`);
       }
     }
-    await pagina.locator('.herramienta[data-herramienta="mapa"]').click();
+    await irAEntrada(pagina, 'mapa');
     for (const zona of ['tacticas', 'aperturas', 'clasicas']) {
       await pagina.locator(`.zona-tab[data-zona="${zona}"]`).click();
       await pagina.waitForSelector(`.mapa[data-zona="${zona}"]`);

@@ -17,6 +17,7 @@ const ICONOS = {
   'flecha-izq': trazo('M15 4l-8 8 8 8'),
   'flecha-der': trazo('M9 4l8 8-8 8'),
   casa: relleno('M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z'),
+  menu: trazo('M4 6.5h16M4 12h16M4 17.5h16'),
   ajustes: trazo('M4 7h10M18 7h2M4 17h2M10 17h10') + `<circle cx="16" cy="7" r="2.6" ${attrs(R)}/><circle cx="8" cy="17" r="2.6" ${attrs(R)}/>`,
   pista: relleno('M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5z'),
   ojo: trazo('M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z') + `<circle cx="12" cy="12" r="3" fill="currentColor"/>`,
