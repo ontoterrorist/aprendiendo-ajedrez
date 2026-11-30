@@ -1,7 +1,7 @@
 /* Los primos de Pipo: la sala, la celebración, la descarga y la partida. Tema oscuro; cada primo trae su color en --acento-primo.
    Lo que está bloqueado se distingue por candado, silueta y texto, no solo por color. */
 .primos { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 4px 10px 20px; touch-action: pan-y; }
-.primos-titulo { margin: 0; text-align: center; font-size: clamp(1.3rem, 5vw, 1.8rem); font-weight: 900; color: var(--acento); }
+.primos-titulo { margin: 0; text-align: center; font-size: clamp(1.3rem, 5vw, 1.8rem); font-weight: 900; color: var(--tinta); text-shadow: var(--sombra-titulo); }
 
 /* ---------- la sala ---------- */
 .primos-sala { display: flex; flex-direction: column; gap: 10px; }

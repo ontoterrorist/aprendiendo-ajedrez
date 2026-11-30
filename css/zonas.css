@@ -1,5 +1,5 @@
 /* Pestañas de archipiélagos en el mapa: aventura, tácticas, aperturas y partidas clásicas. */
-.mapa-tope { position: sticky; top: 0; z-index: 3; padding-bottom: 8px; background: linear-gradient(to bottom, var(--fondo) 80%, transparent); }
+.mapa-tope { position: sticky; top: 0; z-index: 3; padding-bottom: 8px; background: url("../assets/fondo.svg") 0 0 / 260px, linear-gradient(180deg, var(--cielo) 0%, var(--fondo) 45%) fixed; } /* el mismo fondo que la pantalla, para que no se vea la costura */
 .mapa-tope .mapa-cabecera { position: static; padding-bottom: 8px; }
 .mapa-zonas { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 6px; }
 .mapa-zonas::-webkit-scrollbar { display: none; }

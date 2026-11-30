@@ -8,11 +8,11 @@
   flex: 1 0 auto; min-width: 62px; min-height: 52px; padding: 2px 10px; scroll-snap-align: start;
   display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
   border: 3px solid var(--tinta); border-radius: 18px; background: var(--papel);
-  box-shadow: var(--brillo), 0 4px 0 rgba(43, 38, 80, 0.2);
+  box-shadow: var(--brillo), var(--sombra);
   font-size: 0.8rem; font-weight: 800; line-height: 1.1;
   transition: transform 0.12s, box-shadow 0.12s;
 }
-.herramienta:active { transform: translateY(3px); box-shadow: var(--brillo), 0 1px 0 rgba(43, 38, 80, 0.2); }
+.herramienta:active { transform: translateY(3px); box-shadow: var(--brillo), 0 1px 0 rgba(0, 0, 0, 0.28); }
 /* Cada herramienta tiene su cuadrito de color (idea tomada del menu de ChessKid): se reconoce por color y por forma del icono. */
 .herramienta { --chip: var(--oro); }
 .herramienta[data-herramienta="primos"] { --chip: #ff8fb1; }
@@ -39,12 +39,13 @@
 
 /* ---------- pantalla de una herramienta ---------- */
 .herr { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 4px 10px 20px; display: flex; flex-direction: column; gap: 10px; }
-.herr-titulo { margin: 0; font-size: 1.35rem; font-weight: 900; color: var(--naranja-osc); text-align: center; }
+.herr-titulo { margin: 0; font-size: 1.35rem; font-weight: 900; color: var(--tinta); text-shadow: var(--sombra-titulo); text-align: center; }
 .herr-tablero { flex: 1; min-height: 0; }
 /* apaisado: el tablero ocupa toda la altura a la izquierda y los controles se apilan a la derecha */
 @media (min-aspect-ratio: 11/10) {
-  .herr-con-tablero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: min-content; align-content: start; column-gap: 12px; row-gap: 8px; }
-  .herr-con-tablero > .herr-tablero { grid-column: 1; grid-row: 1 / span 4; height: 100%; }
+  /* los controles ocupan filas de su alto y la ultima (1fr) se lleva lo que sobra: el tablero abarca todas y crece con la pantalla */
+  .herr-con-tablero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(8, min-content) minmax(0, 1fr); align-content: start; column-gap: 12px; row-gap: 8px; }
+  .herr-con-tablero > .herr-tablero { grid-column: 1; grid-row: 1 / -1; height: 100%; }
   .herr-con-tablero > :not(.herr-tablero) { grid-column: 2; }
 }
 .herr-barra { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -54,14 +55,14 @@
 .herr-cargar[hidden] { display: none; }
 .herr-cargar textarea { width: 100%; min-height: 96px; padding: 8px 10px; border: 3px solid var(--tinta); border-radius: 14px; font: inherit; font-size: 0.95rem; font-family: ui-monospace, Consolas, monospace; resize: vertical; background: var(--papel-2); color: var(--tinta); }
 .herr-tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; align-items: start; }
-.herr-tarjetas h3 { margin: 0 0 6px; font-size: 1.15rem; color: var(--naranja-osc); }
+.herr-tarjetas h3 { margin: 0 0 6px; font-size: 1.15rem; color: var(--acento); }
 .herr-tarjetas p, .herr-tarjetas li { margin: 0 0 4px; font-size: 1rem; line-height: 1.35; }
 .herr-tarjetas ul, .herr-tarjetas ol { margin: 0; padding-left: 1.2em; }
 .herr-tarjetas table { width: 100%; border-collapse: collapse; font-size: 1rem; }
 .herr-tarjetas th, .herr-tarjetas td { padding: 3px 6px; text-align: left; border-bottom: 2px solid var(--papel-2); }
 .herr-tarjetas th { color: var(--tinta-suave); font-size: 0.9rem; }
 .herr-enlace { display: flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--tinta); }
-.herr-enlace b { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; color: var(--azul-osc); }
+.herr-enlace b { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; }
 .herr-enlace span { font-weight: 700; font-size: 0.95rem; color: var(--tinta-suave); }
 .herr-enlace:focus-visible { outline-offset: 4px; }
 
