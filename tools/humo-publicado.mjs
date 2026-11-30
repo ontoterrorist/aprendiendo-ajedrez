@@ -15,6 +15,8 @@ pagina.on('response', (r) => { if (r.status() >= 400) problemas.push(`${r.status
 
 try {
   await pagina.goto(url);
+  await pagina.waitForSelector('.inicio', { timeout: 15000 }); // sin dirección abre la portada
+  await pagina.goto(new URL('#/', url).href); // el mapa es #/
   await pagina.waitForSelector('.isla.abierta', { timeout: 15000 });
   await pagina.waitForFunction(() => navigator.serviceWorker.controller || navigator.serviceWorker.ready.then(() => true), null, { timeout: 15000 });
   await pagina.evaluate(() => navigator.serviceWorker.ready);
