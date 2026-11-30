@@ -1,0 +1,89 @@
+/* Menú principal, en la barra verde de arriba (la idea viene del menú de ChessKid; el dibujo es propio).
+   Pantallas anchas (900 px o más): botones sueltos y tres grupos que se despliegan en una lista flotante.
+   Pantallas angostas: un botón de menú abre un cajón debajo de la barra, con los grupos ya abiertos en dos columnas. */
+
+.menu { display: flex; align-items: center; gap: 4px; margin-left: 8px; }
+.menu-grupo { position: relative; }
+.menu li { list-style: none; }
+
+/* botones de la barra: texto blanco sobre el verde hondo; el activo se subraya (forma, no solo color) */
+.menu-disparador, .menu-suelto {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px;
+  border: 0; border-radius: 14px; background: transparent; color: var(--tinta); font-size: 1.05rem; font-weight: 800; white-space: nowrap;
+}
+.menu-disparador::after { /* la flechita de "se despliega" */
+  content: ""; width: 8px; height: 8px; margin-top: -3px; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(45deg); transition: transform 0.12s;
+}
+.menu-disparador[aria-expanded="true"]::after { margin-top: 3px; transform: rotate(-135deg); }
+.menu-disparador:hover, .menu-suelto:hover, .menu-disparador[aria-expanded="true"] { background: rgba(255, 255, 255, 0.14); }
+.menu-disparador[data-actual="true"], .menu-suelto[aria-current="page"] { box-shadow: inset 0 -5px 0 var(--acento); }
+/* "Jugar" es el botón naranja de la barra: la acción principal, como el naranja de ChessKid */
+.menu-disparador[data-destacado="true"] { background: var(--acento); color: var(--sobre-color); box-shadow: var(--brillo), 0 4px 0 var(--acento-osc); }
+.menu-disparador[data-destacado="true"]:hover, .menu-disparador[data-destacado="true"][aria-expanded="true"] { background: #ffbb6e; }
+.menu-suelto > svg { display: none; } /* "Inicio" es solo texto en la barra */
+
+/* lista de cada grupo */
+.menu-lista { display: none; margin: 0; padding: 8px; }
+.menu-grupo[data-abierto="true"] .menu-lista { display: grid; gap: 4px; }
+
+/* cada entrada: cuadrito de color con su icono + nombre. Se reconoce por color y por forma del icono. */
+.herramienta {
+  --chip: var(--oro); display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 4px 10px;
+  border: 0; border-radius: 14px; background: transparent; color: var(--tinta); font-size: 1.05rem; font-weight: 800; text-align: left;
+}
+.herramienta > svg { box-sizing: content-box; padding: 4px; border-radius: 10px; background: var(--chip); color: var(--sobre-color); }
+.herramienta[data-herramienta="primos"] { --chip: #ff8fb1; }
+.herramienta[data-herramienta="tablero"] { --chip: #7aa8ff; }
+.herramienta[data-herramienta="reloj"] { --chip: #46d3a2; }
+.herramienta[data-herramienta="chuleta"] { --chip: #c39bff; }
+.herramienta[data-herramienta="lichess"] { --chip: #ffa94d; }
+.herramienta[data-herramienta="tacticas"] { --chip: #ff9f43; }
+.herramienta[data-herramienta="aperturas"] { --chip: #6a9bff; }
+.herramienta[data-herramienta="clasicas"] { --chip: #62d6e0; }
+.herramienta:hover { background: var(--papel-2); }
+/* la abierta se rellena con su color y el cuadrito se invierte, así no depende solo del tono */
+.herramienta[aria-current="page"] { background: var(--chip); color: var(--sobre-color); }
+.herramienta[aria-current="page"] > svg { background: var(--sobre-color); color: var(--chip); }
+.menu-suelto.herramienta { width: auto; min-height: 48px; padding: 0 14px; gap: 0; background: transparent; color: var(--tinta); }
+.menu-suelto.herramienta[aria-current="page"] { background: transparent; color: var(--tinta); }
+
+.menu-hamburguesa { display: none; flex: none; }
+
+/* ---------- pantallas anchas: la lista flota debajo de su botón ---------- */
+@media (min-width: 900px) {
+  .menu-lista {
+    position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; min-width: 240px;
+    background: var(--papel); border: 3px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra);
+  }
+  .barra-titulo { flex: 0 0 auto; text-align: left; }
+  .puntos { justify-content: flex-end; }
+}
+
+/* ---------- pantallas angostas: botón de menú y cajón ---------- */
+@media (max-width: 899px) {
+  .menu-hamburguesa { display: inline-grid; }
+  /* en una lección no hay sitio: se sale por el botón de inicio o por "Al mapa" */
+  .app[data-pantalla="leccion"] .menu-hamburguesa { display: none; }
+  .menu {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 40; margin: 0; padding: 10px 12px 14px;
+    flex-direction: column; align-items: stretch; gap: 6px; max-height: calc(100dvh - 72px); overflow-y: auto;
+    background: var(--barra); border-top: 3px solid rgba(255, 255, 255, 0.14); box-shadow: 0 8px 0 rgba(0, 0, 0, 0.28);
+  }
+  .menu[data-cajon="true"] { display: flex; }
+  .menu-suelto { width: 100%; justify-content: flex-start; }
+  /* en el cajón los grupos son títulos planos: ya están abiertos. Se repiten los estados para ganarle en especificidad a las reglas del escritorio. */
+  .menu-disparador, .menu-disparador:hover, .menu-disparador[aria-expanded="true"], .menu-disparador[data-actual="true"],
+  .menu-disparador[data-destacado="true"], .menu-disparador[data-destacado="true"]:hover, .menu-disparador[data-destacado="true"][aria-expanded="true"] {
+    width: 100%; min-height: 40px; padding: 0 4px; justify-content: flex-start; background: transparent; box-shadow: none;
+    color: var(--tinta-suave); font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; pointer-events: none;
+  }
+  .menu-disparador::after { display: none; }
+  .menu-disparador[data-destacado="true"], .menu-disparador[data-destacado="true"][aria-expanded="true"] { color: var(--acento); }
+  .menu-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 0 8px; }
+  .menu-grupo[data-abierto="true"] .menu-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .herramienta { font-size: 1rem; background: var(--papel); }
+  .barra-titulo { text-align: center; }
+}
+@media (max-width: 899px) and (min-aspect-ratio: 11/10) and (max-height: 480px) {
+  .menu { max-height: calc(100dvh - 56px); }
+}

@@ -21,6 +21,7 @@
   --sobre-color: #1b2f14;
   --papel: #2b5322;
   --papel-2: #35672a;
+  --barra: #1d4517; /* la barra de arriba: más honda que el fondo, para que se distinga y el texto blanco lea de sobra */
   --hueco: #1f3f19;
   --borde: #a6dc8a;
   /* lo que está cerrado o apagado, y las estrellas y puntitos vacíos: verdes grisáceos, nunca un color vivo */
@@ -54,6 +55,7 @@
 html, body {
   height: 100%;
   margin: 0;
+  overflow-x: clip; /* la barra de arriba sangra a los lados con un ::before más ancho que la pantalla */
   /* pradera que baja del verde hondo al verde de fondo, con casillas claras y chispitas muy tenues (assets/fondo.svg, propio) */
   background: url("../assets/fondo.svg") 0 0 / 260px, linear-gradient(180deg, var(--cielo) 0%, var(--fondo) 45%) no-repeat fixed;
   background-color: var(--fondo);

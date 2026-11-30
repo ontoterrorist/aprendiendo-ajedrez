@@ -2,6 +2,7 @@
 // las zonas libres (tácticas, aperturas, clásicas) están abiertas. Una pestaña por zona.
 import { h, s } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
+import { rutaDeZona } from '../ui/rutas.js';
 import { ZONAS, unidadesDeZona, zonaPorId } from '../../data/unidades.js';
 import { estadoUnidades } from '../gamificacion/progreso.js';
 import { fechaLocal, rachaMostrada } from '../gamificacion/racha.js';
@@ -39,9 +40,6 @@ function nodo(u, { estado, nota }, esActual, alElegir) {
 }
 
 const irA = (ruta) => () => { location.hash = ruta; };
-
-/** Dirección del mapa de una zona (la aventura es la raíz). */
-export const rutaDeZona = (id) => (id === 'aventura' ? '#/' : `#/mapa/${id}`);
 
 /** Pestañas de archipiélagos, con cuántas islas ya tienen estrellas. */
 function pestanas(zonaActual, datos) {
@@ -99,7 +97,7 @@ function centrarEn(mapa, isla) {
 export async function mostrarMapa(app, zonaId = 'aventura') {
   const { shell, almacen, avatar } = app;
   const zona = zonaPorId(zonaId) ?? ZONAS[0];
-  shell.pantalla('mapa');
+  shell.pantalla('mapa', zona.id === 'aventura' ? 'mapa' : zona.id); // el menú marca la zona que se ve
   const datos = await estadoUnidades(almacen);
 
   let actualMarcada = false;

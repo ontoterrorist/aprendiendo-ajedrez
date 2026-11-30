@@ -5,14 +5,15 @@
 .mapa-zonas::-webkit-scrollbar { display: none; }
 .zona-tab {
   flex: 1 0 auto; min-height: 48px; padding: 2px 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  border: 3px solid var(--tinta); border-radius: 24px; background: var(--papel); box-shadow: var(--brillo), 0 4px 0 rgba(43, 38, 80, 0.2);
+  border: 3px solid var(--tinta); border-radius: 24px; background: var(--papel); box-shadow: var(--brillo), var(--sombra);
   font-size: 1rem; font-weight: 800; white-space: nowrap;
 }
 /* Cada zona tiene su tono (los mismos de las islas), como los cuatro pilares de color de ChessKid. La inactiva lo muestra en el borde de abajo; la activa se rellena. */
 .zona-tab { --zona: var(--acento); box-shadow: var(--brillo), 0 4px 0 var(--zona); }
-.zona-tab[data-zona="tacticas"] { --zona: #ff9f43; }
-.zona-tab[data-zona="aperturas"] { --zona: #6a9bff; }
-.zona-tab[data-zona="clasicas"] { --zona: #62d6e0; }
+/* el tono de cada zona: lo comparten las pestañas del mapa y los mosaicos de la portada (css/inicio.css) */
+[data-zona="tacticas"] { --zona: #ff9f43; }
+[data-zona="aperturas"] { --zona: #6a9bff; }
+[data-zona="clasicas"] { --zona: #62d6e0; }
 .zona-tab[aria-selected="true"] { background: var(--zona); border-color: var(--zona); color: var(--sobre-color); box-shadow: var(--brillo), 0 4px 0 rgba(0, 0, 0, 0.5); }
 .zona-cuenta { font-size: 0.8rem; font-weight: 800; color: var(--tinta-suave); }
 .zona-tab[aria-selected="true"] .zona-cuenta { color: var(--sobre-color); }

@@ -12,7 +12,7 @@ import { estadoUnidades } from '../gamificacion/progreso.js';
 import { medallasNuevas } from '../gamificacion/medallas.js';
 import { accesorioDeUnidad } from '../gamificacion/coleccion.js';
 import { ejerciciosParaRepasar, leccionDeRepaso } from '../gamificacion/repaso.js';
-import { rutaDeZona } from './mapa.js';
+import { rutaDeZona } from '../ui/rutas.js';
 import { TEXTOS } from '../textos/interfaz.js';
 
 const AVISO_DE = { cerrada: TEXTOS.unidadCerrada };

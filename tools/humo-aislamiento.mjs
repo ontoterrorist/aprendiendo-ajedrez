@@ -2,6 +2,7 @@
 // pagina. Comprueba que, al abrir los Primos, la pagina termina aislada (Stockfish la necesita) y que el primo juega y comenta.
 // Uso: node tools/humo-aislamiento.mjs
 import { abrir } from './navegador.mjs';
+import { irAEntrada } from './menu.mjs';
 
 const { pagina, url, consola, cerrar } = await abrir({ ancho: 390, alto: 800, prefijo: '/repo' });
 const fallos = [];
@@ -15,7 +16,7 @@ try {
     const { Almacen } = await import('./js/estado/almacen.js');
     new Almacen(localStorage).marcarUnidadCompleta('u10');
   });
-  await pagina.locator('.herramienta[data-herramienta="primos"]').click({ force: true });
+  await irAEntrada(pagina, 'primos');
   await pagina.waitForFunction(() => crossOriginIsolated, null, { timeout: 15000 }).catch(() => {});
   await pagina.waitForSelector('.primos-celebracion, .primo-tarjeta', { timeout: 15000 });
   const aislada = await pagina.evaluate(() => crossOriginIsolated);

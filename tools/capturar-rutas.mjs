@@ -4,6 +4,7 @@ import { abrir } from './navegador.mjs';
 
 const prefijo = process.argv[2] ?? 'rutas';
 const RUTAS = {
+  inicio: '#/inicio',
   mapa: '#/',
   tacticas: '#/mapa/tacticas',
   aperturas: '#/mapa/aperturas',
@@ -17,7 +18,7 @@ const RUTAS = {
   leccion: '#/leccion/u01',
   tactica: '#/leccion/t01',
 };
-const pedidas = process.argv.find((a) => a.startsWith('--rutas='))?.split('=')[1].split(',') ?? Object.keys(RUTAS);
+const pedidas = process.argv.find((a) => a.startsWith('--rutas='))?.split('=')[1].split(',') ?? [...Object.keys(RUTAS), 'menu'];
 const TAMANOS = [{ id: 'movil', ancho: 390, alto: 844, tactil: true }, { id: 'escritorio', ancho: 1280, alto: 800, tactil: false }];
 
 for (const t of TAMANOS) {
@@ -29,7 +30,7 @@ for (const t of TAMANOS) {
     const a = new Almacen(localStorage);
     for (const u of ['u01', 'u02', 'u03', 'u10']) a.marcarUnidadCompleta(u);
   });
-  for (const nombre of pedidas) {
+  for (const nombre of pedidas.filter((n) => n in RUTAS)) {
     await pagina.goto(`${url}/${RUTAS[nombre]}`);
     await pagina.reload();
     await pagina.waitForTimeout(nombre === 'primos' ? 2500 : 1000);
@@ -39,6 +40,14 @@ for (const t of TAMANOS) {
     }
     await pagina.screenshot({ path: `capturas/${prefijo}-${nombre}-${t.id}.png` });
   }
+  if (pedidas.includes('menu')) { // el menu abierto: desplegable en escritorio, cajon en celular
+    await pagina.goto(`${url}/#/`);
+    await pagina.reload();
+    await pagina.waitForTimeout(800);
+    await pagina.locator(t.tactil ? '.menu-hamburguesa' : '.menu-disparador[data-grupo="jugar"]').click();
+    await pagina.waitForTimeout(300);
+    await pagina.screenshot({ path: `capturas/${prefijo}-menu-${t.id}.png` });
+  }
   await cerrar();
 }
-console.log(`listo: ${pedidas.length} pantallas x ${TAMANOS.length} tamanos`);
+console.log(`listo: ${pedidas.length} capturas x ${TAMANOS.length} tamanos`);

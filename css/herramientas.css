@@ -1,39 +1,4 @@
-/* Barra horizontal de herramientas (arriba) y las pantallas de cada herramienta. */
-.herramientas {
-  grid-area: herr; display: flex; gap: 6px; padding: 6px 10px 2px; overflow-x: auto; scrollbar-width: none;
-  scroll-snap-type: x proximity; overscroll-behavior-x: contain;
-}
-.herramientas::-webkit-scrollbar { display: none; }
-.herramienta {
-  flex: 1 0 auto; min-width: 62px; min-height: 52px; padding: 2px 10px; scroll-snap-align: start;
-  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
-  border: 3px solid var(--tinta); border-radius: 18px; background: var(--papel);
-  box-shadow: var(--brillo), var(--sombra);
-  font-size: 0.8rem; font-weight: 800; line-height: 1.1;
-  transition: transform 0.12s, box-shadow 0.12s;
-}
-.herramienta:active { transform: translateY(3px); box-shadow: var(--brillo), 0 1px 0 rgba(0, 0, 0, 0.28); }
-/* Cada herramienta tiene su cuadrito de color (idea tomada del menu de ChessKid): se reconoce por color y por forma del icono. */
-.herramienta { --chip: var(--oro); }
-.herramienta[data-herramienta="primos"] { --chip: #ff8fb1; }
-.herramienta[data-herramienta="tablero"] { --chip: #7aa8ff; }
-.herramienta[data-herramienta="reloj"] { --chip: #46d3a2; }
-.herramienta[data-herramienta="chuleta"] { --chip: #c39bff; }
-.herramienta[data-herramienta="lichess"] { --chip: #ffa94d; }
-.herramienta > svg { box-sizing: content-box; padding: 3px; border-radius: 10px; background: var(--chip); color: var(--sobre-color); }
-/* la abierta se rellena con su color y el cuadrito se invierte, asi no depende solo del tono */
-.herramienta[aria-current="page"] { background: var(--chip); color: var(--sobre-color); border-color: var(--chip); box-shadow: var(--brillo), 0 4px 0 rgba(0, 0, 0, 0.5); }
-.herramienta[aria-current="page"] > svg { background: var(--sobre-color); color: var(--chip); }
-@media (min-width: 700px) {
-  .herramienta { flex-direction: row; gap: 8px; font-size: 1rem; padding: 2px 18px; flex: 0 0 auto; }
-}
-/* En una lección el tablero necesita el sitio: en pantallas bajas la barra se esconde y se vuelve con el botón del mapa. */
-@media (max-height: 700px) { .app[data-pantalla="leccion"] .herramientas { display: none; } }
-@media (min-aspect-ratio: 11/10) and (max-height: 480px) {
-  .herramientas { padding-top: 2px; }
-  .herramienta { min-height: 48px; flex-direction: row; gap: 6px; }
-}
-
+/* Las pantallas de cada herramienta (tablero libre, reloj, chuleta). El menu de arriba esta en css/menu.css. */
 /* una etiqueta corta (FEN, PGN) se ve siempre, aunque la pantalla sea angosta */
 .boton-accion.boton-con-etiqueta .boton-texto { display: inline !important; }
 
