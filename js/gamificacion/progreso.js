@@ -2,11 +2,11 @@
 // Lo usan el mapa (para pintar) y la lección (para no dejar entrar por la dirección a una isla cerrada).
 // Cada zona se abre por separado: en la aventura cada isla pide una estrella en la anterior; las zonas "libres" están abiertas.
 import { UNIDADES, ZONAS } from '../../data/unidades.js';
-import { cargarLeccion, idsDeEjercicios } from '../lecciones.js';
+import { INDICE } from '../../data/indice.js';
 import { calificacionUnidad, unidadAbierta } from './estrellas.js';
 
 /** @returns {Promise<Map<string, {suma:number, total:number, nota:number, estado:string}>>} */
-export async function estadoUnidades(almacen) {
+export function estadoUnidades(almacen) {
   const out = new Map();
   for (const zona of ZONAS) {
     const abiertaDeSobra = almacen.ajustes.profesor || zona.libre;
@@ -15,7 +15,7 @@ export async function estadoUnidades(almacen) {
       let suma = 0;
       let total = 0;
       if (u.disponible) {
-        const ids = idsDeEjercicios(await cargarLeccion(u.id));
+        const ids = INDICE[u.id].estrellas; // del índice: no hace falta bajar la lección entera para contar
         suma = almacen.estrellasDeLista(ids);
         total = ids.length;
       }

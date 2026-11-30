@@ -1,5 +1,5 @@
 {
-  "version": "a74b8a92fc89",
+  "version": "ee4217de114c",
   "archivos": [
     "assets/accesorios/antifaz-cabeza.png",
     "assets/accesorios/antorcha-delante.png",
@@ -106,6 +106,7 @@
     "css/tesoros.css",
     "css/zonas.css",
     "data/apilados.js",
+    "data/indice.js",
     "data/lecciones/a01.js",
     "data/lecciones/a02.js",
     "data/lecciones/a03.js",

@@ -62,9 +62,10 @@ class Humo {
   async comprobarTactil(donde) {
     const chicos = await this.pagina.evaluate(() => [...document.querySelectorAll('button')]
       .filter((b) => b.offsetParent !== null && !b.closest('.sale-izq, .sale-der'))
-      .map((b) => ({ r: b.getBoundingClientRect(), n: b.getAttribute('aria-label') || b.textContent.trim() }))
-      .filter(({ r }) => r.width > 0 && Math.min(r.width, r.height) < 47.5)
-      .map(({ r, n }) => `${n} (${Math.round(r.width)}x${Math.round(r.height)})`));
+      // Tamaño de diseño (offsetWidth/Height): no cambia con transform, así que un globo que aún aparece con scale(0.82) no da falsos avisos.
+      .map((b) => ({ ancho: b.offsetWidth, alto: b.offsetHeight, n: b.getAttribute('aria-label') || b.textContent.trim() }))
+      .filter(({ ancho, alto }) => ancho > 0 && Math.min(ancho, alto) < 48)
+      .map(({ ancho, alto, n }) => `${n} (${ancho}x${alto})`));
     this.verificar(!chicos.length, `botones menores de 48 px en ${donde}: ${chicos.join(', ')}`);
     const montados = await this.pagina.evaluate(() => {
       const caja = (e) => e.getBoundingClientRect();

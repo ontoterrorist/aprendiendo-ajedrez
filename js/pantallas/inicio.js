@@ -43,7 +43,7 @@ function mosaico(z, datos) {
 
 export async function mostrarInicio({ shell, almacen }) {
   shell.pantalla('inicio', 'inicio');
-  const datos = await estadoUnidades(almacen);
+  const datos = estadoUnidades(almacen);
   const { desbloqueados } = await progresoDePrimos(almacen, datos);
 
   const el = h('div', { class: 'inicio' },

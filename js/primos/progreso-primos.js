@@ -15,7 +15,7 @@ export function notasDeTacticas(datosUnidades) {
  * @returns {Promise<{estado:object, desbloqueados:string[], sinAvisar:string[]}>}
  */
 export async function progresoDePrimos(almacen, datosUnidades) {
-  const datos = datosUnidades ?? await estadoUnidades(almacen);
+  const datos = datosUnidades ?? estadoUnidades(almacen);
   const estado = estadoDeDesbloqueo(almacen.perfil, { profesor: almacen.ajustes.profesor, notasTacticas: notasDeTacticas(datos) });
   return {
     estado,

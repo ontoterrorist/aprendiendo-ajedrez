@@ -1,7 +1,15 @@
 // Repaso con Capi: los ejercicios que no salieron con 3 estrellas vuelven más tarde, de unidades ya terminadas.
 // Lógica pura. `catalogo` es la lista de ejercicios de todas las lecciones disponibles: [{ ej, unidad }].
 
+import { INDICE } from '../../data/indice.js';
+
 export const MAX_REPASO = 5; // una sesión corta: de 5 a 8 minutos
+
+/**
+ * El mismo catálogo, pero solo con ids y sin bajar ninguna lección: alcanza para contar cuántos ejercicios hay por repasar.
+ * Para medallas o para armar el repaso hacen falta los ejercicios completos: catalogoEjercicios() de lecciones.js.
+ */
+export const catalogoLigero = () => Object.entries(INDICE).flatMap(([unidad, { ejercicios }]) => ejercicios.map((id) => ({ ej: { id }, unidad })));
 
 /** Ejercicios resueltos con menos de 3 estrellas, de unidades ya terminadas, en el orden del catálogo. */
 function pendientes(perfil, catalogo) {

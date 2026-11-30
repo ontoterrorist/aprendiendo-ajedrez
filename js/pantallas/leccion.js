@@ -34,7 +34,7 @@ const META_REPASO = { id: 'repaso', numero: 0, titulo: 'Repaso con Capi', icono:
  * En ese caso deja en app.aviso lo que Capi dirá en el mapa (así escribir la dirección a mano no salta el candado).
  */
 export async function mostrarLeccion(app, id) {
-  const estado = (await estadoUnidades(app.almacen)).get(id)?.estado;
+  const estado = estadoUnidades(app.almacen).get(id)?.estado;
   if (estado !== 'abierta') {
     app.aviso = AVISO_DE[estado] ?? TEXTOS.unidadProximamente;
     return null;
