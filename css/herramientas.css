@@ -13,7 +13,17 @@
   transition: transform 0.12s, box-shadow 0.12s;
 }
 .herramienta:active { transform: translateY(3px); box-shadow: var(--brillo), 0 1px 0 rgba(43, 38, 80, 0.2); }
-.herramienta[aria-current="page"] { background: var(--oro); border-color: var(--oro-osc); box-shadow: var(--brillo), 0 4px 0 var(--oro-osc); }
+/* Cada herramienta tiene su cuadrito de color (idea tomada del menu de ChessKid): se reconoce por color y por forma del icono. */
+.herramienta { --chip: var(--oro); }
+.herramienta[data-herramienta="primos"] { --chip: #ff8fb1; }
+.herramienta[data-herramienta="tablero"] { --chip: #7aa8ff; }
+.herramienta[data-herramienta="reloj"] { --chip: #46d3a2; }
+.herramienta[data-herramienta="chuleta"] { --chip: #c39bff; }
+.herramienta[data-herramienta="lichess"] { --chip: #ffa94d; }
+.herramienta > svg { box-sizing: content-box; padding: 3px; border-radius: 10px; background: var(--chip); color: var(--sobre-color); }
+/* la abierta se rellena con su color y el cuadrito se invierte, asi no depende solo del tono */
+.herramienta[aria-current="page"] { background: var(--chip); color: var(--sobre-color); border-color: var(--chip); box-shadow: var(--brillo), 0 4px 0 rgba(0, 0, 0, 0.5); }
+.herramienta[aria-current="page"] > svg { background: var(--sobre-color); color: var(--chip); }
 @media (min-width: 700px) {
   .herramienta { flex-direction: row; gap: 8px; font-size: 1rem; padding: 2px 18px; flex: 0 0 auto; }
 }
