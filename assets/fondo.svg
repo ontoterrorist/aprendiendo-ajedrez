@@ -1,14 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260">
-  <!-- Baldosa del fondo: unas casillas claras de tablero y chispitas muy tenues sobre la pradera. Dibujo propio, sin recursos externos. -->
-  <g fill="#ffffff" opacity="0.07">
-    <rect x="24" y="150" width="26" height="26"/>
-    <rect x="76" y="150" width="26" height="26"/>
-    <rect x="50" y="176" width="26" height="26"/>
-    <rect x="102" y="176" width="26" height="26"/>
-    <rect x="170" y="30" width="22" height="22"/>
-    <rect x="214" y="30" width="22" height="22"/>
-    <rect x="192" y="52" width="22" height="22"/>
-  </g>
+  <!-- Baldosa del fondo: chispitas muy tenues sobre la pradera. Dibujo propio, sin recursos externos. -->
   <g opacity="0.55">
     <circle cx="150" cy="186" r="2.2" fill="#fff1b8"/>
     <circle cx="228" cy="104" r="1.8" fill="#ffffff"/>
