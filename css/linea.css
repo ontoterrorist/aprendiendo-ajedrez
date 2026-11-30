@@ -2,8 +2,9 @@
 .linea { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
 .linea > .caja-tablero { flex: 1; }
 .linea-cabecera { flex: none !important; margin: 0; text-align: center; font-size: 1rem; font-weight: 800; color: var(--tinta-suave); }
+/* La notación tiene siempre la misma altura (si hay más jugadas, se desplaza): así no empuja ni encoge al tablero cuando crece. */
 .linea-notacion {
-  flex: none !important; margin: 0; padding: 4px 12px; min-height: 2.1em; max-height: 4.4em; overflow-y: auto;
+  flex: none !important; margin: 0; padding: 4px 12px; box-sizing: border-box; height: 3.4em; overflow-y: auto;
   background: var(--papel); border: 3px solid var(--tinta); border-radius: 16px;
   font-size: 1.05rem; font-weight: 800; line-height: 1.35; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
 }
@@ -15,7 +16,23 @@
 @media (max-width: 520px) {
   .linea-barra .boton-texto { display: none; }
 }
+/* Pantalla vertical (celular): el tablero mide siempre lo mismo, todo el ancho disponible, diga lo que diga Capi. Antes tomaba lo que
+   sobraba de alto, y variaba con cada texto. Si el resto no cabe debajo, la línea se desplaza (el tablero no se toca). */
+@media (max-aspect-ratio: 11/10) {
+  .linea { overflow-y: auto; overscroll-behavior: contain; justify-content: flex-start; }
+  .linea > .caja-tablero { flex: none; container-type: normal; padding: 2px 0 4px; }
+  .linea .tablero { width: min(100%, 600px); }
+}
+/* Celular apaisado: el tablero ocupa todo el alto y la notación y los botones se van a su lado (antes quedaba chico, de unos 200 px).
+   El ancho de la columna del tablero sale del cuadro de la escena: su alto, o lo que deje libre una columna de unos 150 px para lo demás (los botones se apilan en dos filas). */
 @media (min-aspect-ratio: 11/10) and (max-height: 480px) {
+  .escena { container-type: size; }
   .linea-cabecera { display: none; }
-  .linea-notacion { max-height: 2.9em; font-size: 0.95rem; }
+  .linea {
+    display: grid; grid-template-columns: min(100cqh - 14px, 100cqw - 180px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 10px; row-gap: 6px;
+  }
+  .linea > .caja-tablero { grid-column: 1; grid-row: 1 / -1; }
+  .linea-notacion { grid-column: 2; grid-row: 1; height: auto; font-size: 0.95rem; }
+  .linea-barra { grid-column: 2; grid-row: 2; flex-wrap: wrap; }
 }

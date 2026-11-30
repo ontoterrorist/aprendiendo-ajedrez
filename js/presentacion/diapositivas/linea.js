@@ -172,16 +172,16 @@ export function crearLinea(slide, ctx) {
   function pintarBarra() {
     const previa = ctx.almacen.estrellasDe(slide.id);
     if (modo === 'jugar') {
-      barra.replaceChildren(
+      barra.replaceChildren(...[
         boton(T.pista, 'pista', () => sesion.pedirPista(), { habilitado: enCurso() && !sesion.ocupado }),
         boton(T.muestrame, 'muestrame', () => sesion.mostrar(), { habilitado: enCurso() && !sesion.ocupado }),
         terminada ? estrellas(terminada.estrellas) : null,
-        boton(T.volverAVer, 'salir', salirDeMemoria));
+        boton(T.volverAVer, 'salir', salirDeMemoria)].filter(Boolean)); // replaceChildren escribiria "null" como texto
     } else {
-      barra.replaceChildren(
+      barra.replaceChildren(...[
         boton(T.deMemoria, 'memoria', empezarMemoria, { principal: true }),
         boton(T.voltear, 'voltear', voltear),
-        previa ? estrellas(previa) : null);
+        previa ? estrellas(previa) : null].filter(Boolean));
     }
   }
 
