@@ -1,6 +1,6 @@
 // Apertura 1: La Italiana (Giuoco Piano) con blancas. 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.cxd4 Bb4+ 7.Bd2 ...
 // Todas las líneas (principal y variantes) se comprobaron con el explorador de Lichess (partidas de maestros, lichess.ovh/masters).
-// Las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'a01',

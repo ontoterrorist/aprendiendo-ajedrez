@@ -1,7 +1,7 @@
 // Apertura 4: Negras con 1…e5 (II). Las otras jugadas que pueden probar las blancas después de 1.e4 e5:
 // el Gambito de Rey (2.f4), la Apertura Vienesa (2.Nc3), el Alfil del rey (2.Bc4), el Centro y el Gambito Danés (2.d4)
 // y los Cuatro caballos (3.Nc3). Las líneas se comprobaron con el explorador de maestros de Lichess
-// (https://explorer.lichess.ovh/masters). Las explicaciones son de Pipo (originales, CC BY 4.0).
+// (https://explorer.lichess.ovh/masters). Las explicaciones son de Capi (originales, CC BY 4.0).
 // El niño lleva las negras (lado 'b'): repite sus jugadas y el rival (las blancas) contesta solo.
 
 // Trampa de la Vienesa (1.e4 e5 2.Nc3 Nf6 3.f4 d5 4.fxe5 Nxe4 5.d3 Qh4+ 6.g3), con los colores volteados para que el niño

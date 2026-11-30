@@ -1,7 +1,7 @@
-// Diálogos de Pipín (perfeccionista y arquitecto; juega posicional)
+// Diálogos de Vasqui (perfeccionista y arquitecto; juega posicional)
 export const DIALOGOS = {
   saludo: [
-    'Hola, soy Pipín, primo de Pipo. Traje mis planos y mi regla.',
+    'Hola, soy Vasqui, primo de Capi. Traje mis planos y mi regla.',
     'Una buena partida empieza con buenos cimientos. ¿Medimos todo?',
     'Todo en orden: piezas alineadas, lápiz afilado. ¡A construir!',
     'Bienvenido a mi obra. Cada pieza tiene su lugar.',
@@ -9,7 +9,7 @@ export const DIALOGOS = {
   ],
   desbloqueo: [
     'Según mis planos, ya puedes jugar conmigo. Todo calza.',
-    'Pipín quiere jugar contigo. La obra está lista para ti.',
+    'Vasqui quiere jugar contigo. La obra está lista para ti.',
     'Pasaste la inspección. Ven, te muestro mi taller.',
     'Medí dos veces: estás listo. ¡Adelante!',
     'Los cimientos de tu juego están sólidos. Jugaremos.',

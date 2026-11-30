@@ -1,14 +1,14 @@
-// Diálogos de Pipita (aventurera y temeraria, todo es una expedición)
+// Diálogos de Polgi (aventurera y temeraria, todo es una expedición)
 export const DIALOGOS = {
   saludo: [
-    '¡Hola! Soy Pipita, exploradora. ¡Este tablero es nuestro mapa!',
+    '¡Hola! Soy Polgi, exploradora. ¡Este tablero es nuestro mapa!',
     '¡Aventura a la vista! ¿Buscamos el tesoro?',
-    '¡Soy Pipita! Hoy cruzamos el tablero en expedición.',
+    '¡Soy Polgi! Hoy cruzamos el tablero en expedición.',
     '¡Mochila lista! Salgamos a explorar ya.',
   ],
   desbloqueo: [
     '¡Encontraste mi campamento! Quiero jugar contigo.',
-    '¡Nuevo mapa desbloqueado! Pipita se une a la expedición.',
+    '¡Nuevo mapa desbloqueado! Polgi se une a la expedición.',
     '¡Descubriste a una exploradora! ¿Vamos por el tesoro?',
     '¡Qué aventura! Ya puedes jugar conmigo.',
   ],

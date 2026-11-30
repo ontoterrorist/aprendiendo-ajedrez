@@ -1,18 +1,18 @@
-// Diálogos de Pipa (1000): artista y soñadora, ve colores y pinturas en el tablero
+// Diálogos de Menchi (1000): artista y soñadora, ve colores y pinturas en el tablero
 export const DIALOGOS = {
   saludo: [
-    'Hola, soy Pipa. Este tablero es un lienzo en blanco y negro.',
+    'Hola, soy Menchi. Este tablero es un lienzo en blanco y negro.',
     'Mira cómo brillan las piezas. ¡Pintemos una partida!',
-    'Soy prima de Pipo. Cada jugada será una pincelada.',
+    'Soy prima de Capi. Cada jugada será una pincelada.',
     'Hola. Hoy el tablero huele a pintura fresca.',
     'Empecemos: yo traigo los pinceles, tú las ideas.',
   ],
   desbloqueo: [
-    'Soy Pipa y quiero pintar una partida contigo.',
+    'Soy Menchi y quiero pintar una partida contigo.',
     'Me desbloqueaste, como quien abre una caja de colores.',
     'Hola, amigo. Ven, juguemos y hagamos arte.',
     'Qué lindo que llegaste. Mi tablero te esperaba.',
-    'Pipo me habló de ti. ¿Pintamos una partida juntos?',
+    'Capi me habló de ti. ¿Pintamos una partida juntos?',
   ],
   jaque: [
     'Jaque. Qué pincelada tan valiente.',

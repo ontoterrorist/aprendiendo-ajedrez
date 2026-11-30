@@ -1,15 +1,15 @@
-// Diálogos de Popo (tímido, introvertido, habla bajito)
+// Diálogos de Henri (tímido, introvertido, habla bajito)
 export const DIALOGOS = {
   saludo: [
-    'Hola... soy Popo. Me gusta jugar despacito.',
-    '...Hola. Pipo me dijo que eres buena onda.',
+    'Hola... soy Henri. Me gusta jugar despacito.',
+    '...Hola. Capi me dijo que eres buena onda.',
     'Mmm... hola. Prometo no hablar mucho.',
     'Hola... ¿empezamos? Yo juego tranquilo.',
   ],
   desbloqueo: [
     'Quiero jugar contigo... si tú quieres.',
     'Me dio un poquito de vergüenza... pero aquí estoy.',
-    'Soy Popo... ya puedes jugar conmigo.',
+    'Soy Henri... ya puedes jugar conmigo.',
     'Por fin nos conocemos... ¡qué nervios!',
   ],
   jaque: [

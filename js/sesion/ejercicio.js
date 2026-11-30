@@ -1,4 +1,4 @@
-// Sesión de un ejercicio: conecta el tablero, el diagnóstico de errores y a Pipo.
+// Sesión de un ejercicio: conecta el tablero, el diagnóstico de errores y a Capi.
 // Escalera de ayudas al equivocarse: empujoncito -> pista visual -> "¿Te muestro?" -> el niño lo repite.
 // Nunca se castiga: un error solo cuenta para las estrellas (y para la zona de adultos).
 import { crearPosicion } from '../reglas/posicion.js';
@@ -45,7 +45,7 @@ export class SesionEjercicio {
     t.onSeleccion = (sq) => this.#alSeleccionar(sq);
     t.onIntento = (from, to) => this.#intentar(from, to);
     t.onToque = (sq) => this.#alToque(sq);
-    // El enunciado ya se ve en la consigna: Pipo espera atento y habla solo cuando hace falta.
+    // El enunciado ya se ve en la consigna: Capi espera atento y habla solo cuando hace falta.
     this.avatar.callar({ estado: 'atento' });
     this.#armarInactividad();
   }
@@ -199,7 +199,7 @@ export class SesionEjercicio {
     }
   }
 
-  /** Botón "Muéstrame" o el ofrecimiento de Pipo: demuestra, explica y pide que el niño lo repita. */
+  /** Botón "Muéstrame" o el ofrecimiento de Capi: demuestra, explica y pide que el niño lo repita. */
   async mostrar() {
     if (this.ocupado || this.destruida) return;
     this.ocupado = true;

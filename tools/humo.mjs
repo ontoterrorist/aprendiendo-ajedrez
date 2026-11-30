@@ -46,7 +46,7 @@ class Humo {
 
   /**
    * Pulsa un botón sin esperar a que esté "habilitado" ni "quieto". Hace falta porque la app usa aria-disabled
-   * (el niño puede tocar lo cerrado y Pipo le explica por qué) y porque "Siguiente" late cuando está listo:
+   * (el niño puede tocar lo cerrado y Capi le explica por qué) y porque "Siguiente" late cuando está listo:
    * Playwright esperaría para siempre en los dos casos, y un dedo real no espera nada.
    */
   pulsar(selector) { return this.pagina.locator(selector).click({ force: true }); }
@@ -94,7 +94,7 @@ class Humo {
         if (fuera) fallos.push(`${fuera} puntos de la barra de progreso se salen de su caja`);
       }
       const guia = document.querySelector('.guia');
-      if (guia && guia.scrollHeight > guia.clientHeight + 1) fallos.push(`el globo de Pipo no cabe y queda cortado (${guia.scrollHeight} > ${guia.clientHeight})`);
+      if (guia && guia.scrollHeight > guia.clientHeight + 1) fallos.push(`el globo de Capi no cabe y queda cortado (${guia.scrollHeight} > ${guia.clientHeight})`);
       return fallos;
     });
     this.verificar(!montados.length, `elementos montados en ${donde}: ${montados.join('; ')}`);
@@ -148,7 +148,7 @@ class Humo {
     await this.pulsar('.nav .boton-principal'); // sin resolver: no debe dejar pasar
     await this.pagina.waitForTimeout(300);
     this.verificar((await this.indice()) === antes, 'la puerta dejó avanzar un "Tu turno" sin resolverlo');
-    this.verificar(new RegExp(frase).test(await this.globo()), `Pipo no explicó por qué no se puede avanzar (dijo "${await this.globo()}")`);
+    this.verificar(new RegExp(frase).test(await this.globo()), `Capi no explicó por qué no se puede avanzar (dijo "${await this.globo()}")`);
   }
 
   async equivocarseUnaVez() {
@@ -220,11 +220,11 @@ class Humo {
       await this.pagina.waitForFunction((n) => {
         const f = document.querySelector('[data-fen]')?.getAttribute('data-fen') ?? '';
         return f.split(' ')[1] === 'w' && f.split(' ')[5] === String(n);
-      }, numero, { timeout: 8000 }); // Pipo contesta
+      }, numero, { timeout: 8000 }); // Capi contesta
     };
     await jugadaDelNino('e2e4', 2);
     await jugadaDelNino('d2d4', 3);
-    this.verificar((await fen()).split(' ')[1] === 'w', 'tras la respuesta de Pipo no es el turno del niño');
+    this.verificar((await fen()).split(' ')[1] === 'w', 'tras la respuesta de Capi no es el turno del niño');
 
     await this.pulsar('button:has-text("Pista")');
     await this.pagina.waitForSelector(`${VISIBLE} .m-pista`, { timeout: 3000 }).catch(() => this.verificar(false, 'la pista de la partida no marcó nada'));
@@ -236,20 +236,20 @@ class Humo {
     await this.pagina.waitForSelector(`${VISIBLE} .ganadas .llena`, { timeout: 4000 });
     const llenas = await this.contar(`${VISIBLE} .ganadas .llena`);
     this.verificar(llenas === 1, `terminar la partida debía dar 1 estrella y hay ${llenas}`);
-    this.verificar(!/\b(mal|incorrecto|perdiste)\b/i.test(await this.globo()), 'Pipo usó una palabra de castigo al terminar');
+    this.verificar(!/\b(mal|incorrecto|perdiste)\b/i.test(await this.globo()), 'Capi usó una palabra de castigo al terminar');
     await this.pagina.waitForSelector('.nav .boton-principal.listo', { timeout: 4000 });
     await this.foto('partida-terminada');
     await this.avanzar();
   }
 
   async premio(idUnidad) {
-    // Cada unidad es nueva para este perfil: el premio trae un accesorio que se puede probar en Pipo.
+    // Cada unidad es nueva para este perfil: el premio trae un accesorio que se puede probar en Capi.
     await this.pagina.waitForSelector(`${VISIBLE} .premio-accesorio`, { timeout: 5000 });
     await this.pagina.waitForTimeout(900); // que termine la transición: medir en pleno movimiento da choques falsos
     await this.comprobarTactil(`el premio de ${idUnidad}`);
     const acc = await this.pagina.locator(`${VISIBLE} .premio-accesorio`).getAttribute('data-accesorio');
     await this.pulsar(`${VISIBLE} .premio-accesorio button`);
-    this.verificar((await this.contar(`.avatar .accesorio-${acc}`)) >= 1, `${idUnidad}: Pipo no se puso ${acc} al tocar "Ponérselo"`);
+    this.verificar((await this.contar(`.avatar .accesorio-${acc}`)) >= 1, `${idUnidad}: Capi no se puso ${acc} al tocar "Ponérselo"`);
     this.ultimoAccesorio = acc;
     this.accesoriosGanados++;
     this.verificar((await this.contar(`${VISIBLE} .premio-estrella.ganada`)) >= 1, 'el premio no muestra ninguna estrella ganada');
@@ -298,7 +298,7 @@ async function recorrer(tam) {
     c.verificar(await pagina.locator('.isla[data-unidad="u02"]').evaluate((e) => e.classList.contains('cerrada')), 'u02 debería empezar cerrada');
     await c.pulsar('.isla[data-unidad="u02"]');
     c.verificar((await pagina.evaluate(() => location.hash)) !== '#/leccion/u02', 'tocar una isla cerrada abrió la lección');
-    c.verificar(/Gana una estrella/.test(await c.globo()), 'Pipo no explicó por qué la isla está cerrada');
+    c.verificar(/Gana una estrella/.test(await c.globo()), 'Capi no explicó por qué la isla está cerrada');
     await pagina.goto(`${url}/#/leccion/u02`);
     await pagina.waitForTimeout(500);
     c.verificar((await pagina.evaluate(() => location.hash)) === '#/', 'escribir la dirección de una isla cerrada se saltó el candado');

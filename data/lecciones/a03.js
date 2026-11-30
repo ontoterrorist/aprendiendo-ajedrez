@@ -1,6 +1,6 @@
 // Apertura 3: Negras con 1…e5 (I). El centro de la partida: 1.e4 e5 2.Nf3 Nc6 y las tres grandes ideas de las blancas.
 // Las líneas se comprobaron con el explorador de maestros de Lichess (https://explorer.lichess.ovh/masters): cada jugada
-// principal tiene cientos o miles de partidas. Las explicaciones son de Pipo (originales, CC BY 4.0).
+// principal tiene cientos o miles de partidas. Las explicaciones son de Capi (originales, CC BY 4.0).
 // El niño lleva las negras (lado 'b'): repite sus jugadas y el rival (las blancas) contesta solo.
 
 // Posición de la trampa del Ruy López (jugadas 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.Bxc6 dxc6 6.Nxe5 Qd4 7.Nf3),

@@ -1,5 +1,5 @@
 // Premio: estrellas de la unidad, medalla y una celebración (sin imágenes: todo CSS y SVG).
-// Además muestra lo nuevo que se ganó: medallas y el accesorio de la unidad, con un botón para ponérselo a Pipo.
+// Además muestra lo nuevo que se ganó: medallas y el accesorio de la unidad, con un botón para ponérselo a Capi.
 import { h } from '../../ui/dom.js';
 import { icono } from '../../ui/iconos.js';
 import { miniPipo } from '../../avatar/vestuario.js';
@@ -18,7 +18,7 @@ function confeti(cantidad = 26) {
   }));
 }
 
-/** Tarjeta del accesorio nuevo: se ve puesto en un Pipo chiquito y se puede probar en el Pipo grande. */
+/** Tarjeta del accesorio nuevo: se ve puesto en un Capi chiquito y se puede probar en el Capi grande. */
 function tarjetaAccesorio(acc, ctx) {
   const boton = h('button', { class: 'boton boton-chico boton-principal', type: 'button' }, TEXTOS.ponerselo);
   boton.addEventListener('click', () => {

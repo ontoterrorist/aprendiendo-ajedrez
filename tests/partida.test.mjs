@@ -1,4 +1,4 @@
-// La sesión de partida con un tablero, un Pipo y un sonido de mentira: así se prueba todo el flujo sin navegador.
+// La sesión de partida con un tablero, un Capi y un sonido de mentira: así se prueba todo el flujo sin navegador.
 import test, { afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { SesionPartida } from '../js/sesion/partida.js';
@@ -95,17 +95,17 @@ test('la segunda pista añade la flecha con la jugada', () => {
   sesion.destruir();
 });
 
-test('si Pipo da mate, la partida termina con 1 estrella y un mensaje amable', async () => {
+test('si Capi da mate, la partida termina con 1 estrella y un mensaje amable', async () => {
   const { sesion, tablero, eventos } = montar(MATE_PARA_NEGRAS);
   assert.equal(tablero.onIntento('b2', 'b3'), true); // el peón deja la primera fila sin vigilar
   await hasta(() => eventos.terminada);
   assert.deepEqual([eventos.terminada.resultado, eventos.terminada.estrellas], ['pierde', 1]);
   const ultima = eventos.frases.at(-1).texto;
-  assert.ok(/Pipo ganó esta vez/.test(ultima) && !/\b(mal|incorrecto|perdiste)\b/i.test(ultima), ultima);
+  assert.ok(/Capi ganó esta vez/.test(ultima) && !/\b(mal|incorrecto|perdiste)\b/i.test(ultima), ultima);
   sesion.destruir();
 });
 
-test('ahogar a Pipo son tablas, con 2 estrellas y la explicación del ahogado', async () => {
+test('ahogar a Capi son tablas, con 2 estrellas y la explicación del ahogado', async () => {
   const { sesion, tablero, eventos } = montar(AHOGADO_PARA_BLANCAS);
   tablero.onIntento('f1', 'f7');
   await hasta(() => eventos.terminada);
@@ -114,7 +114,7 @@ test('ahogar a Pipo son tablas, con 2 estrellas y la explicación del ahogado', 
   sesion.destruir();
 });
 
-test('una jugada que no se puede hacer no cambia nada, y Pipo explica por qué', () => {
+test('una jugada que no se puede hacer no cambia nada, y Capi explica por qué', () => {
   const { sesion, tablero, eventos } = montar('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
   assert.equal(tablero.onIntento('a1', 'a3'), false); // la torre tiene un peón delante
   assert.equal(tablero.onIntento('c1', 'c3'), false); // el alfil no va recto (y además hay un peón)
@@ -147,7 +147,7 @@ test('después de terminar no se puede seguir jugando ni pedir pistas', async ()
   sesion.destruir();
 });
 
-test('una partida a mitad: el niño mueve y Pipo contesta con una jugada legal', async () => {
+test('una partida a mitad: el niño mueve y Capi contesta con una jugada legal', async () => {
   const { sesion, tablero, eventos } = montar('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', NIVELES.facil);
   assert.equal(tablero.onIntento('e2', 'e4'), true);
   await hasta(() => sesion.pos.turno === 'w' && !sesion.ocupado);

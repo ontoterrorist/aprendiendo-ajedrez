@@ -2,7 +2,7 @@
 // Fuentes: explorador de maestros de Lichess (id DH1VpdPy: cabecera, ronda 4, 1-0, 34 jugadas) y PGN de la carpeta de Eric
 // (Jacobs, "Mastering the Opening", Everyman 2003), con las mismas jugadas. La variante 34...Kh7 viene del archivo de combinaciones de Eric.
 // La partida completa dura 34 jugadas (más de las ~25 habituales), pero se muestra entera porque su final natural es 34.Kg5.
-// Las jugadas son las de la partida; las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las jugadas son las de la partida; las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c19',

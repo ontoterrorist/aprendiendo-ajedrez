@@ -32,7 +32,7 @@
 .medalla-tarjeta.cerrada .apilado { filter: brightness(0.3) saturate(0.4); }
 .medalla-candado { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; color: var(--tinta-suave); }
 
-/* Pipo chiquito de las tarjetas: quieto, sin balanceo ni parpadeo (son 16 a la vez) */
+/* Capi chiquito de las tarjetas: quieto, sin balanceo ni parpadeo (son 16 a la vez) */
 .pipo.mini, .pipo.mini * { animation: none !important; }
 
 /* ---------- premio: medallas nuevas y accesorio ---------- */

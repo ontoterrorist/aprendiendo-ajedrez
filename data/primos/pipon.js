@@ -1,18 +1,18 @@
-// Diálogos de Pipón (1100): musculoso y deportista, todo en flexiones y pesas
+// Diálogos de Fischi (1100): musculoso y deportista, todo en flexiones y pesas
 export const DIALOGOS = {
   saludo: [
-    '¡Hola, soy Pipón! Hice veinte flexiones y estoy listo.',
+    '¡Hola, soy Fischi! Hice veinte flexiones y estoy listo.',
     '¡A calentar los músculos y las neuronas! ¡Jugamos!',
-    '¡Soy primo de Pipo! Hoy entrenamos con ajedrez.',
+    '¡Soy primo de Capi! Hoy entrenamos con ajedrez.',
     '¡Buenas! El ajedrez también es un deporte mental.',
     '¡Vamos, equipo de dos! ¡Empieza el entrenamiento!',
   ],
   desbloqueo: [
-    '¡Soy Pipón y quiero entrenar contigo! ¿Jugamos?',
+    '¡Soy Fischi y quiero entrenar contigo! ¿Jugamos?',
     '¡Me desbloqueaste! Ven, vamos a darle a este tablero.',
     '¡Hola, compañero! Hoy toca una partida de campeones.',
     '¡Qué bueno que llegaste! Ya terminé mis pesas.',
-    '¡Pipo dice que juegas bien! ¡Quiero probarlo!',
+    '¡Capi dice que juegas bien! ¡Quiero probarlo!',
   ],
   jaque: [
     '¡Jaque! ¡Eso fue un buen golpe, como un buen saque!',

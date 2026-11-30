@@ -46,10 +46,10 @@ export function limpiarPrimos(crudo) {
 export const perfilNuevo = (id, nombre = NOMBRE_INICIAL, avatar = AVATARES_PERFIL[0]) => ({
   id, nombre: limpiarNombre(nombre), avatar: avatarValido(avatar), ejercicios: {}, errores: {}, unidadesCompletas: [],
   racha: null, // { actual, mejor, ultimoDia }
-  accesorio: null, // el que Pipo lleva puesto
+  accesorio: null, // el que Capi lleva puesto
   medallas: [], // ids de las medallas ganadas
-  repasos: 0, // repasos con Pipo terminados
-  primos: primosNuevos(), // los primos de Pipo: a cuáles ya se les avisó, el récord con cada uno y el Elo estimado
+  repasos: 0, // repasos con Capi terminados
+  primos: primosNuevos(), // los primos de Capi: a cuáles ya se les avisó, el récord con cada uno y el Elo estimado
 });
 
 export const datosIniciales = () => ({

@@ -2,7 +2,7 @@
 // Fuente de las jugadas: tools/buscar-partida.mjs sobre los PGN de la carpeta de Eric. La partida completa (46 jugadas sueltas = 23 por bando,
 // hasta 23...Qg3) viene de hayes.pgn (Annotated Games, cabecera "Breslau, 1912"); "1000 Most Famous Chess Combinations" (Sukhin) confirma la jugada 23...Qg3
 // y que la partida fue de Breslau 1912. Las respuestas a 24.hxg3 (Ne2#) y 24.fxg3 (Ne2+ Kh1 Rxf1#) se comprobaron con chess.js.
-// La historia de las monedas de oro es una leyenda: en el texto se cuenta como tal. Las explicaciones son de Pipo (originales, CC BY 4.0).
+// La historia de las monedas de oro es una leyenda: en el texto se cuenta como tal. Las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c10',

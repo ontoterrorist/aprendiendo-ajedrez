@@ -1,4 +1,4 @@
-// Prueba de humo de los primos de Pipo en Chrome, con los motores de verdad (Maia-3 y Stockfish).
+// Prueba de humo de los primos de Capi en Chrome, con los motores de verdad (Maia-3 y Stockfish).
 // Recorre: la sala con todo bloqueado, la celebración al desbloquear, la descarga de Maia con progreso, una partida
 // con Maia (con comentarios del juez), abandonar sin castigo, el "modo ahorro" y la revancha. Mide cuánto tarda el primo.
 // Uso: node tools/humo-primos.mjs [--capturas]      (baja los ~58 MB de Maia del servidor local: tarda un poco)
@@ -97,9 +97,9 @@ async function recorrer(tam) {
     ok((await botonesChicos(pagina)).length === 0, `botones menores de 48 px en la sala: ${(await botonesChicos(pagina)).join(', ')}`);
     await foto(pagina, tam, 'sala-bloqueada');
     await clic(pagina, '.primo-tarjeta[data-primo="pupi"]');
-    ok(/Termina/.test(await globo(pagina)), `Pipo no dijo qué falta para desbloquear a Pupi (dijo "${await globo(pagina)}")`);
+    ok(/Termina/.test(await globo(pagina)), `Capi no dijo qué falta para desbloquear a Gomi (dijo "${await globo(pagina)}")`);
 
-    // 2. Desbloqueo: Pupi (u10) y Pipa (t01). Se celebran de a uno.
+    // 2. Desbloqueo: Gomi (u10) y Menchi (t01). Se celebran de a uno.
     await sembrar(pagina, ['u10', 't01']);
     await pagina.goto(`${url}/#/`);
     await pagina.reload();
@@ -114,7 +114,7 @@ async function recorrer(tam) {
     await pagina.waitForSelector('.primos-celebracion[data-primo="pipa"]');
     await clic(pagina, '[data-rol="seguir"]');
     await pagina.waitForSelector('.primo-tarjeta');
-    ok((await pagina.locator('.primo-tarjeta.abierta').count()) === 2, 'deberían estar abiertos Pupi y Pipa');
+    ok((await pagina.locator('.primo-tarjeta.abierta').count()) === 2, 'deberían estar abiertos Gomi y Menchi');
     await foto(pagina, tam, 'sala-dos-abiertos');
 
     // 3. Elegir color y descargar Maia con barra de progreso
@@ -134,7 +134,7 @@ async function recorrer(tam) {
     console.log(`${marca} descarga y arranque de Maia: ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 
     // 4. Partida con Maia: el primo es la guía de abajo
-    ok((await pagina.locator('.guia image').first().getAttribute('href')).includes('assets/primos/pupi-'), 'la guía no es Pupi');
+    ok((await pagina.locator('.guia image').first().getAttribute('href')).includes('assets/primos/pupi-'), 'la guía no es Gomi');
     await foto(pagina, tam, 'partida-inicio');
     ok((await botonesChicos(pagina)).length === 0, `botones menores de 48 px en la partida: ${(await botonesChicos(pagina)).join(', ')}`);
     for (let i = 0; i < 6; i++) await jugarYEsperar(pagina, `${marca} Maia`, 'w', i * 7 + 3);
@@ -156,7 +156,7 @@ async function recorrer(tam) {
     const datos = await pagina.evaluate(() => JSON.parse(localStorage.getItem('de-peon-a-rey:v1')).perfiles.p1.primos);
     ok(datos.eloNino === eloAntes && !datos.record.pupi, `abandonar movió el Elo o el récord (${JSON.stringify(datos)})`);
 
-    // 6. Modo ahorro (Stockfish limitado) con Pipa, jugando con negras: abre el primo
+    // 6. Modo ahorro (Stockfish limitado) con Menchi, jugando con negras: abre el primo
     await clic(pagina, '[data-rol="otro-primo"]');
     await pagina.waitForSelector('.primo-tarjeta');
     await clic(pagina, '.primo-tarjeta[data-primo="pipa"]');
@@ -172,18 +172,18 @@ async function recorrer(tam) {
       await clic(pagina, '.globo-acciones button.boton-principal');
     }
     await pagina.waitForSelector('[data-rol="revancha"]');
-    ok(!PALABRAS_DE_CASTIGO.test(await globo(pagina)), `al terminar contra Pipa el primo usó una palabra de castigo: "${await globo(pagina)}"`);
+    ok(!PALABRAS_DE_CASTIGO.test(await globo(pagina)), `al terminar contra Menchi el primo usó una palabra de castigo: "${await globo(pagina)}"`);
     await clic(pagina, '[data-rol="revancha"]');
     await pagina.waitForSelector('.primos-color');
     await clic(pagina, '.primos-color[data-color="w"]');
     await pagina.waitForSelector('.primos-partida');
 
-    // 7. Salir cierra los motores y devuelve a Pipo
+    // 7. Salir cierra los motores y devuelve a Capi
     await clic(pagina, '.barra [aria-label="Ir al mapa"]'); // en pantallas bajas la barra de arriba se esconde durante la partida
     await hashEs(pagina, '#/');
     await pagina.waitForSelector('.isla');
     await pagina.waitForTimeout(300);
-    ok((await pagina.locator('.guia image').first().getAttribute('href')).includes('assets/pipo/'), 'al salir, la guía no volvió a ser Pipo');
+    ok((await pagina.locator('.guia image').first().getAttribute('href')).includes('assets/pipo/'), 'al salir, la guía no volvió a ser Capi');
   } catch (e) {
     fallos.push(`${marca} ${e.message.split('\n')[0]}`);
     await mkdir('capturas', { recursive: true });

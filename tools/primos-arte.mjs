@@ -1,5 +1,5 @@
-// Genera los PNG de los primos de Pipo (assets/primos/<id>-<estado>.png) con pxl (Node >= 22.18).
-// Cada primo es Pipo con otra paleta y un accesorio pintado encima: se parte de tools/arte/pipo.px.js (así el
+// Genera los PNG de los primos de Capi (assets/primos/<id>-<estado>.png) con pxl (Node >= 22.18).
+// Cada primo es Capi con otra paleta y un accesorio pintado encima: se parte de tools/arte/pipo.px.js (así el
 // cuerpo y las 4 caras son idénticos) y se le cambian la paleta y las capas de accesorio.
 // La definición de cada primo está en tools/arte/primos/<id>.mjs (ver tools/arte/primos/LEEME.md).
 // Uso: node tools/primos-arte.mjs [id ...]      (sin ids: todos)    PXL=<ruta a pxl.js> si la skill vive en otro lado
@@ -14,7 +14,7 @@ const arte = fileURLToPath(new URL('./arte/', import.meta.url));
 const assets = fileURLToPath(new URL('../assets/primos/', import.meta.url));
 const salida = join(arte, 'out', 'primos');
 
-/** Letras de la paleta de Pipo (no se pueden cambiar de significado) y las de accesorios, comunes a todos. */
+/** Letras de la paleta de Capi (no se pueden cambiar de significado) y las de accesorios, comunes a todos. */
 export const PALETA_PIPO = {
   k: '#33200f', w: '#f4c98c', W: '#d9a265', d: '#9a6430', m: '#c07a35', M: '#7a4a1c', h: '#fff0d6', H: '#e8c99a',
   p: '#ff9aa0', b: '#ff8aa0', r: '#ee3b50', R: '#a3182c', F: '#a3182c', c: '#fff6d6', e: '#ffffff', i: '#2b2250', n: '#7a4a1c',
@@ -39,7 +39,7 @@ function operaciones(capas) {
   return lineas.join('\n  ');
 }
 
-/** El código de pxl de un primo: Pipo con su paleta y su accesorio. */
+/** El código de pxl de un primo: Capi con su paleta y su accesorio. */
 export function fuenteDe(primo, fuentePipo) {
   const paleta = { ...PALETA_PIPO, ...PALETA_ACCESORIOS, ...primo.paleta };
   const letras = Object.entries(paleta).map(([k, v]) => `${JSON.stringify(k)}: '${v}'`).join(', ');

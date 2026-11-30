@@ -1,4 +1,4 @@
-// Regenera los PNG de Pipo (assets/pipo/) y de sus accesorios (assets/accesorios/) con pxl (skill pxl-pixel-art, Node >= 22.18).
+// Regenera los PNG de Capi (assets/pipo/) y de sus accesorios (assets/accesorios/) con pxl (skill pxl-pixel-art, Node >= 22.18).
 // Fuentes: tools/arte/pipo.px.js y tools/arte/accesorios.px.js.
 // Uso: node tools/pipo-arte.mjs   (cambia PXL si la skill vive en otro lado)
 import { execFileSync } from 'node:child_process';

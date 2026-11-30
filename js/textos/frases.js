@@ -1,9 +1,9 @@
-// Frases de Pipo. Cortas, cálidas y sin castigo: nunca "mal" ni "incorrecto".
+// Frases de Capi. Cortas, cálidas y sin castigo: nunca "mal" ni "incorrecto".
 // Cada estado del avatar tiene al menos 15 frases para no repetirse.
 
 export const FRASES = {
   reposo: [
-    'Aquí estoy, listo para jugar.', '¡Qué buen día para el ajedrez!', 'Soy Pipo, el caballito saltarín.',
+    'Aquí estoy, listo para jugar.', '¡Qué buen día para el ajedrez!', 'Soy Capi, el caballito saltarín.',
     '¿Sabías que el caballo salta en L?', 'Tómate tu tiempo, sin apuro.', 'Estoy contigo.',
     '¡Me encanta mi bufanda roja!', '¿Jugamos un ratito?', 'Respira y mira bien el tablero.',
     'Toca el tablero cuando quieras.', 'Aprender es como jugar.', '¡Hoy aprenderás algo nuevo!',

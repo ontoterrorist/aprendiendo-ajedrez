@@ -1,7 +1,7 @@
 // Partida clásica 5: Lasker – Bauer, Amsterdam 1889. El doble sacrificio de alfil en h7 y g7.
 // Fuente de las jugadas: PGN de la carpeta de Eric (tools/buscar-partida.mjs): "Bird's Opening – Move by Move" (Lakdawala, Everyman 2015,
 // 75 semijugadas, 1-0) y "Art of Attack in Chess" (Vukovic, Everyman 2008), con el mismo orden de jugadas desde la 9.ª.
-// Se recorta tras 23.Qxb7; la partida completa (38 jugadas) la ganó Lasker. Las explicaciones son de Pipo (originales, CC BY 4.0).
+// Se recorta tras 23.Qxb7; la partida completa (38 jugadas) la ganó Lasker. Las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c05',

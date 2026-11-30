@@ -2,7 +2,7 @@
 // Fuente de las jugadas: PGN "The Expert King's Gambit" (935 partidas), contrastado con la colección de V. Sukhin
 // "1000 Most Famous Chess Combinations" (misma partida, desde 16.Nxf7) y con la cabecera del PGN de Mihail Marin,
 // "Learn from Spassky" (2020): URS-ch27, Leningrado, 1960, 1-0 en 23 jugadas (la partida termina con 23.Qe4+).
-// Las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c16',

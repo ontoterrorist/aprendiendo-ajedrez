@@ -2,7 +2,7 @@
 // Desviar: obligar a un defensor a abandonar su puesto. Atraer: ofrecer una pieza para que el rival lleve la suya a una casilla mala.
 // Sobrecarga: un defensor con dos trabajos a la vez; al comer uno de ellos, el otro queda libre.
 // La línea final es Belitzmann – Rubinstein, 1917 (PGN de la carpeta de Eric: Polgár, "Chess: 5334 Problems, Combinations and Games"; comprobada con el validador).
-// Las explicaciones de Pipo son originales (CC BY 4.0).
+// Las explicaciones de Capi son originales (CC BY 4.0).
 
 const DESVIAR = '3q2k1/5ppp/8/2B5/8/8/5PPP/4R1K1 w - - 0 1';
 const SOBRECARGA = '3q2k1/5ppp/1n6/8/8/4B3/5PPP/4R1K1 w - - 0 1';

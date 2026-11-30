@@ -1,7 +1,7 @@
 // Partida clásica 15: Fischer – Spassky, Reikiavik 1972, partida 6 del Campeonato del Mundo (Gambito de Dama rehusado).
 // Fuente de las jugadas: PGN de Cyrus Lakdawala, "Fischer – Move by Move" (Everyman, 2015), contrastado con el PGN de
 // Mihail Marin, "Learn from Fischer" (2020): 23 de julio de 1972, 1-0 en 41 jugadas (Spassky abandona tras 41.Qf4).
-// Las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c15',

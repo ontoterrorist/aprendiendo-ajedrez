@@ -1,11 +1,11 @@
-// Textos de la pantalla de los primos de Pipo. Cálidos y sin castigo: nunca "perdiste", nunca "mal".
+// Textos de la pantalla de los primos de Capi. Cálidos y sin castigo: nunca "perdiste", nunca "mal".
 // Los diálogos de cada primo (lo que dice en la partida) están aparte, en data/primos/<id>.js.
 
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 
 export const TEXTOS_PRIMOS = {
   nav: 'Primos',
-  titulo: 'Los primos de Pipo',
+  titulo: 'Los primos de Capi',
   saludoPipo: 'Mis primos quieren jugar contigo. Cada uno juega a su manera. ¡Elige uno!',
   saludoVacio: 'Mis primos están esperando. Se desbloquean al terminar islas. ¡Tú puedes!',
   tarjetaAria: (nombre, elo, record) => `${nombre}, nivel ${elo}. ${record}`,
@@ -25,6 +25,7 @@ export const TEXTOS_PRIMOS = {
   // celebración al desbloquear
   quiereJugar: (nombre) => `¡${nombre} quiere jugar contigo!`,
   nuevoPrimo: 'Primo nuevo',
+  homenaje: (nombre, quien) => `${nombre} se llama así por ${quien}.`,
   avisoMapa: (nombres) => (nombres.length === 1 ? `¡${nombres[0]} quiere jugar contigo! Búscalo en Primos.` : `¡${nombres.length} primos quieren jugar contigo! Búscalos en Primos.`),
   verPrimos: 'Ver primos',
   seguir: 'Seguir',

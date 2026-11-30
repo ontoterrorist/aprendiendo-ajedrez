@@ -1,7 +1,7 @@
 // Partida clásica 18: Deep Blue – Kasparov, Nueva York, mayo de 1997 (partida 6 del match, la última). Caro-Kann con 7...h6? 8.Nxe6!
 // Fuente: PGN de la carpeta de Eric (Gary Lane, "The Greatest Ever Chess Tricks and Traps", Everyman 2008; cabecera "New York (6th matchgame)", 1-0, 19 jugadas).
 // Las partidas contra computadoras no están en el explorador de maestros de Lichess, así que no hay segunda fuente allí; la partida es muy conocida.
-// Las jugadas son las de la partida; las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las jugadas son las de la partida; las explicaciones son de Capi (originales, CC BY 4.0).
 // Como siempre en el proyecto, el niño lleva el color del ganador (las blancas, o sea Deep Blue).
 
 export default {

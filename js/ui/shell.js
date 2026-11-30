@@ -1,5 +1,5 @@
-// Cascarón de la app: barra superior, escena (mapa o diapositiva), zona de Pipo y navegación.
-// Pipo vive aquí y no cambia entre pantallas, así recuerda cómo se siente.
+// Cascarón de la app: barra superior, escena (mapa o diapositiva), zona de Capi y navegación.
+// Capi vive aquí y no cambia entre pantallas, así recuerda cómo se siente.
 import { h } from './dom.js';
 import { icono } from './iconos.js';
 import { HERRAMIENTAS, rutaDeHerramienta } from '../herramientas/registro.js';
@@ -9,7 +9,7 @@ import { TEXTOS_PRIMOS } from '../textos/primos.js';
 const MAPA = { id: 'mapa', nombre: 'Mapa', icono: 'casa', ruta: '#/' };
 const PRIMOS = { id: 'primos', nombre: TEXTOS_PRIMOS.nav, icono: 'primos', ruta: '#/primos' };
 
-/** La barra horizontal de arriba: el mapa, los primos de Pipo y cada herramienta, con su icono y su nombre. */
+/** La barra horizontal de arriba: el mapa, los primos de Capi y cada herramienta, con su icono y su nombre. */
 function crearBarraHerramientas() {
   const botones = new Map([MAPA, PRIMOS, ...HERRAMIENTAS].map((x) => [x.id, h('button', {
     class: 'herramienta', type: 'button', 'data-herramienta': x.id, 'aria-label': x.nombre,
@@ -31,7 +31,7 @@ export function crearShell({ almacen, sonido, avatar, alInicio }) {
   const barra = h('header', { class: 'barra' }, botonInicio, titulo, puntos, botonCoord, botonSilencio);
   const herramientas = crearBarraHerramientas();
   const escena = h('main', { class: 'escena' });
-  const guia = h('section', { class: 'guia', 'aria-label': 'Pipo' }, avatar.el);
+  const guia = h('section', { class: 'guia', 'aria-label': 'Capi' }, avatar.el);
   const atras = h('button', { class: 'boton boton-nav', type: 'button', 'aria-label': TEXTOS.atras }, icono('flecha-izq', 26), h('span', { class: 'boton-texto' }, TEXTOS.atras));
   const centro = h('div', { class: 'nav-centro' });
   const siguiente = h('button', { class: 'boton boton-principal boton-nav', type: 'button' });
@@ -53,7 +53,7 @@ export function crearShell({ almacen, sonido, avatar, alInicio }) {
 
   /**
    * Botón de letras y números. Refleja lo que el tablero muestra de verdad (`mostrando`), no la preferencia:
-   * si el ejercicio las fija (`fijas`), el botón queda apagado pero tocable, y Pipo explica por qué.
+   * si el ejercicio las fija (`fijas`), el botón queda apagado pero tocable, y Capi explica por qué.
    */
   function pintarCoordenadas({ visible = false, fijas = false, mostrando = false } = {}) {
     botonCoord.hidden = !visible;
@@ -70,7 +70,7 @@ export function crearShell({ almacen, sonido, avatar, alInicio }) {
       herramientas.marcar(herramienta ?? (nombre === 'mapa' ? 'mapa' : null));
     },
     diapositiva(tipo) { el.dataset.diapositiva = tipo; },
-    /** Cambia a quien acompaña en la zona de abajo (un primo de Pipo). Devuelve la función que vuelve a poner a Pipo. */
+    /** Cambia a quien acompaña en la zona de abajo (un primo de Capi). Devuelve la función que vuelve a poner a Capi. */
     ponerGuia(otro) {
       guia.replaceChildren(otro.el);
       return () => guia.replaceChildren(avatar.el);

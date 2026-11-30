@@ -1,7 +1,7 @@
 // Táctica 2: Horquillas (ataque doble). Una pieza ataca a dos rivales a la vez y el rival solo puede salvar una.
 // Caballo, peón, dama y torre.
 // La línea es una posición real de una partida de Lichess (lichess.org/yhJm4840, jugada 38; datos CC0, problema PPnrk).
-// Las explicaciones de Pipo son originales (CC BY 4.0).
+// Las explicaciones de Capi son originales (CC BY 4.0).
 
 const FORK_CABALLO = 'r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1';
 const FORK_PEON = '4k3/8/n1n5/8/1P6/8/8/6K1 w - - 0 1';

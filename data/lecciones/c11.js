@@ -1,7 +1,7 @@
 // Partida clásica 11: Capablanca – Tartakower, Nueva York 1924 (ronda 6, 1-0, 52 jugadas). Defensa Holandesa y un final ganado con paciencia.
 // Fuente de las jugadas: base de datos de estudio "All Chess Openings a00 to a99" (a85.pgn, cabecera: New York, NY USA 1924, ronda 6, 1-0),
 // buscada con tools/buscar-partida.mjs; el final (desde 35.Kg3) coincide con "Fundamental Chess Endings" (Müller y Lamprecht).
-// Se muestran las primeras 30 jugadas. Las explicaciones son de Pipo (originales, CC BY 4.0).
+// Se muestran las primeras 30 jugadas. Las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c11',

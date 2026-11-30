@@ -13,7 +13,7 @@ export default {
     {
       tipo: 'portada',
       titulo: 'El caballo',
-      texto: 'Hoy conocerás al caballo. ¡Es como el amigo de Pipo: otro caballito saltarín!',
+      texto: 'Hoy conocerás al caballo. ¡Es como el amigo de Capi: otro caballito saltarín!',
       estado: 'contento',
     },
     {

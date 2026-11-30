@@ -2,7 +2,7 @@
 // Fuente de las jugadas: tools/buscar-partida.mjs sobre los PGN de la carpeta de Eric. Coinciden la versión completa de
 // "Art of Attack in Chess" (V. Vuković, Everyman 2008) y la de combinations14.pgn (cabecera "Wien, 1910") hasta Qd8+ Kxd8 Bg5+;
 // la secuencia entera se comprobó jugada a jugada con chess.js (el mate en d8 es legal). La Caro-Kann de las primeras jugadas
-// sale solo de la versión de Vuković. Las explicaciones son de Pipo (originales, CC BY 4.0).
+// sale solo de la versión de Vuković. Las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c08',

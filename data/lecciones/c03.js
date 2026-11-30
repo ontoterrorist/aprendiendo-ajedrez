@@ -2,7 +2,7 @@
 // Fuente de las jugadas: colección PGN de Eric (tools/buscar-partida.mjs anderssen kieseritzky --anio=1851):
 // "Dangerous Weapons: 1 e4 e5" (Emms, Everyman 2008) y "Winning Chess Tactics" (Seirawan), 23 jugadas, 1-0. Ambas coinciden salvo el orden de 18…Bxg1 y 19…Qxa1+;
 // se usa el orden habitual (18…Bxg1 19.e5 Qxa1+), que es legal y es el de la partida tal como se publica.
-// Las jugadas son las de la partida; las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las jugadas son las de la partida; las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c03',

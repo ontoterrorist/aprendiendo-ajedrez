@@ -2,7 +2,7 @@
 // Fuente de las jugadas: "Chess Strategy - Move by Move" (Adam Hunt, Everyman 2013, PGN; cabecera: AVRO, Holland, 1938, 1-0), buscada con
 // tools/buscar-partida.mjs. La combinación final (30.Ba3 ... 34.e7) coincide con "1000 Most Famous Chess Combinations" (Sukhin).
 // Se muestran las primeras 29 jugadas; la combinación se resuelve en los ejercicios. Un motor (Stockfish) confirma 30.Ba3 como mejor jugada.
-// Las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c13',

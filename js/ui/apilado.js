@@ -5,7 +5,7 @@ import { APILADOS } from '../../data/apilados.js';
 import { TEXTOS } from '../textos/interfaz.js';
 
 const SQUASH = 0.7;            // cuánto se "aplasta" la vista por defecto (más bajo = cámara más a ras)
-const SQUASH_PIPO = 0.45; // Pipo es alto y tiene cara: se ve mejor con la cámara casi a su altura
+const SQUASH_PIPO = 0.45; // Capi es alto y tiene cara: se ve mejor con la cámara casi a su altura
 const VUELTA_MS = 14000;       // una vuelta completa: despacito
 const MS_POR_CUADRO = 1000 / 30; // pixel art a 30 cuadros por segundo: suave y gasta menos batería
 const POSE_QUIETA = 0.15;      // radianes: la figura quieta (o bloqueada) mira de frente, apenas girada para que se note el volumen
@@ -97,5 +97,5 @@ export function apilado(nombre, { escala = 2, gira = true, etiqueta = '', squash
   return canvas;
 }
   
-/** Pipo dando vueltas (siempre contento: el apilado no guarda expresiones ni accesorios). */  
+/** Capi dando vueltas (siempre contento: el apilado no guarda expresiones ni accesorios). */  
 export const pipoGiratorio = (gira) => apilado('pipo', { escala: 2, squash: SQUASH_PIPO, gira, etiqueta: TEXTOS.pipoGira });  

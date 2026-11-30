@@ -1,4 +1,4 @@
-// Los primos de Pipo: la sala (elegir primo), el color, la descarga de Maia-3 (una vez) y la partida con su voz.
+// Los primos de Capi: la sala (elegir primo), el color, la descarga de Maia-3 (una vez) y la partida con su voz.
 // Los motores solo viven mientras esta pantalla está abierta; al salir se cierran (en un celular pesan).
 import { h } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
@@ -159,7 +159,7 @@ export async function mostrarPrimos(app) {
     let comentarista = null;
     const primoAvatar = new Avatar({
       sonido,
-      opcionesSvg: { ruta: (cara) => rutaDeCara(primo.id, cara), etiqueta: `${primo.nombre}, primo de Pipo` },
+      opcionesSvg: { ruta: (cara) => rutaDeCara(primo.id, cara), etiqueta: `${primo.nombre}, primo de Capi` },
       etiqueta: `${primo.nombre}: tócame`,
       frases: (banco) => comentarista?.deBanco(banco) ?? '',
     });

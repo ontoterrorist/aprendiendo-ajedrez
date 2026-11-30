@@ -1,5 +1,5 @@
 // Textos de las líneas (aperturas y partidas clásicas): ver la partida y jugarla de memoria.
-// Cuando el jugador se sale de la línea, Pipo no regaña: da un empujoncito y, si hace falta, enseña la jugada.
+// Cuando el jugador se sale de la línea, Capi no regaña: da un empujoncito y, si hace falta, enseña la jugada.
 
 export const TEXTOS_LINEA = {
   ver: 'Mira',

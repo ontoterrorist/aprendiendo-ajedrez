@@ -2,7 +2,7 @@
 // Fuente de las jugadas: colección PGN de Eric (tools/buscar-partida.mjs anderssen dufresne --anio=1852):
 // "Winning Chess Tactics" (Seirawan) 1-0, 47 medias jugadas (24 por bando); el final coincide con "1000 Most Famous Chess Combinations" (Sukhin)
 // y con el problema de mate en 4 de Bill Harvey (Qxd7+ Kxd7 Bf5+ Ke8 Bd7+ Kf8 Bxe7#). La partida se muestra completa.
-// Las jugadas son las de la partida; las explicaciones son de Pipo (originales, CC BY 4.0).
+// Las jugadas son las de la partida; las explicaciones son de Capi (originales, CC BY 4.0).
 
 export default {
   id: 'c04',

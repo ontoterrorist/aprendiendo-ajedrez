@@ -1,4 +1,4 @@
-// Pipo: caballito de ajedrez de madera con bufanda roja, en pixel art (assets/pipo/*.png, hecho con tools/arte/pipo.px.js).
+// Capi: caballito de ajedrez de madera con bufanda roja, en pixel art (assets/pipo/*.png, hecho con tools/arte/pipo.px.js).
 // Cada sprite mide 40x48 px y se dibuja a 5x en el viewBox 200x240, que es donde viven los accesorios (accesorios.js).
 // Una imagen por cara; el CSS (css/avatar.css) muestra la que toca según data-estado:
 //   cara-reposo (reposo, atento) · cara-contento (contento, celebrando, animando) · cara-sorprendido · cara-pensando
@@ -25,8 +25,8 @@ const markup = (ruta) => `
     <g class="p-accesorio"></g>
   </g>`;
 
-/** Pipo, o un primo suyo: `ruta(cara)` da el PNG de cada cara y `etiqueta` lo que lee un lector de pantalla. */
-export function crearPipo({ ruta = rutaDePipo, etiqueta = 'Pipo, el caballito amigo' } = {}) {
+/** Capi, o un primo suyo: `ruta(cara)` da el PNG de cada cara y `etiqueta` lo que lee un lector de pantalla. */
+export function crearPipo({ ruta = rutaDePipo, etiqueta = 'Capi, el caballito amigo' } = {}) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'pipo');
   svg.setAttribute('viewBox', '0 0 200 240');

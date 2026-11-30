@@ -1,15 +1,15 @@
-// Diálogos de Pepa (capitana de equipo, competitiva y deportista)
+// Diálogos de Marinita (capitana de equipo, competitiva y deportista)
 export const DIALOGOS = {
   saludo: [
-    '¡Hola! Soy Pepa, capitana del equipo. ¡A jugar limpio!',
+    '¡Hola! Soy Marinita, capitana del equipo. ¡A jugar limpio!',
     '¡Buenas! Calentemos motores y empecemos.',
-    '¡Soy Pepa! Que gane el mejor, con juego limpio.',
+    '¡Soy Marinita! Que gane el mejor, con juego limpio.',
     '¡Equipo, a la cancha! Digo... ¡al tablero!',
   ],
   desbloqueo: [
     '¡Entras al equipo de los primos! Quiero jugar contigo.',
     '¡Desbloqueaste a la capitana! ¿Arrancamos el desafío?',
-    '¡Soy Pepa! Vamos a tener un gran partido.',
+    '¡Soy Marinita! Vamos a tener un gran partido.',
     '¡Quiero jugar contigo! Será un partido de campeonato.',
   ],
   jaque: [

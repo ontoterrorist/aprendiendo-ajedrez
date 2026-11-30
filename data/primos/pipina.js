@@ -1,18 +1,18 @@
-// Diálogos de Pipina (1200): nerd y científica, datos curiosos verdaderos, laboratorio
+// Diálogos de Muzi (1200): nerd y científica, datos curiosos verdaderos, laboratorio
 export const DIALOGOS = {
   saludo: [
-    'Hola, soy Pipina. Mi hipótesis: esta partida será genial.',
+    'Hola, soy Muzi. Mi hipótesis: esta partida será genial.',
     'Bienvenido al laboratorio. Hoy el experimento es ajedrez.',
     'Dato curioso: los pulpos tienen tres corazones. ¡Jugamos!',
-    'Soy prima de Pipo. Ya anoté mis datos, ¿empezamos?',
+    'Soy prima de Capi. Ya anoté mis datos, ¿empezamos?',
     'Experimento número uno: una partida. Comencemos.',
   ],
   desbloqueo: [
-    'Soy Pipina. Mi hipótesis: quieres jugar conmigo. ¡Confirmado!',
+    'Soy Muzi. Mi hipótesis: quieres jugar conmigo. ¡Confirmado!',
     'Me desbloqueaste. Resultado: ¡una partida nueva!',
     'Hola. Según mis cálculos, vamos a divertirnos.',
     'Dato: las abejas se comunican bailando. ¿Bailamos una partida?',
-    'Pipo me dijo que eres buen científico. ¡A jugar!',
+    'Capi me dijo que eres buen científico. ¡A jugar!',
   ],
   jaque: [
     'Jaque. Dato: tu jugada fue una reacción muy rápida.',

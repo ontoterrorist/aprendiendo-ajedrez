@@ -1,4 +1,4 @@
-// Mis tesoros: los accesorios que Pipo puede llevar (uno por unidad terminada) y las medallas.
+// Mis tesoros: los accesorios que Capi puede llevar (uno por unidad terminada) y las medallas.
 // Un accesorio cerrado enseña un candado y "Isla N" (forma + texto, no solo color).
 import { h } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';

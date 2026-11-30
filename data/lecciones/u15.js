@@ -1,6 +1,6 @@
 // Unidad 15: La gran partida. Repaso en espiral de todo lo aprendido
 // (captura que conviene, jaque, mate, ahogado, coronar, enroque, horquilla)
-// y, al final, una partida completa contra Pipo (la diapositiva 'partida' la dibuja la vista).
+// y, al final, una partida completa contra Capi (la diapositiva 'partida' la dibuja la vista).
 // Todo va en modo 'ajedrez' y siempre juegan las blancas.
 // revisaDefensa:false en los mates: lo que importa es mirar las salidas del rey.
 
@@ -126,7 +126,7 @@ export default {
     {
       tipo: 'partida',
       id: 'u15-partida',
-      texto: '¡Una partida de verdad! Tú llevas las blancas. Elige cómo juega Pipo.',
+      texto: '¡Una partida de verdad! Tú llevas las blancas. Elige cómo juega Capi.',
       niveles: ['facil', 'medio', 'dificil'],
     },
     { tipo: 'premio', texto: '¡Terminaste el camino! Ya sabes jugar.' },

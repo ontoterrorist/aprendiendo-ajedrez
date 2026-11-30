@@ -14,7 +14,7 @@ export const ESTADO_DE = {
   muyMala: 'animando', protector: 'animando', gana: 'celebrando', pierde: 'contento', tablas: 'contento', rendida: 'animando', revancha: 'contento',
 };
 
-/** Cuando Pipo diría una frase de sus bancos (al tocarlo, o tras 20 s sin jugar), el primo dice una de las suyas. */
+/** Cuando Capi diría una frase de sus bancos (al tocarlo, o tras 20 s sin jugar), el primo dice una de las suyas. */
 export const MOMENTO_DE_BANCO = { animando: 'protector', sorprendido: 'muyBuena', contento: 'saludo' };
 
 const cuentaDama = (fen, letra) => [...fen.split(' ')[0]].filter((c) => c === letra).length;
@@ -54,7 +54,7 @@ export class Comentarista {
     return { momento, frase: this.frase(momento), estado: ESTADO_DE[momento] };
   }
 
-  /** Lo que diría ante una frase de banco de Pipo (tocarlo, 20 s sin jugar). */
+  /** Lo que diría ante una frase de banco de Capi (tocarlo, 20 s sin jugar). */
   deBanco(banco) {
     return this.frase(MOMENTO_DE_BANCO[banco] ?? 'saludo');
   }

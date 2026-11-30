@@ -1,7 +1,7 @@
 // Estrellas: reglas puras, sin DOM. Siempre se gana al menos 1.
 //   3 estrellas: sin errores ni pistas.
 //   2 estrellas: 1 o 2 errores, o se pidieron pistas.
-//   1 estrella:  se resolvió con ayuda (Pipo lo mostró) o con 3 errores o más.
+//   1 estrella:  se resolvió con ayuda (Capi lo mostró) o con 3 errores o más.
 
 export const MAX_ESTRELLAS = 3;
 
@@ -12,8 +12,8 @@ export function estrellasDeEjercicio({ errores = 0, pistas = 0, ayuda = false } 
 }
 
 /**
- * Estrellas de una partida contra Pipo. Siempre se gana al menos 1.
- *   3: ganar sin pedir pistas.   2: ganar con pistas, o hacer tablas.   1: Pipo ganó o se terminó la partida.
+ * Estrellas de una partida contra Capi. Siempre se gana al menos 1.
+ *   3: ganar sin pedir pistas.   2: ganar con pistas, o hacer tablas.   1: Capi ganó o se terminó la partida.
  */
 export function estrellasDePartida({ resultado, pistas = 0 } = {}) {
   if (resultado === 'gana') return pistas > 0 ? 2 : 3;

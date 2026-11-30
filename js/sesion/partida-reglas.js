@@ -1,6 +1,6 @@
-// Reglas puras de la partida contra Pipo (sin DOM): quién ganó y cómo se llama cada final.
+// Reglas puras de la partida contra Capi (sin DOM): quién ganó y cómo se llama cada final.
 
-export const COLOR_NINO = 'w'; // contra Pipo el niño lleva las blancas; contra un primo puede elegir
+export const COLOR_NINO = 'w'; // contra Capi el niño lleva las blancas; contra un primo puede elegir
 
 /**
  * ¿Terminó la partida? `pos` es una PosicionAjedrez.
