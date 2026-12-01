@@ -49,6 +49,7 @@ export const perfilNuevo = (id, nombre = NOMBRE_INICIAL, avatar = AVATARES_PERFI
   accesorio: null, // el que Capi lleva puesto
   medallas: [], // ids de las medallas ganadas
   repasos: 0, // repasos con Capi terminados
+  yaSabeJugar: false, // pulsó "Ya sé jugar" en la portada: abre la primera isla de la superaventura sin pasar por la aventura
   primos: primosNuevos(), // los primos de Capi: a cuáles ya se les avisó, el récord con cada uno y el Elo estimado
 });
 

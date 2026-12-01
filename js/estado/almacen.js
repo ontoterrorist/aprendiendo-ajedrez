@@ -82,6 +82,13 @@ export class Almacen {
     return r;
   }
 
+  /** El niño (o su adulto) avisa de que ya sabe jugar: la superaventura abre su primera isla sin exigir la aventura. */
+  marcarYaSabeJugar() {
+    if (this.perfil.yaSabeJugar) return;
+    this.perfil.yaSabeJugar = true;
+    this.#guardar();
+  }
+
   cambiarAjuste(clave, valor) {
     this.datos.ajustes[clave] = valor;
     this.#guardar();
