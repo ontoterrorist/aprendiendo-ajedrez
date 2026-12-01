@@ -2186,5 +2186,525 @@ export const INDICE = {
       "c60-e2",
       "c60-e3"
     ]
+  },
+  "c61": {
+    "estrellas": [
+      "c61-linea",
+      "c61-e1",
+      "c61-e2",
+      "c61-e3"
+    ],
+    "ejercicios": [
+      "c61-e1",
+      "c61-e2",
+      "c61-e3"
+    ]
+  },
+  "c62": {
+    "estrellas": [
+      "c62-linea",
+      "c62-e1",
+      "c62-e2",
+      "c62-e3"
+    ],
+    "ejercicios": [
+      "c62-e1",
+      "c62-e2",
+      "c62-e3"
+    ]
+  },
+  "c63": {
+    "estrellas": [
+      "c63-linea",
+      "c63-e1",
+      "c63-e2",
+      "c63-e3"
+    ],
+    "ejercicios": [
+      "c63-e1",
+      "c63-e2",
+      "c63-e3"
+    ]
+  },
+  "c64": {
+    "estrellas": [
+      "c64-linea",
+      "c64-e1",
+      "c64-e2",
+      "c64-e3"
+    ],
+    "ejercicios": [
+      "c64-e1",
+      "c64-e2",
+      "c64-e3"
+    ]
+  },
+  "c65": {
+    "estrellas": [
+      "c65-linea",
+      "c65-e1",
+      "c65-e2",
+      "c65-e3"
+    ],
+    "ejercicios": [
+      "c65-e1",
+      "c65-e2",
+      "c65-e3"
+    ]
+  },
+  "c66": {
+    "estrellas": [
+      "c66-linea",
+      "c66-e1",
+      "c66-e2",
+      "c66-e3"
+    ],
+    "ejercicios": [
+      "c66-e1",
+      "c66-e2",
+      "c66-e3"
+    ]
+  },
+  "c67": {
+    "estrellas": [
+      "c67-linea",
+      "c67-e1",
+      "c67-e2",
+      "c67-e3"
+    ],
+    "ejercicios": [
+      "c67-e1",
+      "c67-e2",
+      "c67-e3"
+    ]
+  },
+  "c68": {
+    "estrellas": [
+      "c68-linea",
+      "c68-e1",
+      "c68-e2",
+      "c68-e3"
+    ],
+    "ejercicios": [
+      "c68-e1",
+      "c68-e2",
+      "c68-e3"
+    ]
+  },
+  "c69": {
+    "estrellas": [
+      "c69-linea",
+      "c69-e1",
+      "c69-e2",
+      "c69-e3"
+    ],
+    "ejercicios": [
+      "c69-e1",
+      "c69-e2",
+      "c69-e3"
+    ]
+  },
+  "c70": {
+    "estrellas": [
+      "c70-linea",
+      "c70-e1",
+      "c70-e2",
+      "c70-e3"
+    ],
+    "ejercicios": [
+      "c70-e1",
+      "c70-e2",
+      "c70-e3"
+    ]
+  },
+  "c71": {
+    "estrellas": [
+      "c71-linea",
+      "c71-e1",
+      "c71-e2",
+      "c71-e3"
+    ],
+    "ejercicios": [
+      "c71-e1",
+      "c71-e2",
+      "c71-e3"
+    ]
+  },
+  "c72": {
+    "estrellas": [
+      "c72-linea",
+      "c72-e1",
+      "c72-e2",
+      "c72-e3"
+    ],
+    "ejercicios": [
+      "c72-e1",
+      "c72-e2",
+      "c72-e3"
+    ]
+  },
+  "c73": {
+    "estrellas": [
+      "c73-linea",
+      "c73-e1",
+      "c73-e2",
+      "c73-e3"
+    ],
+    "ejercicios": [
+      "c73-e1",
+      "c73-e2",
+      "c73-e3"
+    ]
+  },
+  "c74": {
+    "estrellas": [
+      "c74-linea",
+      "c74-e1",
+      "c74-e2",
+      "c74-e3"
+    ],
+    "ejercicios": [
+      "c74-e1",
+      "c74-e2",
+      "c74-e3"
+    ]
+  },
+  "c75": {
+    "estrellas": [
+      "c75-linea",
+      "c75-e1",
+      "c75-e2",
+      "c75-e3"
+    ],
+    "ejercicios": [
+      "c75-e1",
+      "c75-e2",
+      "c75-e3"
+    ]
+  },
+  "c76": {
+    "estrellas": [
+      "c76-linea",
+      "c76-e1",
+      "c76-e2",
+      "c76-e3"
+    ],
+    "ejercicios": [
+      "c76-e1",
+      "c76-e2",
+      "c76-e3"
+    ]
+  },
+  "c77": {
+    "estrellas": [
+      "c77-linea",
+      "c77-e1",
+      "c77-e2",
+      "c77-e3"
+    ],
+    "ejercicios": [
+      "c77-e1",
+      "c77-e2",
+      "c77-e3"
+    ]
+  },
+  "c78": {
+    "estrellas": [
+      "c78-linea",
+      "c78-e1",
+      "c78-e2",
+      "c78-e3"
+    ],
+    "ejercicios": [
+      "c78-e1",
+      "c78-e2",
+      "c78-e3"
+    ]
+  },
+  "c79": {
+    "estrellas": [
+      "c79-linea",
+      "c79-e1",
+      "c79-e2",
+      "c79-e3"
+    ],
+    "ejercicios": [
+      "c79-e1",
+      "c79-e2",
+      "c79-e3"
+    ]
+  },
+  "c80": {
+    "estrellas": [
+      "c80-linea",
+      "c80-e1",
+      "c80-e2",
+      "c80-e3"
+    ],
+    "ejercicios": [
+      "c80-e1",
+      "c80-e2",
+      "c80-e3"
+    ]
+  },
+  "c81": {
+    "estrellas": [
+      "c81-linea",
+      "c81-e1",
+      "c81-e2",
+      "c81-e3"
+    ],
+    "ejercicios": [
+      "c81-e1",
+      "c81-e2",
+      "c81-e3"
+    ]
+  },
+  "c82": {
+    "estrellas": [
+      "c82-linea",
+      "c82-e1",
+      "c82-e2",
+      "c82-e3"
+    ],
+    "ejercicios": [
+      "c82-e1",
+      "c82-e2",
+      "c82-e3"
+    ]
+  },
+  "c83": {
+    "estrellas": [
+      "c83-linea",
+      "c83-e1",
+      "c83-e2",
+      "c83-e3"
+    ],
+    "ejercicios": [
+      "c83-e1",
+      "c83-e2",
+      "c83-e3"
+    ]
+  },
+  "c84": {
+    "estrellas": [
+      "c84-linea",
+      "c84-e1",
+      "c84-e2",
+      "c84-e3"
+    ],
+    "ejercicios": [
+      "c84-e1",
+      "c84-e2",
+      "c84-e3"
+    ]
+  },
+  "c85": {
+    "estrellas": [
+      "c85-linea",
+      "c85-e1",
+      "c85-e2",
+      "c85-e3"
+    ],
+    "ejercicios": [
+      "c85-e1",
+      "c85-e2",
+      "c85-e3"
+    ]
+  },
+  "c86": {
+    "estrellas": [
+      "c86-linea",
+      "c86-e1",
+      "c86-e2",
+      "c86-e3"
+    ],
+    "ejercicios": [
+      "c86-e1",
+      "c86-e2",
+      "c86-e3"
+    ]
+  },
+  "c87": {
+    "estrellas": [
+      "c87-linea",
+      "c87-e1",
+      "c87-e2",
+      "c87-e3"
+    ],
+    "ejercicios": [
+      "c87-e1",
+      "c87-e2",
+      "c87-e3"
+    ]
+  },
+  "c88": {
+    "estrellas": [
+      "c88-linea",
+      "c88-e1",
+      "c88-e2",
+      "c88-e3"
+    ],
+    "ejercicios": [
+      "c88-e1",
+      "c88-e2",
+      "c88-e3"
+    ]
+  },
+  "c89": {
+    "estrellas": [
+      "c89-linea",
+      "c89-e1",
+      "c89-e2",
+      "c89-e3"
+    ],
+    "ejercicios": [
+      "c89-e1",
+      "c89-e2",
+      "c89-e3"
+    ]
+  },
+  "c90": {
+    "estrellas": [
+      "c90-linea",
+      "c90-e1",
+      "c90-e2",
+      "c90-e3"
+    ],
+    "ejercicios": [
+      "c90-e1",
+      "c90-e2",
+      "c90-e3"
+    ]
+  },
+  "c91": {
+    "estrellas": [
+      "c91-linea",
+      "c91-e1",
+      "c91-e2",
+      "c91-e3"
+    ],
+    "ejercicios": [
+      "c91-e1",
+      "c91-e2",
+      "c91-e3"
+    ]
+  },
+  "c92": {
+    "estrellas": [
+      "c92-linea",
+      "c92-e1",
+      "c92-e2",
+      "c92-e3"
+    ],
+    "ejercicios": [
+      "c92-e1",
+      "c92-e2",
+      "c92-e3"
+    ]
+  },
+  "c93": {
+    "estrellas": [
+      "c93-linea",
+      "c93-e1",
+      "c93-e2",
+      "c93-e3"
+    ],
+    "ejercicios": [
+      "c93-e1",
+      "c93-e2",
+      "c93-e3"
+    ]
+  },
+  "c94": {
+    "estrellas": [
+      "c94-linea",
+      "c94-e1",
+      "c94-e2",
+      "c94-e3"
+    ],
+    "ejercicios": [
+      "c94-e1",
+      "c94-e2",
+      "c94-e3"
+    ]
+  },
+  "c95": {
+    "estrellas": [
+      "c95-linea",
+      "c95-e1",
+      "c95-e2",
+      "c95-e3"
+    ],
+    "ejercicios": [
+      "c95-e1",
+      "c95-e2",
+      "c95-e3"
+    ]
+  },
+  "c96": {
+    "estrellas": [
+      "c96-linea",
+      "c96-e1",
+      "c96-e2",
+      "c96-e3"
+    ],
+    "ejercicios": [
+      "c96-e1",
+      "c96-e2",
+      "c96-e3"
+    ]
+  },
+  "c97": {
+    "estrellas": [
+      "c97-linea",
+      "c97-e1",
+      "c97-e2",
+      "c97-e3"
+    ],
+    "ejercicios": [
+      "c97-e1",
+      "c97-e2",
+      "c97-e3"
+    ]
+  },
+  "c98": {
+    "estrellas": [
+      "c98-linea",
+      "c98-e1",
+      "c98-e2",
+      "c98-e3"
+    ],
+    "ejercicios": [
+      "c98-e1",
+      "c98-e2",
+      "c98-e3"
+    ]
+  },
+  "c99": {
+    "estrellas": [
+      "c99-linea",
+      "c99-e1",
+      "c99-e2",
+      "c99-e3"
+    ],
+    "ejercicios": [
+      "c99-e1",
+      "c99-e2",
+      "c99-e3"
+    ]
+  },
+  "c100": {
+    "estrellas": [
+      "c100-linea",
+      "c100-e1",
+      "c100-e2",
+      "c100-e3"
+    ],
+    "ejercicios": [
+      "c100-e1",
+      "c100-e2",
+      "c100-e3"
+    ]
   }
 };
