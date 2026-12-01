@@ -4,16 +4,16 @@
 //   temperatura: por debajo de 1 juega más seguro, por encima más suelto (un toque de carácter, no de fuerza).
 //   paleta:      `acento` es el color de su tarjeta (se lee bien sobre el tema oscuro); la bufanda y el accesorio están en el arte.
 //   homenaje:    de quién viene el nombre: `apellido` del jugador real (el nombre es una variación amistosa de él) y `quien`, la frase para niños.
-//   desbloqueo:  { unidad } al completar esa unidad · { tacticas: n } al sumar n estrellas en Tácticas (cada isla da hasta 3, así que
+//   desbloqueo:  {} desde el principio (los tres primeros) · { unidad } al completar esa unidad · { tacticas: n } al sumar n estrellas en Tácticas (cada isla da hasta 3, así que
 //                el máximo es 18) · { victoriaSobre: id } además, haberle ganado a ese primo.
 
 export const PRIMOS = [
   { id: 'pupi', nombre: 'Gomi', genero: 'f', elo: 800, estilo: 'natural', temperatura: 1.1, personalidad: 'Extrovertida y risueña: todo la entusiasma.',
-    paleta: { acento: '#ffd23d' }, rasgos: ['extrovertida', 'coletas'], homenaje: { apellido: 'Gómez', quien: 'Javiera Gómez, ajedrecista de Chile' }, desbloqueo: { unidad: 'u10' } },
+    paleta: { acento: '#ffd23d' }, rasgos: ['extrovertida', 'coletas'], homenaje: { apellido: 'Gómez', quien: 'Javiera Gómez, ajedrecista de Chile' }, desbloqueo: {} },
   { id: 'pepo', nombre: 'Morovi', genero: 'm', elo: 900, estilo: 'natural', temperatura: 1.1, personalidad: 'Dormilón y despistado: sueña con siestas.',
-    paleta: { acento: '#7fa8e6' }, rasgos: ['dormilón', 'gorro de dormir'], homenaje: { apellido: 'Morovic', quien: 'Iván Morovic, gran maestro de Chile' }, desbloqueo: { unidad: 'u14' } },
+    paleta: { acento: '#7fa8e6' }, rasgos: ['dormilón', 'gorro de dormir'], homenaje: { apellido: 'Morovic', quien: 'Iván Morovic, gran maestro de Chile' }, desbloqueo: {} },
   { id: 'pipa', nombre: 'Menchi', genero: 'f', elo: 1000, estilo: 'natural', temperatura: 1, personalidad: 'Artista soñadora: ve colores en el tablero.',
-    paleta: { acento: '#35c9b5' }, rasgos: ['artista', 'boina'], homenaje: { apellido: 'Menchik', quien: 'Vera Menchik, la primera campeona mundial de ajedrez' }, desbloqueo: { unidad: 't01' } },
+    paleta: { acento: '#35c9b5' }, rasgos: ['artista', 'boina'], homenaje: { apellido: 'Menchik', quien: 'Vera Menchik, la primera campeona mundial de ajedrez' }, desbloqueo: {} },
   { id: 'pipon', nombre: 'Fischi', genero: 'm', elo: 1100, estilo: 'natural', temperatura: 1, personalidad: 'Deportista musculoso: todo es entrenamiento.',
     paleta: { acento: '#ff8a2b' }, rasgos: ['deportista', 'cinta en la frente'], homenaje: { apellido: 'Fischer', quien: 'Bobby Fischer, campeón del mundo en 1972' }, desbloqueo: { unidad: 't02' } },
   { id: 'pipina', nombre: 'Muzi', genero: 'f', elo: 1200, estilo: 'natural', temperatura: 1, personalidad: 'Científica nerd: cada partida es un experimento.',

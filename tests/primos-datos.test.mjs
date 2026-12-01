@@ -89,31 +89,28 @@ test('los archivos de datos de los primos y sus reglas de desbloqueo apuntan a u
 const perfilCon = (completas = [], record = {}) => ({ ...perfilNuevo('p1'), unidadesCompletas: completas, primos: { ...limpiarPrimos(null), record } });
 const ids = (estado) => primosDesbloqueados(estado);
 
-test('sin haber jugado nada no hay ningún primo desbloqueado', () => {
-  assert.deepEqual(ids(estadoDeDesbloqueo(perfilCon())), []);
+const INICIALES = ['pupi', 'pepo', 'pipa']; // Gomi, Morovi y Menchi: abiertos desde el primer día
+
+test('sin haber jugado nada ya están los tres primeros primos (Gomi, Morovi y Menchi)', () => {
+  assert.deepEqual(ids(estadoDeDesbloqueo(perfilCon())), INICIALES);
+  assert.deepEqual(INICIALES.map((id) => primoPorId(id).desbloqueo), [{}, {}, {}]);
 });
 
-test('Gomi se desbloquea al completar la unidad 10 y Morovi la 14', () => {
-  assert.deepEqual(ids(estadoDeDesbloqueo(perfilCon(['u10']))), ['pupi']);
-  assert.deepEqual(ids(estadoDeDesbloqueo(perfilCon(['u10', 'u14']))), ['pupi', 'pepo']);
-  assert.deepEqual(ids(estadoDeDesbloqueo(perfilCon(['u14']))), ['pepo']); // cada uno por su cuenta
-});
-
-test('de Menchi a Talito se desbloquean con las tácticas 1 a 6, en orden', () => {
-  const orden = ['pipa', 'pipon', 'pipina', 'popo', 'pepa', 'pipolo'];
+test('de Fischi a Talito se desbloquean con las tácticas 2 a 6, en orden', () => {
+  const orden = ['pipon', 'pipina', 'popo', 'pepa', 'pipolo'];
   orden.forEach((id, i) => {
-    assert.equal(primoPorId(id).desbloqueo.unidad, `t0${i + 1}`);
-    assert.deepEqual(ids(estadoDeDesbloqueo(perfilCon([`t0${i + 1}`]))), [id]);
+    assert.equal(primoPorId(id).desbloqueo.unidad, `t0${i + 2}`);
+    assert.deepEqual(ids(estadoDeDesbloqueo(perfilCon([`t0${i + 2}`]))), [...INICIALES, id]);
   });
 });
 
 test('de 1600 a 1900 se desbloquean con 12, 14, 16 y 18 estrellas de Tácticas', () => {
   const con = (notasTacticas) => ids(estadoDeDesbloqueo(perfilCon(), { notasTacticas }));
-  assert.deepEqual(con(11), []);
-  assert.deepEqual(con(12), ['pipita']);
-  assert.deepEqual(con(14), ['pipita', 'pipote']);
-  assert.deepEqual(con(16), ['pipita', 'pipote', 'pipeta']);
-  assert.deepEqual(con(18), ['pipita', 'pipote', 'pipeta', 'pipin']); // Gapri pide además ganarle a Vasqui
+  assert.deepEqual(con(11), INICIALES);
+  assert.deepEqual(con(12), [...INICIALES, 'pipita']);
+  assert.deepEqual(con(14), [...INICIALES, 'pipita', 'pipote']);
+  assert.deepEqual(con(16), [...INICIALES, 'pipita', 'pipote', 'pipeta']);
+  assert.deepEqual(con(18), [...INICIALES, 'pipita', 'pipote', 'pipeta', 'pipin']); // Gapri pide además ganarle a Vasqui
 });
 
 test('Gapri pide 18 estrellas y haberle ganado a Vasqui', () => {
@@ -130,10 +127,10 @@ test('el modo profesor desbloquea todos los primos', () => {
 });
 
 test('primosSinAvisar devuelve solo los que no se celebraron todavía', () => {
-  const estado = estadoDeDesbloqueo(perfilCon(['u10', 'u14']));
-  assert.deepEqual(primosSinAvisar(estado, []), ['pupi', 'pepo']);
-  assert.deepEqual(primosSinAvisar(estado, ['pupi']), ['pepo']);
-  assert.deepEqual(primosSinAvisar(estado, ['pupi', 'pepo']), []);
+  const estado = estadoDeDesbloqueo(perfilCon());
+  assert.deepEqual(primosSinAvisar(estado, []), INICIALES);
+  assert.deepEqual(primosSinAvisar(estado, ['pupi']), ['pepo', 'pipa']);
+  assert.deepEqual(primosSinAvisar(estado, INICIALES), []);
 });
 
 // ---------- Elo del niño ----------
