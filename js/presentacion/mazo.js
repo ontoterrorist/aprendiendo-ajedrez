@@ -1,4 +1,4 @@
-// Motor de diapositivas ("mazo"): navegación con flechas, deslizando el dedo o con botones grandes,
+// Motor de diapositivas ("mazo"): navegación con flechas o espacio, deslizando el dedo o con botones grandes,
 // barra de puntos, transiciones suaves y la puerta de los ejercicios (hay que resolverlos o pedir que Capi los muestre).
 //
 // Una "vista" es lo que devuelve crearVista(diapositiva):
@@ -8,6 +8,7 @@ import { h } from '../ui/dom.js';
 import { icono } from '../ui/iconos.js';
 import { idsDeDiapositiva } from '../lecciones.js';
 import { TEXTOS } from '../textos/interfaz.js';
+import { accionDeTecla } from './teclas.js';
 
 const DURACION_TRANSICION = 280;
 const UMBRAL_DESLIZAR = 60; // px
@@ -143,9 +144,10 @@ export class Mazo {
     escuchar(siguiente, 'click', () => this.siguiente());
 
     escuchar(document, 'keydown', (ev) => {
-      if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
-      if (ev.key === 'ArrowRight') { ev.preventDefault(); this.siguiente(); }
-      else if (ev.key === 'ArrowLeft') { ev.preventDefault(); this.atras(); }
+      const accion = accionDeTecla(ev);
+      if (!accion) return;
+      ev.preventDefault(); // que el espacio no baje la página
+      this[accion]();
     });
 
     // Deslizar el dedo. En los ejercicios, el tablero es de las piezas: un gesto que empieza ahí no cambia de diapositiva.
