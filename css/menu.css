@@ -37,6 +37,7 @@
 .herramienta[data-herramienta="reloj"] { --chip: #46d3a2; }
 .herramienta[data-herramienta="chuleta"] { --chip: #c39bff; }
 .herramienta[data-herramienta="lichess"] { --chip: #ffa94d; }
+.herramienta[data-herramienta="superaventura"] { --chip: #ff7a7a; }
 .herramienta[data-herramienta="tacticas"] { --chip: #ff9f43; }
 .herramienta[data-herramienta="aperturas"] { --chip: #6a9bff; }
 .herramienta[data-herramienta="clasicas"] { --chip: #62d6e0; }

@@ -31,10 +31,10 @@ test('calificación de la unidad y desbloqueo en orden', () => {
   assert.equal(calificacionUnidad(30, 10), 3);
   assert.equal(calificacionUnidad(20, 10), 2);
   assert.equal(calificacionUnidad(5, 10), 1);
-  assert.equal(unidadAbierta(1, 0), true);
-  assert.equal(unidadAbierta(2, 0), false);
-  assert.equal(unidadAbierta(2, 1), true);
-  assert.equal(unidadAbierta(5, 0, true), true, 'el modo profesor abre todo');
+  assert.equal(unidadAbierta(true, 0), true, 'la primera de una zona no espera a nadie');
+  assert.equal(unidadAbierta(false, 0), false);
+  assert.equal(unidadAbierta(false, 1), true);
+  assert.equal(unidadAbierta(false, 0, true), true, 'el modo profesor abre todo');
 });
 
 test('almacén: guarda la mejor puntuación, no la última', () => {
