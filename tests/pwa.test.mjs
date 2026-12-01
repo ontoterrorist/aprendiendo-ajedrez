@@ -13,6 +13,11 @@ test('precache.json está al día (si falla: node tools/precache.mjs)', async ()
   assert.deepEqual(guardado, actual);
 });
 
+test('sw.js lleva la misma versión que precache.json (si no, el navegador nunca actualiza el worker; si falla: node tools/precache.mjs)', async () => {
+  const { version } = JSON.parse(await readFile(RUTA_PRECACHE, 'utf8'));
+  assert.match(await leer('sw.js'), new RegExp(`const VERSION_DEL_SITIO = '${version}';`));
+});
+
 test('la lista guarda lo imprescindible y deja fuera pruebas y herramientas', async () => {
   const { archivos } = await calcularPrecache();
   for (const a of ['index.html', 'manifest.json', 'js/app.js', 'js/vendor/chess.js', 'css/base.css', 'data/lecciones/u15.js', 'assets/icono.svg']) {

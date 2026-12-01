@@ -4,10 +4,25 @@ const ESPERA_MAXIMA = 4000; // ms: aunque la página no se quede quieta, el regi
 
 let registro = null; // la promesa del registro: se crea una sola vez, la pida quien la pida
 
+/**
+ * Si una versión nueva de la app toma el control de una página que ya tenía otra, la página abierta sigue mostrando la vieja:
+ * se recarga una vez para estrenar la nueva. En la primera visita (sin worker previo) no recarga nada.
+ */
+function recargarAlActualizar() {
+  if (!navigator.serviceWorker.controller) return;
+  let recargada = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (recargada) return;
+    recargada = true;
+    location.reload();
+  });
+}
+
 async function registrar() {
   if (!('serviceWorker' in navigator)) return null;
   // Mientras se desarrolla, un caché que sirve archivos viejos solo estorba: en local se activa con ?sw
   if (ES_LOCAL && !new URLSearchParams(location.search).has('sw')) return null;
+  recargarAlActualizar();
   try {
     return await navigator.serviceWorker.register('sw.js', { scope: './' }); // relativo: sirve en /repo/ igual que en la raíz
   } catch {

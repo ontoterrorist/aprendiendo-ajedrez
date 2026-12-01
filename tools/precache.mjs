@@ -38,10 +38,15 @@ export async function calcularPrecache() {
 }
 
 export const RUTA_PRECACHE = join(RAIZ, 'precache.json');
+export const RUTA_SW = join(RAIZ, 'sw.js');
 export const aTexto = (datos) => `${JSON.stringify(datos, null, 2)}\n`;
+
+/** sw.js con la versión escrita en su línea marcada con `// @version` (así sus bytes cambian con cada versión del sitio). */
+export const conVersion = (sw, version) => sw.replace(/^(const VERSION_DEL_SITIO = ')[^']*(';.*\/\/ @version)$/m, `$1${version}$2`);
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) { // solo al ejecutarlo, no al importarlo
   const datos = await calcularPrecache();
   await writeFile(RUTA_PRECACHE, aTexto(datos));
+  await writeFile(RUTA_SW, conVersion(await readFile(RUTA_SW, 'utf8'), datos.version));
   console.log(`precache.json: ${datos.archivos.length} archivos, versión ${datos.version}`);
 }
