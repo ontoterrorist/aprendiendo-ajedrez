@@ -31,6 +31,12 @@ const botonGrande = (texto, iconoId, ruta, rol) => h('button', {
   class: 'boton boton-principal boton-grande', type: 'button', 'data-rol': rol, onClick: irA(ruta),
 }, icono(iconoId, 30), texto);
 
+/** Para quien ya conoce las piezas: se salta la aventura y va directo a la superaventura (que le abre su primera isla). */
+const botonYaSe = (almacen) => h('button', {
+  class: 'boton boton-suave inicio-ya-se', type: 'button', 'data-rol': 'ya-se-jugar',
+  onClick: () => { almacen.marcarYaSabeJugar(); location.hash = rutaDeZona('superaventura'); },
+}, icono('estrella', 26), T.yaSe);
+
 function mosaico(z, datos) {
   const islas = unidadesDeZona(z.id);
   const hechas = islas.filter((u) => datos.get(u.id).nota > 0).length;
@@ -53,7 +59,8 @@ export async function mostrarInicio({ shell, almacen }) {
       h('p', { class: 'inicio-lema' }, T.lema),
       elenco(desbloqueados),
       h('p', { class: 'inicio-saludo' }, T.saludo),
-      h('div', { class: 'inicio-botones' }, botonGrande(T.aprender, 'cohete', RUTA_MAPA, 'aprender'), botonGrande(T.jugar, 'primos', RUTA_PRIMOS, 'jugar'))),
+      h('div', { class: 'inicio-botones' }, botonGrande(T.aprender, 'cohete', RUTA_MAPA, 'aprender'), botonGrande(T.jugar, 'primos', RUTA_PRIMOS, 'jugar')),
+      botonYaSe(almacen)),
     h('section', { class: 'inicio-zonas', 'aria-labelledby': 'inicio-zonas-titulo' },
       h('h3', { id: 'inicio-zonas-titulo', class: 'inicio-zonas-titulo' }, T.tituloZonas),
       h('ul', { class: 'inicio-zonas-lista' }, ZONAS.map((z) => mosaico(z, datos)))));
