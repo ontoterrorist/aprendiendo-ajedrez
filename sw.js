@@ -3,7 +3,7 @@
 // La lista de archivos y la versión están en precache.json (la genera tools/precache.mjs).
 // Este número lo escribe tools/precache.mjs. Existe para que sw.js cambie de bytes en cada versión: el navegador solo
 // actualiza el worker si el archivo cambió, y sin esto se quedaría para siempre con el worker (y la caché) viejos.
-const VERSION_DEL_SITIO = '0722dbfe9a6f'; // @version
+const VERSION_DEL_SITIO = '45aec106982b'; // @version
 const PREFIJO = 'aprendiendo-ajedrez-';
 const base = (ruta) => new URL(ruta, self.registration.scope).href;
 
