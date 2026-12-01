@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { ZONAS, UNIDADES, unidadesDeZona, unidadPorId, zonaPorId } from '../data/unidades.js';
 
-test('hay cuatro zonas con las cantidades esperadas', () => {
-  assert.deepEqual(ZONAS.map((z) => [z.id, unidadesDeZona(z.id).length]), [['aventura', 15], ['tacticas', 6], ['aperturas', 4], ['clasicas', 20]]);
+test('hay cinco zonas con las cantidades esperadas', () => {
+  assert.deepEqual(ZONAS.map((z) => [z.id, unidadesDeZona(z.id).length]), [['aventura', 15], ['superaventura', 40], ['tacticas', 6], ['aperturas', 4], ['clasicas', 100]]);
 });
 
 test('los ids son unicos y todo id tiene su archivo de leccion', () => {
@@ -22,8 +22,13 @@ test('cada unidad apunta a una zona real y se numera desde 1 dentro de su zona',
   }
 });
 
-test('las islas nuevas son libres; la aventura mantiene su orden', () => {
-  for (const z of ZONAS) assert.equal(z.libre, z.id !== 'aventura', z.id);
+test('las islas nuevas son libres; la aventura y la superaventura mantienen su orden', () => {
+  for (const z of ZONAS) assert.equal(z.libre, !['aventura', 'superaventura'].includes(z.id), z.id);
+});
+
+test('la superaventura se abre con la última unidad de la aventura', () => {
+  const { requiere } = zonaPorId('superaventura');
+  assert.equal(requiere, unidadesDeZona('aventura').at(-1).id);
 });
 
 test('unidadPorId encuentra y no inventa', () => {

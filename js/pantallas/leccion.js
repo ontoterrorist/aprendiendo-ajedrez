@@ -50,7 +50,7 @@ export async function mostrarLeccion(app, id) {
 
 /** Repaso con Capi: los ejercicios que quedaron difíciles. Si no hay ninguno, vuelve al mapa con un aviso amable. */
 export async function mostrarRepaso(app) {
-  const catalogo = await catalogoEjercicios();
+  const catalogo = await catalogoEjercicios(app.almacen.perfil);
   const lista = ejerciciosParaRepasar(app.almacen.perfil, catalogo);
   if (!lista.length) {
     app.aviso = TEXTOS.repasoVacio;
@@ -71,7 +71,7 @@ function ganarMedallas(almacen, catalogo) {
 
 async function montarMazo(app, leccion, meta, alCompletar) {
   const { shell, almacen, avatar, sonido } = app;
-  const catalogo = await catalogoEjercicios();
+  const catalogo = await catalogoEjercicios(almacen.perfil, meta.id);
 
   shell.pantalla('leccion');
   shell.escena.replaceChildren();

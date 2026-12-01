@@ -29,7 +29,7 @@ export function calificacionUnidad(suma, totalEjercicios) {
   return 1;
 }
 
-/** Una unidad abre la siguiente cuando gana al menos 1 estrella. El modo profesor abre todo. */
-export function unidadAbierta(numero, estrellasDeLaAnterior, profesor = false) {
-  return profesor || numero === 1 || estrellasDeLaAnterior >= 1;
+/** Una unidad abre la siguiente cuando gana al menos 1 estrella. La primera de una zona no espera a nadie. El modo profesor abre todo. */
+export function unidadAbierta(esPrimera, estrellasDeLaAnterior, profesor = false) {
+  return profesor || esPrimera || estrellasDeLaAnterior >= 1;
 }

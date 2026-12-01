@@ -1,4 +1,5 @@
 // Carga de lecciones. Las lecciones son datos puros (data/lecciones/uNN.js).
+import { INDICE } from '../data/indice.js';
 import { UNIDADES } from '../data/unidades.js';
 
 export const ejerciciosDe = (diapositiva) =>
@@ -23,9 +24,14 @@ export function preparar(leccion) {
   return leccion;
 }
 
-/** Todos los ejercicios de las lecciones disponibles: [{ ej, unidad }]. Lo usan las medallas y el repaso. */
-export async function catalogoEjercicios() {
-  const lecciones = await Promise.all(UNIDADES.filter((u) => u.disponible).map((u) => cargarLeccion(u.id)));
+/**
+ * Los ejercicios de las unidades donde el niño ya tiene algún resultado: [{ ej, unidad }]. Lo usan las medallas y el repaso,
+ * y ambos exigen un resultado previo (estrellas) en el ejercicio; por eso no hace falta bajar las más de cien lecciones sin tocar.
+ * `enCurso` es la unidad que se está jugando ahora: todavía no tiene resultados, pero los tendrá al terminar.
+ */
+export async function catalogoEjercicios(perfil, enCurso = null) {
+  const jugadas = UNIDADES.filter((u) => u.disponible && (u.id === enCurso || INDICE[u.id].estrellas.some((id) => perfil.ejercicios[id])));
+  const lecciones = await Promise.all(jugadas.map((u) => cargarLeccion(u.id)));
   return lecciones.flatMap((l) => l.diapositivas.flatMap(ejerciciosDe).map((ej) => ({ ej, unidad: l.id })));
 }
 

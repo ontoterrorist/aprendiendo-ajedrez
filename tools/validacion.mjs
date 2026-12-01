@@ -7,6 +7,7 @@ import { TIPOS_ERROR } from '../js/reglas/diagnostico.js';
 import { efectosDeMover } from '../js/reglas/movimiento-libre.js';
 import { NIVELES } from '../js/motor/niveles.js';
 import { ejerciciosDe, idsDeDiapositiva } from '../js/lecciones.js';
+import { zonaPorId } from '../data/unidades.js';
 import { compilarLinea, sanesDe } from '../js/reglas/linea.js';
 
 const OBJETIVOS = ['llega', 'captura', 'mate1', 'corona', 'salJaque', 'recoge', 'toca'];
@@ -208,8 +209,9 @@ export function validarLeccion(leccion, meta) {
   });
 
   const ejercicios = ds.flatMap(ejerciciosDe);
-  if (meta.zona === 'aventura') {
-    if (ejercicios.length < 8 || ejercicios.length > 15) mal(`tiene ${ejercicios.length} ejercicios (deben ser de 8 a 15)`);
+  const rango = zonaPorId(meta.zona).rangoEjercicios;
+  if (rango) {
+    if (ejercicios.length < rango[0] || ejercicios.length > rango[1]) mal(`tiene ${ejercicios.length} ejercicios (deben ser de ${rango[0]} a ${rango[1]})`);
   } else if (!ds.some((d) => idsDeDiapositiva(d).length)) {
     mal('no da ninguna estrella: agrega ejercicios o una línea');
   }
