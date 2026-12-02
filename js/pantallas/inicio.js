@@ -54,7 +54,6 @@ export async function mostrarInicio({ shell, almacen }) {
 
   const el = h('div', { class: 'inicio' },
     h('section', { class: 'inicio-heroe' },
-      h('div', { class: 'inicio-suelo', 'aria-hidden': 'true' }),
       h('h2', { class: 'inicio-titulo' }, TEXTOS.titulo),
       h('p', { class: 'inicio-lema' }, T.lema),
       elenco(desbloqueados),
