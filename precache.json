@@ -1,5 +1,5 @@
 {
-  "version": "5aed5fb256c5",
+  "version": "d3796b0353ff",
   "archivos": [
     "assets/accesorios/antifaz-cabeza.png",
     "assets/accesorios/antorcha-delante.png",
@@ -29,6 +29,7 @@
     "assets/apilados/medalla-rey-del-tablero.png",
     "assets/apilados/medalla-sin-pistas.png",
     "assets/apilados/pipo.png",
+    "assets/fondo-portada.png",
     "assets/fondo.svg",
     "assets/icono-192.png",
     "assets/icono-512.png",
