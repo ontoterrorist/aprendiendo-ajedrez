@@ -36,12 +36,12 @@ export default {
             {
               nombre: '2…dxc4: el Gambito Aceptado',
               san: 'dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6',
-              di: 'Las negras comen el peón, pero las blancas sacan piezas y lo recuperan con el alfil en c4. Quedan con más espacio en el centro y las negras con un juego más sencillo.',
+              di: 'Las negras comen el peón, pero las blancas sacan piezas y lo recuperan con el alfil en c4. Quedan con algo más de espacio en el centro, una ventaja pequeña.',
             },
             {
               nombre: '2…c6: la Defensa Eslava',
               san: 'c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5',
-              di: 'Con c6 las negras defienden d5 con un peón y dejan libre su alfil de c8 para salir al lado de afuera. Es una defensa muy sólida. Las blancas siguen sacando piezas.',
+              di: 'Con c6 las negras defienden d5 con un peón y dejan libre su alfil de c8 para salir al lado de afuera. Es una defensa muy sólida. Con a4 las blancas frenan ...b5 y se preparan para recuperar el peón.',
             },
             {
               nombre: '2…Nf6: cambio en d5',
@@ -67,7 +67,7 @@ export default {
         },
         {
           san: 'O-O Nf3',
-          di: 'Las negras enrocan: rey a salvo. Las blancas sacan el caballo a f3, que vigila el centro y deja listo el camino para enrocar también.',
+          di: 'Las negras enrocan: rey a salvo. Las blancas sacan el caballo a f3, que vigila el centro y acerca a tu rey al enroque.',
           hacer: [{ marcar: ['g8', 'f8'], tipo: 'luz' }],
         },
         {
@@ -87,7 +87,7 @@ export default {
         },
         {
           san: 'Nd5 Bxe7 Qxe7',
-          di: 'El caballo negro va a d5 para cambiar piezas y respirar. Los alfiles se cambian en e7. Las blancas enrocan enseguida: posición cómoda y plan claro.',
+          di: 'El caballo negro va a d5 para cambiar piezas y respirar. Los alfiles se cambian en e7. Las blancas enrocarán enseguida: posición cómoda y plan claro.',
           hacer: [{ flecha: ['g5', 'e7'] }],
         },
       ],

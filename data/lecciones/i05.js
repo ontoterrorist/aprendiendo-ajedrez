@@ -5,7 +5,7 @@
 //   Fuente: curso "The High Pressure Alapin Sicilian" (Christiansen), incluidas las variantes 5…Bg4, 5…Nc6 y 6…Nc6.
 // Línea 3 (Rossolimo 3…g6): 2.Nf3 Nc6 3.Bb5 g6 4.Bxc6 bxc6 5.O-O Bg7 6.Re1 Nf6 7.e5 Nd5 8.c4 Nc7 9.b3 O-O 10.Bb2 d6 11.exd6 exd6 12.Bxg7 Kxg7 · fianchetto.
 //   Fuentes: "How to beat the Sicilian defence" (Jones: 6…e5 y 6…Nh6), "Dangerous Weapons: The Anti-Sicilians" y "Opening Trends in Sicilian" (Avrukh: 3…e6), Marin ("Learn the Endgame with Ulf Andersson": 9.d4).
-// Stockfish (prof. 16): todas las posiciones finales de las líneas y de las variantes quedan entre −0,0 y +0,8, es decir, parejas o con ligera ventaja blanca.
+// Stockfish (prof. 16): todas las posiciones finales de las líneas y de las variantes quedan entre −0,1 y +0,8, es decir, parejas o con ligera ventaja blanca.
 // Nota: la línea "3…e6 4.O-O Nge7 5.Re1 a6 6.Bf1" propuesta al encargar la lección no aparece en los PGN y se reemplazó por la línea de Avrukh 5…Nd4.
 // Las explicaciones son de Capi (originales, CC BY 4.0).
 
@@ -26,7 +26,7 @@ export default {
       titulo: 'Alapin: 2.c3 contra 2…Nf6',
       cabecera: 'Siciliana Alapin · 2…Nf6 · con blancas · peones centrales',
       lado: 'w',
-      intro: 'Con las blancas, tú eliges cómo enfrentar la Siciliana. Con 2.c3 preparas d4 para armar un centro firme de peones, sin entrar en la teoría más pesada. Las negras responderán solas.',
+      intro: 'Con las blancas, tú eliges cómo enfrentar la Siciliana. Con 2.c3 preparas d4 para armar un centro firme de peones, sin entrar en la teoría más pesada.',
       pasos: [
         {
           san: 'e4 c5',
@@ -35,7 +35,7 @@ export default {
         },
         {
           san: 'c3 Nf6',
-          di: 'Esta es la Alapin: c3 prepara d4 con un peón que lo protege. El caballo negro sale a f6 y ataca tu peón de e4.',
+          di: 'Esta es la Alapin: c3 prepara d4 y deja a ese peón protegido. El caballo negro sale a f6 y ataca tu peón de e4.',
           hacer: [{ marcar: ['c3'], tipo: 'sol' }, { flecha: ['f6', 'e4'] }],
         },
         {
@@ -101,7 +101,7 @@ export default {
         },
         {
           san: 'Nxb3 Qxb3',
-          di: 'Las negras cambian el alfil; recapturas con la dama, que queda muy activa y presiona al caballo de b6. Aún no enrocaste, pero tienes la iniciativa.',
+          di: 'Las negras cambian el alfil; recapturas con la dama, que queda muy activa y presiona al caballo de b6. Aún no enrocaste, así que cuida a tu rey.',
           hacer: [{ flecha: ['b3', 'b6'] }],
         },
         {
@@ -163,19 +163,19 @@ export default {
         },
         {
           san: 'e6 Na3',
-          di: 'Esta es la idea: Na3 prepara el salto a c4 para atacar a la dama. Es un caballo en el borde, pero allí va hacia una casilla excelente.',
+          di: 'Esta es la idea: Na3 es un caballo en el borde, pero desde allí salta a b5 o a c4, casillas muy activas.',
           hacer: [{ flecha: ['a3', 'c4'] }],
           variantes: [
             {
               nombre: '6…Nc6: cambiar en d4',
               san: 'Nc6 Be3 cxd4 Nb5 Qd8 Nbxd4 Nd5 Nxc6 bxc6 Bd2',
-              di: 'Si las negras desarrollan primero, Be3 sostiene d4. Tras ...cxd4, Nb5 ataca a la dama y, con los cambios en c6, a las negras les quedan peones separados en el flanco de dama.',
+              di: 'Si las negras desarrollan primero, Be3 sostiene d4. Tras ...cxd4, Nb5 amenaza Nc7+ y la dama se retira; al final a las negras les quedan peones aislados (a7 y c6).',
             },
           ],
         },
         {
           san: 'Qd8 Nc4',
-          di: 'La dama negra retrocede y tu caballo llega a c4, mirando hacia d6 y e5. Ganaste tiempos sin hacer nada complicado.',
+          di: 'La dama negra retrocede y tu caballo llega a c4, mirando hacia d6 y e5. Ganaste tiempo sin hacer nada complicado.',
           hacer: [{ marcar: ['c4'], tipo: 'sol' }],
         },
         {
@@ -205,7 +205,7 @@ export default {
         },
         {
           san: 'O-O',
-          di: 'Las negras enrocan y el centro queda equilibrado. Tú tienes piezas bien colocadas y un plan claro: enrocar largo y mover los peones del flanco.',
+          di: 'Las negras enrocan. Stockfish da una ligera ventaja a las blancas: tienes piezas activas y un plan claro, enrocar largo.',
           hacer: [{ marcar: ['g8'], tipo: 'luz' }],
         },
       ],
@@ -225,7 +225,7 @@ export default {
         },
         {
           san: 'Nf3 Nc6',
-          di: 'Sacas el caballo y las negras desarrollan el suyo a c6, que defiende e5 y presiona d4. Es el momento de la jugada propia de esta apertura.',
+          di: 'Sacas el caballo y las negras desarrollan el suyo a c6, que defiende e5 y presiona d4. Ahora llega la jugada clave de esta apertura.',
           hacer: [{ flecha: ['c6', 'e5'] }, { flecha: ['c6', 'd4'] }],
         },
         {
@@ -247,7 +247,7 @@ export default {
         },
         {
           san: 'bxc6 O-O',
-          di: 'Las negras recapturan con el peón de b7 y quedan con dos peones en la columna c: ¡peones doblados! Es una debilidad para el resto de la partida.',
+          di: 'Las negras recapturan con el peón de b7 y quedan con dos peones en la columna c: ¡peones doblados! Será una pequeña debilidad durante toda la partida.',
           hacer: [{ marcar: ['c5', 'c6'], tipo: 'x' }],
         },
         {
@@ -317,7 +317,7 @@ export default {
       modo: 'suelta',
       pasos: [
         { di: 'Las negras jugaron ...c5 y vigilan la casilla d4.', hacer: [{ flecha: ['c5', 'd4'] }, { marcar: ['d4'], tipo: 'objetivo' }] },
-        { di: 'Alapin: juegas c3 para jugar d4 con un peón que lo protege.', hacer: [{ limpiar: true }, { mover: ['c2', 'c3'] }, { flecha: ['c3', 'd4'] }] },
+        { di: 'Alapin: juegas c3 para preparar d4 con un peón que lo proteja.', hacer: [{ limpiar: true }, { mover: ['c2', 'c3'] }, { flecha: ['c3', 'd4'] }] },
         { di: 'Después de d4 tienes dos peones en el centro: d4 y e4.', hacer: [{ limpiar: true }, { mover: ['d2', 'd4'] }, { marcar: ['d4', 'e4'], tipo: 'sol' }] },
         { di: 'Rossolimo: sacas el caballo y las negras sacan el suyo a c6.', hacer: [{ reiniciar: true }, { mover: ['g1', 'f3'] }, { mover: ['b8', 'c6'] }] },
         { di: 'Con Bb5 atacas ese caballo, que defiende el centro negro.', hacer: [{ mover: ['f1', 'b5'] }, { flecha: ['b5', 'c6'] }] },

@@ -7,7 +7,7 @@
 // "Starting Out: The Scotch Game" (Emms) y "Short and Sweet: 1.e4 e5" (Gustafsson). Cada jugada de las líneas principales salió del explorador.
 // Comprobado con Stockfish (prof. 16): 6.Qd5 en la trampa 1 amenaza mate (tras 6…d6 es mate en 2, tras 6…Nh6 7.Bxh6 gxh6 8.Qxf7# también); la defensa correcta 6…Nh6 7.Bxh6 O-O deja a las
 // blancas algo mejor (+0,5). Trampa 2: tras 5…Bc5 6.e5 las blancas ya están mejor (+2,4) y después de 7.Re1 Nge7 8.Nh4 la dama pierde (+8). Trampa 3: 5…Nf6 6.Nf5 da +3 y 6…Qh5 7.Be2 Qg6 8.Nh4 da +8;
-// la defensa 5…Bb4 queda igualada. Trampa 4: 9.cxd5? Bxe2 queda en −6,5; 9.b3 y 9.Qe4 mantienen el equilibrio. Las jugadas 5…Na5 6.Be2 (trampa 1), 9.cxd5 Bxe2 10.Bxe2 Qxe5 (trampa 4) y
+// la defensa 5…Bb4 deja a las blancas algo mejor (+0,8). 5…d6 en la trampa 2 da +1,7. Trampa 4: 9.cxd5? Bxe2 queda en −6,5; 9.b3 y 9.Qe4 mantienen el equilibrio. Las jugadas 5…Na5 6.Be2 (trampa 1), 9.cxd5 Bxe2 10.Bxe2 Qxe5 (trampa 4) y
 // la línea 6…Nh6 7.Bxh6 O-O 8.Bxg7 Kxg7 9.Nxc3 no figuran tal cual en los PGN: se usan porque Stockfish las respalda. Recorte: no se incluyen las trampas del Cuatro Caballos (ninguna ganaba material limpio según Stockfish).
 // Los ejercicios con tablero "al espejo" vuelven blancas al bando negro que pone la trampa. Las explicaciones de Capi son originales (CC BY 4.0).
 
@@ -50,7 +50,7 @@ export default {
         },
         {
           san: 'c3',
-          di: 'Ofreces un segundo peón. Si las negras lo comen, quedan con dos peones de más, pero con casi ninguna pieza desarrollada.',
+          di: 'Ofreces un segundo peón. Si las negras lo comen, quedan con dos peones de más, pero con muy poco desarrollo.',
           hacer: [{ marcar: ['c3'], tipo: 'zona' }],
           variantes: [{
             nombre: 'Cómo evitarla: 5…Na5',
@@ -70,7 +70,7 @@ export default {
         },
         {
           san: 'd6 Qxf7+',
-          di: 'Las negras defienden el peón de e5... pero se olvidan de f7. La dama come en f7 con jaque: el rey solo tiene una casilla.',
+          di: 'Las negras abren la salida de su alfil con ...d6, pero se olvidan de f7. La dama come en f7 con jaque: el rey solo tiene una casilla.',
           hacer: [{ marcar: ['f7'], tipo: 'zona' }],
         },
         {
@@ -107,22 +107,22 @@ export default {
         },
         {
           san: 'O-O',
-          di: 'Enrocas y pones la torre en la columna e: tu rey queda a salvo y tu torre mira al centro. Ahora las negras deben elegir bien su siguiente jugada.',
+          di: 'Enrocas: tu rey queda a salvo y tu torre queda lista para ir a la columna e. Ahora las negras deben elegir bien su siguiente jugada.',
           hacer: [{ marcar: ['f1', 'g1'], tipo: 'luz' }],
           variantes: [{
             nombre: 'Cómo evitarla: 5…d6',
             san: 'd6 c3 dxc3 Nxc3',
-            di: 'Con ...d6 el peón negro protege a la dama y a e5 de futuros empujes. Tú sigues desarrollando con c3 y Nxc3; las blancas tienen mucho juego por los peones dados.',
+            di: 'Con ...d6 las negras frenan el avance e5. Tú sigues con c3 y Nxc3, y tus piezas quedan muy activas por los peones dados (Stockfish: +1,7).',
           }],
         },
         {
           san: 'Bc5 e5',
-          di: 'Las negras sacan el alfil a c5 y no ven el peligro: ¡e5! El peón ataca a la dama. Mira dónde puede ir ella, porque ahí empieza el problema.',
+          di: 'Las negras sacan el alfil a c5 y no ven el peligro: ¡e5! El peón ataca a la dama, y a ella le quedan muy pocos sitios adonde ir.',
           hacer: [{ flecha: ['e5', 'f6'] }, { marcar: ['g6'], tipo: 'pista' }],
           variantes: [{
             nombre: '¿Y si 6…Nxe5?',
             san: 'Nxe5 Nxe5 Qxe5 Re1',
-            di: 'Las negras toman el peón con el caballo; tras Nxe5 Qxe5 la torre ataca a la dama. La dama debe huir y las blancas quedan con mucho mejor juego.',
+            di: 'Si las negras toman e5 con el caballo, tras Nxe5 Qxe5 la torre de e1 clava la dama contra su rey: se cambia por una torre y las blancas ganan.',
           }],
         },
         {
@@ -132,7 +132,7 @@ export default {
         },
         {
           san: 'Nge7 Nh4',
-          di: 'Las negras sacan el caballo a e7 sin ver el peligro. Nh4 ataca a la dama y le quita la casilla g6; las demás casillas las vigilan tus piezas.',
+          di: 'Las negras sacan el caballo a e7 sin ver el peligro. Nh4 ataca a la dama y tus piezas vigilan todas las casillas a las que podría huir.',
           hacer: [{ flecha: ['h4', 'g6'] }, { marcar: ['h5'], tipo: 'x' }],
         },
         {
@@ -158,7 +158,7 @@ export default {
       titulo: 'Escocesa: Nf5 caza a la dama',
       cabecera: 'Escocesa · 4…Qh4 · con blancas · peones centrales',
       lado: 'w',
-      intro: 'En la Escocesa, las negras a veces sacan la dama a h4 para atacar tu peón de e4. Si la respuesta es buena, esa dama se queda sin casas. Tu caballo de f5 es el cazador. Llevas las blancas.',
+      intro: 'En la Escocesa, las negras a veces sacan la dama a h4 para atacar tu peón de e4. Con la respuesta correcta, esa dama se queda sin casillas. Tu caballo de f5 es el cazador. Llevas las blancas.',
       pasos: [
         P.apertura,
         P.d4,
@@ -173,8 +173,8 @@ export default {
           hacer: [{ marcar: ['c3'], tipo: 'luz' }],
           variantes: [{
             nombre: 'Cómo evitarla: 5…Bb4',
-            san: 'Bb4 Be2 Qxe4 Nb5 Bxc3+ bxc3 Qe5',
-            di: 'Con ...Bb4 las negras clavan a tu caballo de c3 y cuidan mejor a la dama. Las blancas tienen que jugar con cuidado, pero la partida queda igualada.',
+            san: 'Bb4 Be2 Qxe4 Nb5 Bxc3+ bxc3 Kd8',
+            di: 'Con ...Bb4 las negras clavan tu caballo de c3 y pueden comer en e4. Es su mejor defensa, pero tras Nb5 las blancas siguen algo mejor (Stockfish: +0,8).',
           }],
         },
         {
@@ -184,7 +184,7 @@ export default {
         },
         {
           san: 'Qh5 Be2',
-          di: 'La dama se va a h5: no puede comer en e4 porque el caballo de c3 lo protege. Tu alfil sale a e2 y la ataca por la diagonal.',
+          di: 'La dama huye a h5: si comiera en e4, tu caballo de c3 la capturaría. Tu alfil sale a e2 y la ataca por la diagonal.',
           hacer: [{ flecha: ['e2', 'h5'] }],
         },
         {
@@ -203,7 +203,7 @@ export default {
         },
         {
           san: 'hxg6',
-          di: 'El peón negro recaptura en g6, y el resto es técnica: tienes una dama y piezas más activas contra un rival sin su dama.',
+          di: 'El peón negro recaptura en g6. Resultado: tú conservas la dama y el rival no tiene la suya, una ventaja decisiva.',
         },
       ],
     },
@@ -220,7 +220,7 @@ export default {
     {
       tipo: 'linea',
       id: 'x03-mieses',
-      titulo: 'Escocesa Mieses: …Ba6 clava a la dama',
+      titulo: 'Escocesa Mieses: …Ba6 apunta a la dama',
       cabecera: 'Escocesa · variante Mieses · con negras · peones centrales',
       lado: 'b',
       intro: 'Ahora llevas las negras. En esta línea las blancas parecen poder ganar un caballo con cxd5, pero ...Ba6 les pone una trampa: su dama queda a merced de tu alfil. Sin cebo no hay trampa. ¡Dale a Siguiente!',
@@ -234,12 +234,12 @@ export default {
         },
         {
           san: 'Nxc6 bxc6',
-          di: 'Se cambian los caballos. Recapturas con el peón de b, y así dejas libre la columna b y también la salida del alfil de c8 por a6.',
+          di: 'Se cambian los caballos. Recapturas con el peón de b y así abres el camino del alfil de c8 hacia a6.',
           hacer: [{ marcar: ['c6', 'b6'], tipo: 'luz' }],
         },
         {
           san: 'e5 Qe7',
-          di: 'e5 ataca a tu caballo. Tú sacas la dama a e7: ataca al peón de e5 y deja al caballo que se mueva con tiempo. Se vienen las damas frente a frente.',
+          di: 'e5 ataca tu caballo. Respondes con la dama a e7: ataca el peón de e5 y obligará a las blancas a protegerlo cuando muevas el caballo.',
           hacer: [{ flecha: ['e7', 'e5'] }],
         },
         {
@@ -254,12 +254,12 @@ export default {
           variantes: [{
             nombre: '¿Y si no cae? 9.b3',
             san: 'b3 f6 g3 fxe5 Bg2 Nf6',
-            di: 'Si las blancas no comen y juegan b3 o Qe4, no hay trampa: la partida sigue equilibrada. Ahí empieza la teoría de esta variante.',
+            di: 'Si las blancas no comen y defienden c4 con b3, no hay trampa: la partida sigue equilibrada (Stockfish: +0,2).',
           }],
         },
         {
           san: 'cxd5 Bxe2',
-          di: 'Las blancas comen el caballo, pero el peón de c4 dejó de tapar al alfil. ¡Bxe2! Tu alfil se come a la dama. Quien comió el caballo perdió la pieza grande.',
+          di: 'Las blancas comen el caballo, pero el peón de c4 dejó de tapar al alfil. ¡Bxe2! Tu alfil se come a la dama. Quien comió el caballo perdió su pieza más valiosa.',
           hacer: [{ marcar: ['e2'], tipo: 'sol' }],
         },
         {
@@ -273,8 +273,8 @@ export default {
       ejercicio: {
         id: 'x03-e4', tipo: 'mueve', modo: 'ajedrez', fen: 'rnb1kb1r/pp2qppp/8/2p5/3Np3/2P5/P1PPQPPP/R1B1KB1R w KQkq - 0 8',
         objetivo: 'llega', pieza: 'c1', destino: 'a3', solucion: ['c1a3'],
-        enunciado: 'Al espejo: juegas con blancas, pero es la trampa de las negras. Saca el alfil por la diagonal de a3.',
-        explicacion: 'Ba3 mira a la dama a través del peón de c4: si ese peón captura, la dama cae.',
+        enunciado: 'Al espejo (tú abajo): pon la trampa. Tu alfil debe mirar a la dama rival a través del peón de c5.',
+        explicacion: 'Ba3 mira a la dama a través del peón de c5: si ese peón captura, la dama cae.',
         pistas: { 'pieza-no-corresponde': 'Usa el alfil de c1.', 'no-cumple-objetivo': 'Sale hacia el flanco de dama, por la diagonal que termina en a3.' },
       },
     },
@@ -307,7 +307,7 @@ export default {
           id: 'x03-e8', tipo: 'mueve', modo: 'ajedrez', fen: FEN_MIESES,
           objetivo: 'llega', pieza: 'b2', destino: 'b3', solucion: ['b2b3'],
           enunciado: '¡No caigas! Si comes en d5 con cxd5, pierdes la dama. Defiende tu peón de c4 con un peón.',
-          explicacion: 'b3 evita la trampa: sigues sin comer el caballo y la partida está igualada.',
+          explicacion: 'b3 refuerza c4: no necesitas comer en d5 y la partida sigue equilibrada.',
           pistas: { 'pieza-no-corresponde': 'Usa el peón de b2.', 'no-cumple-objetivo': 'El peón de b2 da un paso para proteger a c4.' },
         },
       ],

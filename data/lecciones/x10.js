@@ -1,10 +1,13 @@
-// Trampas 10: Trampas de las Indias. Tres trampas, todas las pone el bando negro: Gambito Budapest (7.a3? Ngxe5 y Nd3#), Gambito Fajarowicz (6.g3? Nxf2!)
-// y Nimzoíndia con 4.Qb3 (8.Bb5? Nxc5 y tenedor en d3). Quedaron fuera las ideas de India de Rey (Sämisch/Cuatro peones), Grünfeld e India de Dama:
+// Trampas 10: Trampas de las Indias. Cuatro trampas, todas las pone el bando negro: Gambito Budapest (7.a3? Ngxe5 y Nd3#), Gambito Fajarowicz (6.g3? Nxf2!),
+// Nimzoíndia con 4.Qb3 (8.Bb5? Nxc5 y tenedor en d3) y Grünfeld con 5.Bg5 Ne4 6.Nxd5? Nxg5 7.Nxg5 e6 (dos caballos atacados).
+// Quedaron fuera las ideas de India de Rey (Sämisch/Cuatro peones) e India de Dama:
 // las líneas halladas en los PGN no ganan material de forma clara con Stockfish (≈0,0 a +1,2) o dependen de un cálculo muy largo.
 // Fuentes PGN (cursos de Eric): "Timothy Taylor - The Budapest Gambit (Everyman)" y "Plichta - The Fearsome Budapest Gambit" (4.Bf4 Nc6 5.Nf3 Bb4+ 6.Nbd2 Qe7 7.a3 Ngxe5 8.axb4 Nd3#),
 // árbol de trampas "traps" (Mega Training Pack/Tactics/Traps): Fajarowicz 4.Nf3 d6 5.exd6 Bxd6 6.g3 Nxf2 y Nimzoíndia 4.Qb3 Nc6 5.e3 d5 6.c5 e5 7.dxe5 Ne4 8.Bb5 Nxc5 9.Qxb4 Nd3+.
 // Comprobado con Stockfish (prof. 18): 7.a3? Ngxe5 8.axb4 Nd3# (mate) y 7.e3 deja ≈+0,4; 6.g3? Nxf2 7.Kxf2 Bxg3+ 8.hxg3 Qxd1 (≈−4,3) y 6.Nbd2 deja ≈+0,7;
 // 8.Bb5 Nxc5 9.Qxb4? Nd3+ 10.Bxd3 Nxb4 (≈−5,4; ya 8.Bb5 deja a las blancas peor, ≈−2,0) y 8.Nf3 O-O deja ≈−0,9 a las negras. Las defensas 7.e3, 6.Nbd2 y 8.Nf3 las respalda solo Stockfish.
+// Grünfeld: "700 Opening Traps by Bill Wall" y árbol de trampas "traps" (1.d4 Nf6 2.c4 g6 3.Nc3 d5 4.Nf3 Bg7 5.Bg5 Ne4 6.Nxd5 Nxg5 7.Nxg5 e6; el resto, desde 8.Nxc7+, lo respalda solo Stockfish).
+// Stockfish (prof. 18 a 20, una línea): tras 7…e6 las blancas quedan ≈−5,5; 8.Nxc7+ Qxc7 9.Ne4 f5 10.Nc3 Qxc4 deja ≈−5,1 (pieza por uno o dos peones); la defensa 6.Bf4 Nxc3 7.bxc3 O-O deja ≈+0,2 (solo Stockfish).
 // Las explicaciones de Capi son originales (CC BY 4.0). Los ejercicios "al espejo" (colores cambiados) lo dicen en su enunciado.
 
 export default {
@@ -15,7 +18,7 @@ export default {
     {
       tipo: 'portada',
       titulo: 'Trampas de las Indias',
-      texto: 'Las defensas con ...Nf6 regalan peones y clavan piezas para sorprender. Aprende tres golpes con negras.',
+      texto: 'Las defensas con ...Nf6 regalan peones y clavan piezas para sorprender. Aprende cuatro golpes con negras.',
       estado: 'contento',
     },
     {
@@ -220,6 +223,82 @@ export default {
       },
     },
     {
+      tipo: 'linea',
+      id: 'x10-grunfeld',
+      titulo: 'Grünfeld: dos caballos en la mira',
+      cabecera: 'Defensa Grünfeld · trampa de las negras · con negras · fianchetto',
+      lado: 'b',
+      intro: 'En la Grünfeld retas el centro blanco con ...d5. Si las blancas atacan tu caballo con Bg5 y tú saltas a e4, quizá se tienten con comer en d5. Entonces ...e6 ataca dos caballos a la vez. Llevas las negras.',
+      pasos: [
+        {
+          san: 'd4 Nf6 c4 g6',
+          di: 'Sacas el caballo y juegas ...g6: preparas el alfil de g7, que mirará por la diagonal larga hacia el centro blanco.',
+          hacer: [{ marcar: ['g6'], tipo: 'zona' }],
+        },
+        {
+          san: 'Nc3 d5',
+          di: 'Ahora ...d5: retas el centro con un peón, en vez de esperar. Es el golpe que da nombre a la Defensa Grünfeld.',
+          hacer: [{ marcar: ['d5'], tipo: 'sol' }],
+        },
+        {
+          san: 'Nf3 Bg7',
+          di: 'Las blancas desarrollan el caballo. Tú pones el alfil en g7, desde donde presiona el peón de d4.',
+          hacer: [{ flecha: ['g7', 'd4'] }],
+        },
+        {
+          san: 'Bg5 Ne4',
+          di: 'Bg5 ataca tu caballo. ...Ne4 responde con un golpe doble: ataca el alfil de g5 y el caballo de c3. Ahora las blancas deben elegir bien.',
+          hacer: [{ flecha: ['e4', 'g5'] }, { flecha: ['e4', 'c3'] }],
+          variantes: [
+            {
+              nombre: 'Cómo evitarla: 6.Bf4',
+              san: 'Bf4 Nxc3 bxc3 O-O',
+              di: 'Retirar el alfil a f4 es lo correcto: tras ...Nxc3 y bxc3 el juego queda parejo. Comer en d5 es lo que cae en la trampa.',
+            },
+          ],
+        },
+        {
+          san: 'Nxd5 Nxg5',
+          di: 'Nxd5? gana un peón, pero deja el alfil colgando. Tú comes en g5 con el caballo.',
+          hacer: [{ marcar: ['d5'], tipo: 'objetivo' }],
+        },
+        {
+          san: 'Nxg5 e6',
+          di: 'Las blancas recapturan. Entonces ...e6: el peón ataca el caballo de d5 y tu dama, por la diagonal, ataca el de g5. No pueden salvar ambos.',
+          hacer: [{ flecha: ['e6', 'd5'] }, { flecha: ['d8', 'g5'] }],
+        },
+        {
+          san: 'Nxc7+ Qxc7',
+          di: 'Nxc7+ se come un peón con jaque, pero tu dama recoge el caballo. Quedas con una pieza más a cambio de dos peones.',
+          hacer: [{ marcar: ['c7'], tipo: 'sol' }],
+        },
+        {
+          san: 'Ne4 f5',
+          di: 'El otro caballo huye a e4, pero ...f5 lo echa de nuevo. Las blancas siguen sin enrocar y su centro se debilita.',
+          hacer: [{ flecha: ['f7', 'f5'] }],
+        },
+        {
+          san: 'Nc3 Qxc4',
+          di: 'Tu dama se come también el peón de c4. Con una pieza de ventaja, Stockfish te da cerca de cinco peones.',
+          hacer: [{ marcar: ['c4'], tipo: 'sol' }],
+        },
+      ],
+    },
+    {
+      tipo: 'tuTurno',
+      ejercicio: {
+        id: 'x10-e8', tipo: 'mueve', modo: 'ajedrez',
+        fen: 'r2qkb1r/pp2pppp/8/2pp4/3n2n1/6P1/PPP1PPBP/RNBQK2R w KQkq - 0 7',
+        objetivo: 'llega', pieza: 'e2', destino: 'e3', solucion: ['e2e3'],
+        enunciado: 'Al espejo: tú llevas las blancas. ¡Aprovecha la trampa! Ataca los dos caballos con un peón.',
+        explicacion: 'e3 ataca el caballo de d4 y abre tu dama contra el de g4: uno de los dos cae.',
+        pistas: {
+          'pieza-no-corresponde': 'Usa el peón que está delante de tu rey, en e2.',
+          'no-cumple-objetivo': 'El peón de e2 avanza una casilla y abre la columna de tu dama.',
+        },
+      },
+    },
+    {
       tipo: 'desafio',
       titulo: '¿Caes o no caes?',
       ejercicios: [
@@ -267,8 +346,19 @@ export default {
             'no-cumple-objetivo': 'Tu dama sube por la columna d hasta capturar la dama rival.',
           },
         },
+        {
+          id: 'x10-e9', tipo: 'mueve', modo: 'ajedrez',
+          fen: 'rnbqk2r/ppp1ppbp/6p1/3p2B1/2PPn3/2N2N2/PP2PPPP/R2QKB1R w KQkq - 4 6',
+          objetivo: 'llega', pieza: 'g5', destino: 'f4', solucion: ['g5f4'],
+          enunciado: '¿Caes? Tu alfil está atacado y d5 parece regalado. No comas: retira el alfil a f4.',
+          explicacion: 'Bf4 deja el juego parejo. Con Nxd5?, ...Nxg5 y ...e6 atacan dos caballos a la vez.',
+          pistas: {
+            'pieza-no-corresponde': 'Mueve tu alfil, el que está en g5.',
+            'no-cumple-objetivo': 'El alfil retrocede por la diagonal hasta f4.',
+          },
+        },
       ],
     },
-    { tipo: 'premio', texto: '¡Conoces tres trampas de las Indias! Budapest, Fajarowicz y Nimzoíndia: gana a los que muerden el cebo.' },
+    { tipo: 'premio', texto: '¡Conoces cuatro trampas de las Indias! Budapest, Fajarowicz, Nimzoíndia y Grünfeld: gana a los que muerden el cebo.' },
   ],
 };

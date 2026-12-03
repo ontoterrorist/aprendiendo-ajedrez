@@ -96,7 +96,7 @@ export default {
             {
               nombre: '¿Y si 12.d3?',
               san: 'd3 Bd6 Re1 Qh4 g3 Qh3 Re4 Qf5',
-              di: 'Es la línea tranquila: las blancas ceden la iniciativa sin dar más peones. Tienes una línea completa de ella más abajo.',
+              di: 'Es la línea tranquila: las blancas no abren más el centro y preparan sus piezas con calma. Más abajo la tienes completa.',
             },
             {
               nombre: '¿Y si 12.Bxd5?',
@@ -157,8 +157,8 @@ export default {
       ejercicio: {
         id: 'v01-e2', tipo: 'mueve', modo: 'ajedrez', fen: FEN_ANTES_NXE5,
         objetivo: 'captura', destino: 'e4', solucion: ['c3e4'],
-        enunciado: 'Al espejo: cambia caballos recuperando el centro.',
-        explicacion: 'Cambias el caballo intruso y la torre rival tendrá que recapturar.',
+        enunciado: 'Al espejo: captura el caballo intruso que acaba de llegar a e4.',
+        explicacion: 'Cambias caballos y la torre rival tendrá que recapturar.',
         pistas: { 'pieza-no-corresponde': 'Tu caballo de c3 puede saltar y capturar al caballo intruso.' },
       },
     },
@@ -167,7 +167,7 @@ export default {
       fen: FEN_ATAQUE,
       modo: 'suelta',
       pasos: [
-        { di: 'Estructura típica: tus peones de a, b y c forman una cadena.', hacer: [{ marcar: ['a6', 'b5', 'c6'], tipo: 'zona' }] },
+        { di: 'Estructura típica: tus peones a6, b5 y c6 ganan espacio en el flanco de dama.', hacer: [{ marcar: ['a6', 'b5', 'c6'], tipo: 'zona' }] },
         { di: 'Tu caballo de d5 es la pieza clave: protégelo siempre.', hacer: [{ limpiar: true }, { marcar: ['d5'], tipo: 'sol' }, { flecha: ['b3', 'd5'] }] },
         { di: 'Error típico: atacar solo con la dama. Necesitas más piezas.', hacer: [{ limpiar: true }, { marcar: ['h3'], tipo: 'x' }, { marcar: ['g4', 'd6', 'e8'], tipo: 'luz' }] },
         { di: 'Si las blancas se defienden bien, no te apures a perder piezas.', hacer: [{ limpiar: true }, { marcar: ['d3', 'e3'], tipo: 'zona' }] },
@@ -213,7 +213,7 @@ export default {
         },
         {
           san: 'Qh3 Re4',
-          di: 'Qh3 aprieta el flanco del rey. Las blancas sacan la torre a e4 para cubrir el flanco. Aquí tienes varias opciones: la dama puede ir a f5.',
+          di: 'Qh3 aprieta el flanco del rey, y las blancas llevan la torre a e4 para defenderlo. Tienes varias opciones; la principal es ...Qf5.',
           hacer: [{ marcar: ['h3'], tipo: 'sol' }],
           variantes: [
             {
@@ -224,7 +224,7 @@ export default {
             {
               nombre: '¿Y si 15…Nf6?',
               san: 'Nf6 Rh4 Qf5 Nd2 g5 Rh6 Ng4',
-              di: 'El caballo ataca la torre y la echa. Luego g5 y Ng4 abren un ataque muy filoso, aunque las blancas quedan algo mejor.',
+              di: 'El caballo ataca la torre y la echa. Luego g5 y Ng4 abren un ataque muy filoso, aunque Stockfish prefiere un poco a las blancas.',
             },
           ],
         },
@@ -235,7 +235,7 @@ export default {
         },
         {
           san: 'Qg6',
-          di: 'La dama se mantiene presionando la torre y el flanco del rey. Las blancas tienen más peones, pero tú tienes más actividad.',
+          di: 'La dama se mantiene presionando la torre y el flanco del rey. Las blancas tienen un peón de más, pero tú tienes más actividad.',
           hacer: [{ flecha: ['g6', 'e4'] }],
           variantes: [{
             nombre: '¿Y luego 17.Re1?',
@@ -256,7 +256,7 @@ export default {
         P.e4, P.nc6, P.a6, P.nf6, P.be7, P.b5,
         {
           san: 'Bb3 O-O h3',
-          di: 'Las blancas esquivan c3 y d5 con h3. Es la idea Anti-Marshall: quitan la tensión del centro y quieren una partida tranquila, de maniobras.',
+          di: 'Las blancas esquivan el gambito con h3: es la idea Anti-Marshall. Quitan tensión al centro y buscan una partida tranquila, de maniobras.',
           hacer: [{ marcar: ['h3'], tipo: 'zona' }],
           variantes: [
             {
@@ -283,7 +283,7 @@ export default {
         },
         {
           san: 'd6 a3',
-          di: 'd6 protege e5 y asegura tu centro. a3 vigila b4 y prepara Ba2: el alfil blanco busca una casilla segura.',
+          di: 'd6 protege e5 y asegura tu centro. a3 vigila b4 y deja a2 como casilla de retirada para el alfil blanco.',
           hacer: [{ marcar: ['d6'], tipo: 'sol' }],
         },
         {
@@ -345,7 +345,7 @@ export default {
           id: 'v01-e5', tipo: 'mueve', modo: 'ajedrez', fen: FEN_ANTES_QH4,
           objetivo: 'llega', pieza: 'd1', destino: 'h5', solucion: ['d1h5'],
           enunciado: 'Al espejo: lanza la dama a la diagonal del rey rival.',
-          explicacion: 'La dama en la gran diagonal apunta al enroque rival.',
+          explicacion: 'La dama sale por la diagonal que apunta al enroque rival.',
           pistas: { 'no-cumple-objetivo': 'La dama recorre una diagonal larga hasta el borde.' },
         },
         {
@@ -357,6 +357,6 @@ export default {
         },
       ],
     },
-    { tipo: 'premio', texto: '¡Ya conoces el gambito Marshall! Un peón por iniciativa, y mucho cuidado con elegir bien cuándo jugarlo.' },
+    { tipo: 'premio', texto: '¡Ya conoces el gambito Marshall! Un peón a cambio de iniciativa: apréndelo bien antes de jugarlo.' },
   ],
 };

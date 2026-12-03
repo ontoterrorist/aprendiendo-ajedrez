@@ -1,5 +1,5 @@
 // Apertura básica 10: Defensa Eslava con negras. 1.d4 d5 2.c4 c6 3.Nf3 Nf6 4.Nc3 dxc4 5.a4 Bf5 6.e3 e6 7.Bxc4 Bb4 8.O-O Nbd7 9.Qe2 Bg6 10.e4 O-O
-// Fuentes PGN (cursos de Eric): "Short & Sweet: The Slav", "The Slav - Move by Move" (Lakdawala; incluye Anand - Kramnik y Topalov - Kramnik con esta línea) y "Crush the Slav with the Boor Attack".
+// Fuentes PGN (cursos de Eric): "Short & Sweet: The Slav", "The Slav - Move by Move" (Lakdawala) y "Crush the Slav with the Boor Attack".
 // Cada jugada (línea principal y variantes) se buscó con tools/explorar-apertura.mjs; 8...Nbd7 9.Qe2 Bg6 10.e4 O-O aparece en 5 líneas del curso de Lakdawala.
 // Los ejercicios usan el tablero volteado (colores invertidos) porque siempre mueven las blancas: es la misma posición vista desde las negras.
 // Estilo: peones centrales. Las explicaciones de Capi son originales (CC BY 4.0).
@@ -53,7 +53,7 @@ export default {
             {
               nombre: '4.e3: el alfil sale antes',
               san: 'e3 Bf5 Nc3 e6 Nh4 Bg6',
-              di: 'Si las blancas juegan e3, sacas el alfil a f5 antes de cerrar con e6. Si lo atacan con Nh4, se retira a g6 y sigue vivo.',
+              di: 'Si las blancas juegan e3, sacas el alfil a f5 antes de cerrar con e6. Si lo atacan con Nh4, se retira a g6; si lo cambian, recapturas con hxg6.',
             },
           ],
         },
@@ -74,7 +74,7 @@ export default {
         },
         {
           san: 'Bxc4 Bb4',
-          di: 'Las blancas recuperan el peón. Bb4 clava el caballo de c3 contra el rey: no puede moverse a su antojo y las blancas deben pensar en cómo soltarlo.',
+          di: 'Las blancas recuperan el peón. Bb4 clava el caballo de c3 contra el rey: no puede moverse, y las blancas deberán buscar cómo soltarlo.',
           hacer: [{ flecha: ['b4', 'e1'] }, { marcar: ['c3'], tipo: 'objetivo' }],
         },
         {
@@ -100,7 +100,7 @@ export default {
         id: 'a10-e1', tipo: 'mueve', modo: 'ajedrez',
         fen: 'r1bqkb1r/pp2pppp/2n2n2/2pp4/3P4/2P2N2/PP2PPPP/RNBQKB1R w KQkq - 3 4',
         objetivo: 'captura', destino: 'c5', solucion: ['d4c5'],
-        enunciado: 'Llevas las negras (vistas desde tu lado). Captura el peón rival con tu peón de d.',
+        enunciado: 'Al espejo: tú mueves desde abajo. Captura el peón de c5 con tu peón de d.',
         explicacion: 'Es dxc4 en la partida real: ganas un peón por un rato y liberas a tu alfil de dama.',
         pistas: { 'no-cumple-objetivo': 'Tu peón de d4 puede comer el peón rival que está en c5.' },
       },
@@ -111,7 +111,7 @@ export default {
         id: 'a10-e2', tipo: 'mueve', modo: 'ajedrez',
         fen: 'r1bqkb1r/1p2pppp/2n2n2/p1Pp4/8/2P2N2/PP2PPPP/RNBQKB1R w KQkq - 0 5',
         objetivo: 'llega', pieza: 'c1', destino: 'f4', solucion: ['c1f4'],
-        enunciado: 'Ya tienes un peón extra. Saca el alfil de dama fuera de los peones.',
+        enunciado: 'Al espejo: ya tienes un peón extra. Saca el alfil de c1 fuera de los peones, a f4.',
         explicacion: 'En la partida real es Bf5: el alfil sale al lado de afuera antes de que juegues e6.',
         pistas: {
           'pieza-no-corresponde': 'Usa el alfil que está junto a tu dama, en c1.',

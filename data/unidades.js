@@ -122,6 +122,7 @@ const INTERMEDIAS = [
   { id: 'i10', titulo: 'Apertura Inglesa', icono: 'wn' },
   { id: 'i11', titulo: 'Holandesa Leningrado', icono: 'bb' },
   { id: 'i12', titulo: 'Pirc y Alekhine', icono: 'bn' },
+  { id: 'i13', titulo: 'India de Dama', icono: 'bb' },
 ];
 
 // Aperturas avanzadas: teoría profunda, estructuras de peones y planes de cada bando.
@@ -136,6 +137,7 @@ const AVANZADAS = [
   { id: 'v08', titulo: 'Francesa Winawer', icono: 'bb' },
   { id: 'v09', titulo: 'Italiana y Gambito Evans', icono: 'wb' },
   { id: 'v10', titulo: 'Caro-Kann a fondo', icono: 'bb' },
+  { id: 'v11', titulo: 'Ruy López: Breyer y Chigorin', icono: 'bn' },
 ];
 
 // Trampas de apertura: cada isla junta las más comunes de una familia (se aprenden para ponerlas y para no caer).

@@ -67,7 +67,7 @@ export default {
         },
         {
           san: 'O-O Nbd2',
-          di: 'Las negras enrocan. El caballo de b1 sale a d2 y apoya el avance de e4, sin tapar a ningún alfil. Casi todas tus piezas están en su sitio.',
+          di: 'Las negras enrocan. El caballo de b1 sale a d2 y apoya el avance de e4. Tapa un rato a tu alfil de c1, pero luego irá a f1 y lo liberará.',
           hacer: [{ flecha: ['d2', 'e4'] }],
         },
         {

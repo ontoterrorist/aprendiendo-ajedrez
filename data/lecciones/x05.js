@@ -50,17 +50,17 @@ export default {
         },
         {
           san: 'Nxe4 Qe2',
-          di: 'Las negras comen en e4, pero ahora tu dama ataca al caballo por la columna e. Detrás del caballo, en e8, está el rey negro sin protección.',
+          di: 'Las negras comen en e4, pero tu dama ataca ese caballo. Ojo con la columna e: tu caballo de e5 va entre tu dama y el rey negro de e8.',
           hacer: [{ flecha: ['e2', 'e4'] }, { marcar: ['e8'], tipo: 'objetivo' }],
           variantes: [{
             nombre: '¿Y si 4…Qe7?',
             san: 'Qe7 Qxe4 d6 d4 dxe5 dxe5 Nc6',
-            di: 'Con ...Qe7 las negras defienden el caballo y los cambios que siguen les dejan una posición algo peor, pero sin perder pieza. Es la mejor defensa.',
+            di: 'Con ...Qe7 las negras defienden el caballo y, tras los cambios, quedan algo peor (Stockfish: +0,6), pero sin perder pieza. Es la mejor defensa.',
           }],
         },
         {
           san: 'Nf6 Nc6+',
-          di: 'El caballo vuelve a f6 y... ¡descubre al rey! Tu caballo salta con jaque descubierto de la dama y, a la vez, ataca a la dama negra desde c6.',
+          di: 'El caballo negro retrocede a f6 y la columna e queda libre hasta su rey. Tu caballo salta a c6: jaque de la dama al descubierto y ataque a la dama negra.',
           hacer: [{ flecha: ['e2', 'e8'] }, { flecha: ['c6', 'd8'] }],
         },
         {
@@ -70,7 +70,7 @@ export default {
         },
         {
           san: 'Bxe7',
-          di: 'Las negras recapturan con el alfil. Cambiaron su dama por un caballo: una ventaja decisiva para las blancas.',
+          di: 'Las negras recapturan con el alfil. Perdieron su dama por un caballo: una ventaja decisiva para las blancas.',
         },
       ],
     },
@@ -130,7 +130,7 @@ export default {
         },
         {
           san: 'Be7 dxe4',
-          di: 'Las negras ponen el alfil para tapar la columna, pero tu peón se come al caballo. Ganaste una pieza, con ventaja decisiva.',
+          di: 'Las negras tapan la columna con el alfil, pero tu peón captura el caballo y ataca al alfil de f5. Ganaste una pieza, con ventaja decisiva.',
           hacer: [{ marcar: ['e4'], tipo: 'sol' }],
         },
       ],
@@ -167,7 +167,7 @@ export default {
         },
         {
           san: 'h3',
-          di: 'h3 pregunta al alfil: ¿te quedas o te vas? Si toma en f3, tú recapturas con la dama y no pasa nada; pero si se retira, cae en la trampa.',
+          di: 'h3 pregunta al alfil: ¿te quedas o te vas? Si toma en f3, tú recapturas con la dama y no pasa nada; pero si se retira a h5, cae en la trampa.',
           hacer: [{ marcar: ['h3'], tipo: 'luz' }],
           variantes: [{
             nombre: 'Cómo evitarla: 5…Bxf3',
@@ -182,7 +182,7 @@ export default {
           variantes: [{
             nombre: '¿Y si 6…Nxe5?',
             san: 'Nxe5 Qxh5 Nxc4 Qb5+ c6 Qxc4',
-            di: 'Si las negras capturan primero el caballo, tu dama toma el alfil de h5 y, tras unos cambios, tienes un peón más y mejor posición. No hay mate, pero sí ventaja.',
+            di: 'Si las negras capturan primero el caballo, tu dama toma el alfil de h5 y, tras unos cambios, tienes un peón más y mejor posición (Stockfish: +2,0). No hay mate, pero sí ventaja.',
           }],
         },
         {
@@ -233,7 +233,7 @@ export default {
           variantes: [{
             nombre: 'Cómo evitarla: 5…d5',
             san: 'd5 exd5 h6 Nge4 Nxe4 Nxe4',
-            di: 'Con ...d5 las negras abren el centro y el alfil de c4 queda atacado. Tras h6 y los cambios, tienes una posición cómoda pero ya no hay ataque.',
+            di: 'Con ...d5 las negras atacan tu alfil y abren el centro. Tomas en d5 y, tras ...h6 y los cambios, estás algo mejor (Stockfish: +0,6), pero ya no hay ataque.',
           }],
         },
         {
@@ -243,12 +243,12 @@ export default {
         },
         {
           san: 'Qxf7 Nxf7',
-          di: 'La dama recaptura y Nxf7 la gana. Diste un alfil y un caballo, pero te llevas la dama y un peón; el rey negro queda sin posibilidad de enrocar.',
+          di: 'La dama recaptura y Nxf7 se la lleva. Diste un alfil, pero la dama negra, su pieza más valiosa, desaparece del tablero.',
           hacer: [{ marcar: ['f7'], tipo: 'zona' }],
         },
         {
           san: 'Kxf7',
-          di: 'El rey recapturó al caballo. Cambiaste dos piezas menores por una dama y un peón: una ventaja grande para las blancas.',
+          di: 'El rey recapturó al caballo. Cambiaste dos piezas menores por una dama y un peón: una ventaja grande para las blancas (Stockfish: +7,8).',
         },
       ],
     },
@@ -257,8 +257,8 @@ export default {
       ejercicio: {
         id: 'x05-e4', tipo: 'mueve', modo: 'ajedrez', fen: 'r1b1kb1r/pppnqppp/3p1n2/4p1N1/2B1P3/2N5/PPPP1PPP/R1BQK2R w KQkq - 6 6',
         objetivo: 'llega', pieza: 'c4', destino: 'f7', solucion: ['c4f7'],
-        enunciado: '¡Aprovecha la trampa! La dama negra tapó el camino de su rey. Sacrifica el alfil en f7.',
-        explicacion: 'Bxf7+ gana la dama: si Qxf7, Nxf7 se la lleva y el rey negro queda expuesto.',
+        enunciado: '¡Aprovecha la trampa! La dama negra cuida f7 desde e7. Sacrifica el alfil en f7.',
+        explicacion: 'Bxf7+ gana: si Qxf7, Nxf7 se lleva la dama y el rey negro queda expuesto.',
         pistas: { 'pieza-no-corresponde': 'Usa el alfil de c4.', 'no-cumple-objetivo': 'El alfil come el peón de f7 con jaque.' },
       },
     },
@@ -290,12 +290,12 @@ export default {
         {
           id: 'x05-e8', tipo: 'mueve', modo: 'ajedrez', fen: FEN_TRAS_NBD7,
           objetivo: 'llega', pieza: 'f3', destino: 'g5', solucion: ['f3g5'],
-          enunciado: 'Solo el rey protege a f7. ¡Ataca ese peón con tu caballo!',
+          enunciado: 'Solo el rey protege a f7. Ataca ese peón con el caballo de f3, sin comer nada.',
           explicacion: 'Ng5 y el alfil de c4 atacan a f7 dos veces: el rey negro lo defiende una sola.',
-          pistas: { 'pieza-no-corresponde': 'Usa el caballo de f3.', 'no-cumple-objetivo': 'El caballo salta a una casilla desde la que mira a f7.' },
+          pistas: { 'pieza-no-corresponde': 'Usa el caballo de f3.', 'no-cumple-objetivo': 'El caballo salta hacia delante, a la columna g, y mira a f7.' },
         },
       ],
     },
-    { tipo: 'premio', texto: '¡Ya conoces cuatro trampas Petroff y Philidor! Cuida tu rey en la columna e y tu peón de f7.' },
+    { tipo: 'premio', texto: '¡Ya conoces cuatro trampas de la Petroff y la Philidor! Cuida tu rey en la columna e y tu peón de f7.' },
   ],
 };

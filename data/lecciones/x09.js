@@ -1,10 +1,14 @@
-// Trampas 9: Trampas de Londres y Colle. Tres trampas: Londres …Qb6 (la ponen las blancas: Nc3 y Nxd5 contra ...Qxb2), regalo griego del Colle (Bxh7+, blancas)
-// y la trampa de mate en c1 contra Bxb8 (la ponen las negras, con sacrificio de torre en b4). No se incluye una trampa del Ataque Stonewall: ninguna de las que
+// Trampas 9: Trampas de Londres y Colle. Cuatro trampas: Londres …Qb6 (la ponen las blancas: Nc3 y Nxd5 contra ...Qxb2), regalo griego del Colle (Bxh7+, blancas),
+// la trampa de mate en c1 contra Bxb8 (la ponen las negras, con sacrificio de torre en b4) y la clavada en c6 del ataque con e3, Bd3 y c3
+// (la ponen las blancas: Qb3, Qa4 y Bb5 contra ...b6; la jugada f3 no es típica del Colle, así que se llama "tipo Colle"). No se incluye una trampa del Ataque Stonewall: ninguna de las que
 // aparece en los PGN de Eric se pudo confirmar con Stockfish.
 // Fuentes PGN (cursos de Eric): árbol de trampas "traps" (Mega Training Pack/Tactics/Traps: …Qb6 y Nb5; 3.Bxb8 Rxb8 4.dxc5 con …Qc1),
-// "Romero & De Prado - The Agile London System" (3…Qb6 4.Nc3 e6 5.Nb5), "Cyrus Lakdawala - The Colle: Move by Move" y cursos de apertura del Colle (línea 5.c3 Nc6 6.Nbd2 Bd6 7.O-O O-O 8.dxc5 Bxc5 9.e4 Qc7 10.Qe2 Re8 11.e5 Nd7 12.Nb3 Bf8 13.Bxh7).
+// "Romero & De Prado - The Agile London System" (3…Qb6 4.Nc3 e6 5.Nb5), "Cyrus Lakdawala - The Colle: Move by Move" y cursos de apertura del Colle (línea 5.c3 Nc6 6.Nbd2 Bd6 7.O-O O-O 8.dxc5 Bxc5 9.e4 Qc7 10.Qe2 Re8 11.e5 Nd7 12.Nb3 Bf8 13.Bxh7),
+// "700 Opening Traps by Bill Wall" (1.d4 d5 2.e3 Nf6 3.Bd3 Bg4 4.f3 Bh5 5.c3 Nc6 6.Qb3 b6 7.Qa4 Qd7 8.Bb5; el resto de la línea, desde 8…Qf5, lo respalda solo Stockfish).
 // Comprobado con Stockfish (prof. 18): 5.Nc3 Qxb2 6.Nxd5 (+6,0) y 5…Qa5 deja +1,4 a las blancas; Colle 13.Bxh7+ Kxh7 14.Ng5+ (+2,7 a +3,5) y 12…Bb6 deja ≈+1,0;
 // 8.c3 Rxb4 9.cxb4 Qc1+ (mate en 3) y 9.Qd1 deja a las negras mejor (−2,5). El Colle no gana material por fuerza: la ventaja es un ataque muy fuerte.
+// Trampa nueva (prof. 18): 6…b6? 7.Qa4 deja ≈+4,6 (la mejor defensa negra es 7…Qd6); 7…Qd7 8.Bb5 deja ≈+8,3 y tras 8…Qf5 9.Bxc6+ Kd8 las blancas ganan un caballo (≈+8,0);
+// 6…Rb8 (≈−0,2) o 6…Qc8 (≈+0,3) defienden b7 sin perder nada: esas defensas las respalda solo Stockfish.
 // La defensa 5…Qa5 y las jugadas 12…Bb6 y 9.Qd1 las respalda solo Stockfish. Las explicaciones de Capi son originales (CC BY 4.0).
 // Los ejercicios "al espejo" (colores cambiados) lo dicen en su enunciado.
 
@@ -234,6 +238,81 @@ export default {
       },
     },
     {
+      tipo: 'linea',
+      id: 'x09-colle-clavada',
+      titulo: 'Tipo Colle: clavada en c6',
+      cabecera: 'Ataque tipo Colle (e3, Bd3, c3) · trampa de las blancas · con blancas · peones centrales',
+      lado: 'w',
+      intro: 'Contra el alfil de g4 puedes jugar con e3, Bd3 y c3, como en el Colle. Si las negras defienden b7 con ...b6, tu dama sube a a4 y clava el caballo de c6. Llevas las blancas.',
+      pasos: [
+        {
+          san: 'd4 d5 e3 Nf6',
+          di: 'Peón de dama contra peón de dama. Con e3 abres paso a tu alfil de casillas blancas, como en el Colle: juego paciente y sin prisa.',
+        },
+        {
+          san: 'Bd3 Bg4',
+          di: 'Tu alfil sale a d3, apuntando al flanco del rey. Las negras sacan su alfil de casillas blancas fuera de la cadena de peones, a g4.',
+          hacer: [{ flecha: ['f1', 'd3'] }],
+        },
+        {
+          san: 'f3 Bh5',
+          di: 'f3 pregunta al alfil qué quiere hacer en g4, y él se retira a h5. Ojo: ese alfil ya no vigila b7, que quedó sin defensa.',
+          hacer: [{ marcar: ['b7'], tipo: 'objetivo' }],
+        },
+        {
+          san: 'c3 Nc6',
+          di: 'c3 refuerza tu centro. El caballo negro sale a c6, justo donde vas a clavarlo en un momento.',
+          hacer: [{ marcar: ['c6'], tipo: 'objetivo' }],
+        },
+        {
+          san: 'Qb3',
+          di: 'Tu dama sale a b3 y ataca el peón de b7. Las negras deben defenderlo. La jugada más natural es ...b6, y ahí cae la trampa.',
+          hacer: [{ flecha: ['b3', 'b7'] }],
+          variantes: [
+            {
+              nombre: '¿Y si no cae? 6…Rb8',
+              san: 'Rb8 Bb5 e6 Ne2',
+              di: 'Con ...Rb8 la torre defiende b7 sin debilitar nada. La clavada de Bb5 no hace daño y la partida queda pareja.',
+            },
+          ],
+        },
+        {
+          san: 'b6 Qa4',
+          di: 'Defender con ...b6 parece natural, pero tu dama sube a a4: clava el caballo de c6 contra el rey, que está en e8.',
+          hacer: [{ flecha: ['a4', 'e8'] }, { marcar: ['c6'], tipo: 'objetivo' }],
+        },
+        {
+          san: 'Qd7 Bb5',
+          di: 'La dama negra se pone en d7 para romper la clavada. Entonces Bb5: el caballo de c6 tiene dos atacantes y un solo defensor.',
+          hacer: [{ flecha: ['d3', 'b5'] }, { marcar: ['c6'], tipo: 'x' }],
+        },
+        {
+          san: 'Qf5 Bxc6+',
+          di: 'Si la dama se va, Bxc6+ gana el caballo con jaque. Si se queda en d7, Bxc6 y, tras Qxc6, Qxc6+ se lleva la dama.',
+          hacer: [{ marcar: ['c6'], tipo: 'sol' }],
+        },
+        {
+          san: 'Kd8',
+          di: 'El rey se aparta y las blancas ya tienen un caballo de ventaja. Stockfish da cerca de ocho peones a tu favor. ¡Trampa conseguida!',
+          hacer: [{ marcar: ['d8'], tipo: 'x' }],
+        },
+      ],
+    },
+    {
+      tipo: 'tuTurno',
+      ejercicio: {
+        id: 'x09-e8', tipo: 'mueve', modo: 'ajedrez',
+        fen: 'r3kb1r/p1pqpppp/1pn2n2/3p3b/Q2P4/2PBPP2/PP4PP/RNB1K1NR w KQkq - 2 8',
+        objetivo: 'llega', pieza: 'd3', destino: 'b5', solucion: ['d3b5'],
+        enunciado: '¡Aprovecha la trampa! Las negras rompieron la clavada con la dama. Ataca c6 con tu alfil.',
+        explicacion: 'Bb5 amenaza Bxc6: el caballo tiene dos atacantes y solo un defensor.',
+        pistas: {
+          'pieza-no-corresponde': 'Mueve tu alfil, el que está en d3.',
+          'no-cumple-objetivo': 'El alfil sube por la diagonal hasta b5, frente al caballo de c6.',
+        },
+      },
+    },
+    {
       tipo: 'desafio',
       titulo: '¿Caes o no caes?',
       ejercicios: [
@@ -281,8 +360,19 @@ export default {
             'no-cumple-objetivo': 'El caballo salta a c7, dando jaque al rey en e8.',
           },
         },
+        {
+          id: 'x09-e9', tipo: 'mueve', modo: 'ajedrez',
+          fen: 'rnb1k1nr/pp4pp/1qpbpp2/3p4/3P3B/2N2N2/PPP1PPPP/R2QKB1R w KQkq - 2 6',
+          objetivo: 'llega', pieza: 'a1', destino: 'b1', solucion: ['a1b1'],
+          enunciado: '¿Caes? Al espejo: blancas. Tu b2 está atacado. No juegues b3 (te clavan): defiéndelo con la torre.',
+          explicacion: 'Rb1 defiende b2 sin debilitar nada. Con b3?, la dama rival te clava el caballo de c3.',
+          pistas: {
+            'pieza-no-corresponde': 'Mueve la torre de a1.',
+            'no-cumple-objetivo': 'La torre da un paso al lado, a b1, y protege b2.',
+          },
+        },
       ],
     },
-    { tipo: 'premio', texto: '¡Conoces tres trampas de Londres y Colle! Ofrece b2, haz el regalo griego y no comas en b4 con el peón.' },
+    { tipo: 'premio', texto: '¡Conoces cuatro trampas de Londres y Colle! Ofrece b2, haz el regalo griego, clava en c6 y no comas en b4 con el peón.' },
   ],
 };

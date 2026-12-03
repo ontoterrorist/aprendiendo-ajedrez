@@ -58,7 +58,7 @@ export default {
         },
         {
           san: 'Nf3 O-O',
-          di: 'Cada uno saca un caballo. Tú enrocas pronto: el rey queda detrás de tus peones y la torre en f8 ya apunta a la columna f, donde jugarás más adelante.',
+          di: 'Las blancas sacan su otro caballo. Tú enrocas pronto: el rey queda detrás de tus peones y la torre en f8 ya apunta a la columna f, donde jugarás más adelante.',
           hacer: [{ marcar: ['g8', 'f8'], tipo: 'luz' }],
         },
         {
@@ -149,12 +149,12 @@ export default {
         },
         {
           san: 'Bg2 O-O',
-          di: 'Su alfil se instala en g2 y tú enrocas. Los dos reyes ya están a salvo detrás de dos alfiles largos que se miran de lejos.',
+          di: 'Su alfil se instala en g2 y tú enrocas. Tu rey ya está a salvo, y los dos alfiles largos se miran de lejos.',
           hacer: [{ marcar: ['g2', 'g7'], tipo: 'luz' }],
         },
         {
           san: 'Nc3 d6',
-          di: 'Tú ocupas el centro de forma sencilla con d6: así abres el camino al alfil de c8 y preparas e5.',
+          di: 'Tú juegas d6, una jugada sencilla y sólida: así abres el camino al alfil de c8 y preparas e5.',
           hacer: [{ marcar: ['d6'], tipo: 'sol' }],
           variantes: [
             {
@@ -176,7 +176,7 @@ export default {
         },
         {
           san: 'e4 c6',
-          di: 'Las blancas arman su centro con e4. Con c6 apoyas d5 y e5 y dejas libre la casilla b6 para tu dama. Es una jugada pequeña que prepara una muy buena.',
+          di: 'Las blancas arman su centro con e4. Con c6 apoyas la casilla d5 y dejas libre la casilla b6 para tu dama. Es una jugada pequeña que prepara una muy buena.',
           hacer: [{ marcar: ['c6'], tipo: 'sol' }],
           variantes: [
             {
@@ -188,13 +188,13 @@ export default {
         },
         {
           san: 'h3 Qb6',
-          di: 'h3 quita la casilla g4 a tu alfil y a tu caballo. Tú sacas la dama a b6: presiona d4 y también b2. Ese peón de d4 está bajo fuego.',
+          di: 'h3 quita la casilla g4 a tu caballo. Tú sacas la dama a b6: presiona d4 y también b2. Ese peón de d4 está bajo fuego.',
           hacer: [{ flecha: ['b6', 'd4'] }, { flecha: ['b6', 'b2'] }],
           variantes: [
             {
               nombre: '¿Y si 10.c5?',
               san: 'c5 dxc5 dxe5 Ne8',
-              di: 'Las blancas empujan c5 para abrir el juego. Tú capturas dxc5 y llevas el caballo a e8: no pierdes tiempo y mantienes tus piezas juntas.',
+              di: 'Las blancas empujan c5 para abrir el juego. Tú capturas dxc5 y, tras dxe5, el caballo va a e8. Es la variante más incómoda: las blancas quedan algo mejor.',
             },
           ],
         },
@@ -205,7 +205,7 @@ export default {
         },
         {
           san: 'Nxd4 Re8',
-          di: 'Tu torre se va a la columna e para presionar el peón de e4. Terminas con todas tus piezas activas y un juego muy cómodo.',
+          di: 'Tu torre se va a la columna e para presionar el peón de e4. Tus piezas están activas y tu posición es sólida, aunque las blancas siguen un poco mejor.',
           hacer: [{ flecha: ['e8', 'e4'] }],
         },
       ],
@@ -225,7 +225,7 @@ export default {
         },
         {
           san: 'e4 d6',
-          di: 'Gran centro blanco y tu d6 que prepara e5.',
+          di: 'Las blancas levantan su gran centro con e4. Tú juegas d6 y preparas el golpe e5.',
           hacer: [{ marcar: ['d6'], tipo: 'sol' }],
         },
         {
@@ -247,7 +247,7 @@ export default {
         },
         {
           san: 'Be3 e5',
-          di: 'El alfil sale a e3 y la dama saldrá a d2 en la siguiente jugada. Tú, sin dudar, juegas e5: tu golpe al centro de toda la vida.',
+          di: 'El alfil sale a e3 y la dama saldrá a d2 más adelante. Tú, sin dudar, juegas e5: tu golpe al centro de toda la vida.',
           hacer: [{ marcar: ['e5'], tipo: 'sol' }],
           variantes: [
             {
@@ -279,7 +279,7 @@ export default {
         },
         {
           san: 'Nc1 Nh5',
-          di: 'El caballo blanco va a c1 para volver a e2 si hace falta. Tú sacas el tuyo a h5, para apoyar el empuje de f5.',
+          di: 'El caballo blanco va a c1, camino de d3. Tú sacas el tuyo a h5, para preparar el empuje de f5.',
           hacer: [{ flecha: ['h5', 'f4'] }],
         },
         {
@@ -306,7 +306,7 @@ export default {
       ejercicio: {
         id: 'i06-e1', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ALFIL_G7,
         objetivo: 'llega', pieza: 'f1', destino: 'g2', solucion: ['f1g2'],
-        enunciado: 'El fianchetto: pon el alfil en la casilla de la diagonal larga.',
+        enunciado: 'Al espejo: haz el fianchetto, con el alfil en la diagonal larga.',
         explicacion: 'El alfil en g2 (g7 en tu partida) vigila la diagonal larga.',
         pistas: { 'no-cumple-objetivo': 'Tu alfil sale por la casilla detrás del peón de g. ¡Búscala!' },
       },
@@ -318,21 +318,21 @@ export default {
         {
           id: 'i06-e2', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ANTES_E5,
           objetivo: 'llega', pieza: 'e2', destino: 'e4', solucion: ['e2e4'],
-          enunciado: 'Pelea por el centro: avanza el peón de e.',
+          enunciado: 'Al espejo: pelea por el centro y avanza el peón de e.',
           explicacion: 'e5 en la partida real: ataca el centro blanco.',
           pistas: { 'no-cumple-objetivo': 'Avanza el peón que enfrenta el centro de las blancas.' },
         },
         {
           id: 'i06-e3', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ANTES_F5,
           objetivo: 'llega', pieza: 'f2', destino: 'f4', solucion: ['f2f4'],
-          enunciado: 'Empieza la carrera: avanza el peón de f dos casillas.',
+          enunciado: 'Al espejo: empieza la carrera y avanza el peón de f dos casillas.',
           explicacion: 'f5 en la partida real: inicia el ataque contra el rey blanco.',
           pistas: { 'no-cumple-objetivo': 'El peón de la columna f da la salida a tu ataque.' },
         },
         {
           id: 'i06-e4', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ANTES_C6,
           objetivo: 'llega', pieza: 'c2', destino: 'c3', solucion: ['c2c3'],
-          enunciado: 'Prepara la dama: avanza una casilla el peón de c.',
+          enunciado: 'Al espejo: prepara la dama y avanza una casilla el peón de c.',
           explicacion: 'c6 en la partida real: deja libre b6 para la dama.',
           pistas: { 'no-cumple-objetivo': 'Un paso del peón de c apoya el centro y libera una casilla.' },
         },

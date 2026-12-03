@@ -46,7 +46,7 @@ export default {
         },
         {
           san: 'Qb6 a3',
-          di: 'La dama negra mira tu peón de b2. Tú juegas a3, que parece un descuido, pero es el cebo: el peón de a3 vigila b4 y le quita una casilla de escape a la dama.',
+          di: 'La dama negra mira tu peón de b2. Tú juegas a3, que parece un descuido: el peón de a3 vigila b4 y, si la dama come en b2, le quita una casilla de escape.',
           hacer: [{ marcar: ['b2'], tipo: 'objetivo' }, { marcar: ['b4'], tipo: 'x' }],
           variantes: [
             {
@@ -63,7 +63,7 @@ export default {
         },
         {
           san: 'Qxa1 Qxa1',
-          di: 'Las negras cambian su dama por una torre. Tu dama recupera en a1: ganaste mucho material con una sola idea. Eso es un peón envenenado.',
+          di: 'Las negras cambian su dama por una torre. Tu dama recupera en a1 y quedas con mucha ventaja (Stockfish: +7). Eso es un peón envenenado.',
           hacer: [{ marcar: ['a1'], tipo: 'sol' }],
         },
       ],
@@ -120,13 +120,13 @@ export default {
         },
         {
           san: 'e5',
-          di: 'Atacas el caballo de f6 con tu peón y dejas el alfil de b3 "en prensa". A las negras les cuesta elegir.',
+          di: 'Atacas el caballo de f6 con tu peón, aunque el caballo de a5 sigue atacando tu alfil. A las negras les cuesta elegir.',
           hacer: [{ flecha: ['e5', 'f6'] }],
           variantes: [
             {
               nombre: '¿Y si no cae? 9…Nxb3',
               san: 'Nxb3 exf6 Nxa1 fxg7 Re8',
-              di: 'Con ...Nxb3 las negras evitan la trampa, aunque tras exf6 las blancas siguen mejor. Lo ideal sería no llegar a esta posición.',
+              di: 'Con ...Nxb3 las negras evitan la trampa, aunque tras exf6 las blancas siguen mejor (Stockfish: +1,7). Aquí el ataque ya no es tan claro.',
             },
           ],
         },
@@ -144,12 +144,12 @@ export default {
         },
         {
           san: 'Kxf7 Ne6',
-          di: 'El rey recoge el alfil y entonces: Ne6. El caballo ataca la dama; c7 está vigilada y e7 tiene un peón propio. La dama no puede huir.',
+          di: 'El rey recoge el alfil y entonces: Ne6. El caballo ataca la dama; c7 y b6 están vigiladas y e7 tiene un peón propio. La dama no puede huir.',
           hacer: [{ flecha: ['d4', 'e6'] }, { marcar: ['d8', 'c7'], tipo: 'x' }],
         },
         {
           san: 'dxe6 Qxd8',
-          di: 'Si las negras comen el caballo, se abre la columna d y tu dama captura la suya. Nadie puede recapturar en d8: la torre y el caballo se bloquean entre sí.',
+          di: 'Si las negras comen el caballo, se abre la columna d y tu dama captura la suya. Nadie recaptura en d8: su caballo y su alfil tapan a las torres.',
           hacer: [{ marcar: ['d8'], tipo: 'sol' }],
         },
       ],
@@ -174,7 +174,7 @@ export default {
       titulo: 'Dragón: ¡no ataques el alfil!',
       cabecera: 'Siciliana Dragón · trampa de las blancas · con blancas · fianchetto del rival',
       lado: 'w',
-      intro: 'En la Dragón, el salto ...Ng4 parece atacar tu alfil de e3. Pero tu alfil se va con jaque desde b5 y tu dama se come el caballo. Llevas las blancas: pon el alfil en e3 y espera.',
+      intro: 'En la Dragón, el salto ...Ng4 parece atacar tu alfil de e3. Pero tu otro alfil da jaque desde b5 y tu dama se come el caballo. Llevas las blancas: pon el alfil en e3 y espera.',
       pasos: [
         {
           san: 'e4 c5 Nf3 d6',
@@ -210,7 +210,7 @@ export default {
             {
               nombre: '¿Y si 7…Nc6?',
               san: 'Nc6 Nxc6 bxc6 Bxc6+ Bd7 Bxa8 Nxe3 fxe3 Qxa8',
-              di: 'Interponer el caballo tampoco salva: tras los cambios, las blancas ganan una torre por un alfil y quedan con mucha ventaja.',
+              di: 'Interponer el caballo tampoco salva: tras los cambios, las blancas ganan material y quedan con mucha ventaja (Stockfish: +5,0).',
             },
           ],
         },
@@ -258,7 +258,7 @@ export default {
         },
         {
           san: 'Nxc3 e6',
-          di: 'El caballo recupera la casilla c3. Tú te defiendes con ...e6, una jugada sólida que cierra la diagonal de su alfil.',
+          di: 'El caballo recupera la casilla c3. Tú te defiendes con ...e6, una jugada sólida que protege a f7 antes de que llegue el alfil blanco.',
         },
         {
           san: 'Bc4 Nc6',
@@ -300,7 +300,7 @@ export default {
         },
         {
           san: 'Nxd4 Qh2#',
-          di: 'Si las blancas comen el caballo, ...Qh2 es mate: tu dama está protegida por el caballo de g4 y el rey no tiene casillas libres.',
+          di: 'Si las blancas toman el caballo de d4, ...Qh2 es mate: tu dama está protegida por el caballo de g4 y el rey no tiene casillas libres.',
           hacer: [{ marcar: ['h2'], tipo: 'sol' }],
         },
       ],
@@ -325,7 +325,7 @@ export default {
           id: 'x07-e5', tipo: 'mueve', modo: 'ajedrez',
           fen: 'r1b1kb1r/ppqp1ppp/2n1p3/8/2B1P1n1/2N2N2/PP2QPPP/R1B2RK1 w kq - 8 9',
           objetivo: 'llega', pieza: 'f1', destino: 'd1', solucion: ['f1d1'],
-          enunciado: '¿Caes? El caballo negro está en g4. h3 cae en la trampa: activa mejor una torre.',
+          enunciado: '¿Caes? Hay un caballo negro en g4. No lo ataques con h3: activa mejor una torre.',
           explicacion: 'Rd1 deja el juego parejo. Con h3?, ...Nd4 amenaza dama y mate en h2.',
           pistas: {
             'pieza-no-corresponde': 'La jugada segura la hace tu torre de f1.',
@@ -358,7 +358,7 @@ export default {
           id: 'x07-e8', tipo: 'mueve', modo: 'ajedrez',
           fen: 'r1bqnrk1/pp1pppbp/6p1/n3P3/3N4/1BN1B3/PPP2PPP/R2QK2R w KQ - 1 10',
           objetivo: 'captura', destino: 'f7', solucion: ['b3f7'],
-          enunciado: 'El rival cayó: jugó ...Ne8, tapando su propia dama. ¡Muerde tú! Come en f7 con jaque.',
+          enunciado: 'El rival cayó: jugó ...Ne8, que tapa a su propia dama. Come en f7 con jaque.',
           explicacion: 'Bxf7+ y después Ne6: la dama negra queda atrapada en d8.',
           pistas: { 'no-cumple-objetivo': 'Tu alfil de b3 captura el peón que defiende el rey negro, con jaque.' },
         },

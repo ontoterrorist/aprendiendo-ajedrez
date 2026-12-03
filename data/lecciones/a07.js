@@ -3,7 +3,7 @@
 // Fuentes PGN de Eric (explorador): cursos de la Defensa Francesa (Starting Out – The French; Short & Sweet – The French Defense;
 // The Classical French – Move by Move; Play the French). Cada jugada de la línea principal y de las variantes figura ahí
 // (la línea principal con 7…O-O 8.Nf3 c5 9.Qd2 Nc6 10.dxc5 Nxc5 aparece en dos cursos; 3.Nd2 c5, 3.e5 c5 y 3.exd5 exd5 tienen cientos de líneas).
-// Stockfish (prof. 18): 8…c5 es la mejor jugada de la posición (+0,5 para las blancas, es decir, igualdad práctica);
+// Stockfish (prof. 18): 8…c5 es la mejor jugada de la posición (+0,3 a +0,5 para las blancas: igualdad práctica);
 // tras 10…Nxc5 la posición queda igualada (+0,2). Nc3 en el ejercicio 2 es la mejor jugada (empata con a3).
 // El niño lleva las negras (lado 'b'); los ejercicios usan la posición volteada (colores y filas invertidos) para que muevan las blancas.
 // Las explicaciones son de Capi (originales, CC BY 4.0).
@@ -61,7 +61,7 @@ export default {
         },
         {
           san: 'Nc3 Nf6',
-          di: 'Nc3 defiende e4 y aumenta la presión. Tú sacas el caballo a f6, que también ataca e4. Ya hay dos piezas atacando ese peón: ¡las blancas deben hacer algo!',
+          di: 'Nc3 defiende e4. Tú sacas el caballo a f6, que también ataca e4: con tu peón de d5 son dos atacantes. ¡Las blancas deben reaccionar!',
           hacer: [{ flecha: ['c3', 'e4'] }, { flecha: ['f6', 'e4'] }],
         },
         {
@@ -91,12 +91,12 @@ export default {
         },
         {
           san: 'Qd2 Nc6',
-          di: 'Sacas el caballo a c6 y presionas aún más el peón de d4: ahora lo atacan c5 y c6. Ese peón blanco está bajo mucha presión.',
+          di: 'Sacas el caballo a c6 y presionas aún más el peón de d4: ahora lo atacan tu peón de c5 y tu caballo de c6. Ese peón blanco está bajo mucha presión.',
           hacer: [{ flecha: ['c6', 'd4'] }, { flecha: ['c5', 'd4'] }],
         },
         {
           san: 'dxc5 Nxc5',
-          di: 'Las blancas cambian en c5 y tú recapturas con el caballo de d7, que ahora es una pieza activa. Posición igualada, con tu juego fluido y planes claros.',
+          di: 'Las blancas cambian en c5 y tú recapturas con el caballo de d7, que ahora es una pieza activa. Posición casi igualada, con juego fluido y planes claros.',
           hacer: [{ marcar: ['c5'], tipo: 'sol' }],
         },
       ],
@@ -107,7 +107,7 @@ export default {
         id: 'a07-e1', tipo: 'mueve', modo: 'ajedrez',
         fen: ESPEJO_ANTES_DE_C5,
         objetivo: 'llega', pieza: 'c2', destino: 'c4', solucion: ['c2c4'],
-        enunciado: 'La Francesa, vista al revés. Tienes una cadena de peones en el centro. ¡Golpea su base con tu peón de c!',
+        enunciado: 'La Francesa, vista al revés. ¡Golpea la base de la cadena rival con tu peón de c!',
         explicacion: 'c4 es la ruptura de la Francesa: ataca la base de la cadena rival. Con las negras sería ...c5.',
         pistas: { 'no-cumple-objetivo': 'Avanza dos casillas el peón de c2. Ataca el peón de d5.' },
       },

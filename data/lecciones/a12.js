@@ -5,7 +5,7 @@
 // con 4.Be3 a6 5.Qd2 b5 6.O-O-O Bb7 7.f3 Nd7 y 8.h4 h6 9.g4 Ngf6 10.Nge2 Nb6; las variantes 3.Nf3 d6 4.Nc3 a6 5.Be2 b5,
 // 3.c4 d6 4.Nc3 e5 5.d5 Nd7 y 4.f4 a6 5.Nf3 b5 6.Bd3 Nd7 7.Be3 Bb7 figuran en Lakdawala (y 4.f4 a6 en 194 líneas).
 // Stockfish (prof. 18): tras 10…Nb6 la posición está equilibrada con un pequeño espacio extra para las blancas (+0,4);
-// en la posición tras 1.e4 g6 2.d4 el fianchetto ...Bg7 es la mejor jugada (con colores volteados, Bg2).
+// en la posición tras 1.e4 g6 2.d4 el fianchetto ...Bg7 queda a la par de ...d6 (+0,5; con colores volteados, Bg2).
 // En el ejercicio 2 el motor prefiere 6…Nf6 (equivale a Nf3 volteado) por muy poco; 6…Bb7 queda a unos 0,2 peones y es la jugada
 // más repetida en las partidas (52 de 58), por eso el enunciado indica la casilla.
 // El niño lleva las negras (lado 'b'); los ejercicios usan la posición volteada (colores y filas invertidos) para que muevan las blancas.
@@ -53,7 +53,7 @@ export default {
             {
               nombre: '¿Y si 3.c4? (más espacio)',
               san: 'c4 d6 Nc3 e5 d5 Nd7',
-              di: 'Con c4 y d4 las blancas tienen mucho espacio. Tú contestas d6 y luego e5: las blancas cierran con d5, el centro se bloquea y tu caballo se va a d7 a buscar otro juego.',
+              di: 'Con c4 y d4 las blancas tienen mucho espacio. Tú contestas d6 y luego e5: las blancas cierran con d5, el centro se bloquea y tu caballo va a d7, desde donde puede seguir a c5 o a f6.',
             },
           ],
         },
@@ -96,7 +96,7 @@ export default {
         },
         {
           san: 'g4 Ngf6',
-          di: 'g4 gana más espacio. Tú sacas el caballo a f6: desde allí ataca a la vez el peón de e4 y el de g4. Una sola jugada, dos amenazas.',
+          di: 'g4 gana más espacio. Tú sacas el caballo a f6: ataca a la vez e4 y g4. Los dos dependen del peón de f3, así que las blancas deben cuidarlo.',
           hacer: [{ flecha: ['f6', 'e4'] }, { flecha: ['f6', 'g4'] }],
         },
         {

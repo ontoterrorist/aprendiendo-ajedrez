@@ -21,7 +21,7 @@ export default {
     {
       tipo: 'portada',
       titulo: 'Defensa Escandinava',
-      texto: 'La dama sale pronto, ¡pero vuelve enseguida! Un desarrollo sencillo y directo.',
+      texto: 'La dama sale pronto, pero se pone a salvo a tiempo. Un desarrollo sencillo y directo.',
       estado: 'contento',
     },
     {
@@ -45,13 +45,13 @@ export default {
             {
               nombre: '¿Y si 2…Nf6? (con el caballo)',
               san: 'Nf6 d4 Nxd5 c4 Nb6',
-              di: 'Recuperas el peón con el caballo y la dama se queda en casa. Las blancas ganan espacio con d4 y c4, y tu caballo se retira a b6. Es otro camino, más tranquilo.',
+              di: 'Recuperas el peón con el caballo y la dama se queda en casa. Las blancas ganan espacio con d4 y c4, y tu caballo se retira a b6. Es otro camino: tu dama queda en casa, aunque las blancas ganan bastante espacio.',
             },
           ],
         },
         {
           san: 'Qxd5 Nc3',
-          di: 'Recuperas el peón con la dama: sale pronto, por eso el rival ataca con Nc3 y gana un tiempo. Ahora la dama debe moverse. Tienes tres retiradas buenas; elegimos Qa5.',
+          di: 'Recuperas el peón con la dama: sale pronto, por eso el rival ataca con Nc3 y gana un tiempo. Ahora la dama debe moverse. Tienes tres retiradas buenas; aquí aprendes Qa5.',
           hacer: [{ flecha: ['c3', 'd5'] }, { marcar: ['d5'], tipo: 'pista' }],
           variantes: [
             {
@@ -62,7 +62,7 @@ export default {
             {
               nombre: '¿Y si 3…Qd8? (la dama a casa)',
               san: 'Qd8 d4 Nf6 Nf3 Bg4 h3 Bxf3 Qxf3 c6',
-              di: 'La dama vuelve a su casilla. Pierdes un tiempo, pero tu estructura queda sólida. Sacas el alfil a g4 y, tras el cambio en f3, apoyas el centro con c6.',
+              di: 'La dama vuelve a su casilla. Pierdes un tiempo y las blancas ganan espacio, pero tu estructura queda sólida. Sacas el alfil a g4 y, tras el cambio en f3, apoyas el centro con c6.',
             },
           ],
         },
@@ -88,7 +88,7 @@ export default {
         },
         {
           san: 'e6 Qe2',
-          di: 'e6 apoya el centro y abre la diagonal de tu alfil de f8, listo para enrocar. Las blancas ponen la dama en e2: protege al alfil de c4 y prepara su enroque.',
+          di: 'e6 apoya el centro y abre la diagonal de tu alfil de f8, listo para enrocar. Las blancas ponen la dama en e2: protege al alfil de c4.',
           hacer: [{ marcar: ['e6'], tipo: 'zona' }, { marcar: ['f8'], tipo: 'luz' }],
         },
         {
@@ -98,7 +98,7 @@ export default {
         },
         {
           san: 'Nbd7 Nxd7 Nxd7',
-          di: 'Nbd7 ofrece cambiar el caballo avanzado y tú recapturas. Ya tienes todas las piezas fuera y el rey casi listo para enrocar. Posición equilibrada: ¡todo salió como se planeó!',
+          di: 'Nbd7 ofrece cambiar el caballo avanzado y tú recapturas. Ya tienes todas las piezas menores fuera y puedes enrocar. Posición equilibrada: ¡todo salió como se planeó!',
           hacer: [{ marcar: ['d7'], tipo: 'sol' }],
         },
       ],
@@ -121,7 +121,7 @@ export default {
         fen: ESPEJO_DAMA_ATACADA,
         objetivo: 'llega', pieza: 'd4', destino: 'a4', solucion: ['d4a4'],
         enunciado: 'Un caballo ataca tu dama. Retírala por la fila a a4: ¡queda a salvo y activa!',
-        explicacion: 'Qa4 salva la dama y vigila la diagonal. Con las negras sería ...Qa5.',
+        explicacion: 'Qa4 salva la dama y presiona al caballo de c6. Con las negras sería ...Qa5.',
         pistas: { 'no-cumple-objetivo': 'Tu dama de d4 se desliza por la fila hasta la casilla a4.' },
       },
     },

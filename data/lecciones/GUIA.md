@@ -124,11 +124,13 @@ Todas se ejecutan con `cwd` = la carpeta del proyecto, en `cmd.exe` de Windows (
 - `node tools\fen.mjs "e4 e5 Nf3" [--volteado] [--pos]`: FEN tras unas jugadas. Los ejercicios SIEMPRE mueven blancas; si en tu posición mueven negras usa `--volteado` y di en el enunciado que es "al espejo".
 - `node tools\evaluar.mjs "<fen>" --prof=18`: Stockfish, para toda afirmación de Capi del tipo "gana material" o "es un error".
 - `node tools\validar.mjs <id1> <id2>`: debe terminar en "Todo en orden".
+- `set LECCIONES=a13,a14&& node --test tests\aperturas-niveles.test.mjs`: reglas de contenido (cabecera que cita PGN/Stockfish, sin emojis ni `\uXXXX`, ≤ 600 líneas, portada y premio, `lado` en cada línea; en trampas, la defensa en una variante y un desafío final). Sin la variable solo recorre lo ya activado.
+- `evaluar` con `--lineas` > 1 hace una pasada de control con una sola línea y marca con `!` una mejor jugada que MultiPV se le escapó (pasa con sacrificios, como Bxf7+ en el Dragón Acelerado). Para decir "esto gana" confirma siempre con `--lineas=1` y `--prof=16` o más.
 
 Límites del validador que conviene tener presentes: `enunciado` y `explicacion` de un ejercicio, y el `di` de cada paso de una diapositiva `explicacion`, **≤ 110 caracteres**;
 `di`/`intro` de una `linea` ≤ 260; nombre de variante ≤ 40; un `desafio` lleva **de 3 a 5** ejercicios (para menos, usa `tuTurno`).
 
-Reglas: textos con tildes reales y sin emojis; no edites nada fuera de tus `data/lecciones/<ids>.js` (ni `unidades.js`, ni tests, ni GUIA, ni lecciones ajenas); scripts temporales solo en `%TEMP%`;
+Reglas: textos con tildes reales y sin emojis (cuidado: dentro de `create_file` un `\u00e1` queda literal, escribe directamente á é í ó ú ñ ¿ ¡ …); no edites nada fuera de tus `data/lecciones/<ids>.js` (ni `unidades.js`, ni tests, ni GUIA, ni lecciones ajenas); scripts temporales solo en `%TEMP%`;
 no corras `npm test`; aplica DRY (un FEN repetido va en una constante al inicio del archivo); mira un ejemplo ya terminado de tu nivel (`a05`, `i01`, `v02`...) para el tono y la estructura.
 Al terminar: `validar` con tus ids, relee tus textos buscando faltas y afirmaciones dudosas, y reporta por id: título, líneas/ejercicios, fuentes PGN, qué verificaste con Stockfish y dudas o recortes.
 

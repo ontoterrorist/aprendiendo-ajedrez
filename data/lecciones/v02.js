@@ -21,7 +21,7 @@ export default {
     {
       tipo: 'portada',
       titulo: 'Siciliana Najdorf',
-      texto: 'La defensa más rica y más estudiada contra 1.e4: ...a6 prepara todo.',
+      texto: 'Una de las defensas más ricas y estudiadas contra 1.e4: ...a6 lo prepara todo.',
       estado: 'contento',
     },
     {
@@ -30,7 +30,7 @@ export default {
       titulo: 'Najdorf: el Ataque Inglés',
       cabecera: 'Siciliana Najdorf · 6.Be3 (Ataque Inglés) · con negras · peones centrales',
       lado: 'b',
-      intro: 'El ataque más usado contra la Najdorf: las blancas enrocan largo y lanzan los peones g y h contra tu rey. Tú contraatacas con ...b5 y ...b4. Llevas las negras: ¡gana quien llegue primero!',
+      intro: 'Uno de los ataques más usados contra la Najdorf: las blancas enrocan largo y lanzan los peones g y h contra tu rey. Tú contraatacas con ...b5 y ...b4. Llevas las negras: ¡gana quien llegue primero!',
       pasos: [
         { san: 'e4 c5 Nf3 d6', di: 'Así empiezan casi todas las Sicilianas: ...c5 y ...d6 preparan el cambio en d4 y vigilan la casilla e5. Las blancas sacan el caballo.', hacer: [{ marcar: ['d4'], tipo: 'objetivo' }] },
         { san: 'd4 cxd4 Nxd4 Nf6', di: 'Las blancas abren el centro; tú cambias tu peón de flanco y sacas el caballo a f6, que ataca a e4. Es la base de toda la Siciliana abierta.', hacer: [{ flecha: ['f6', 'e4'] }] },
@@ -60,7 +60,7 @@ export default {
         { san: 'e5 Nb3', di: '...e5 echa al caballo de d4 y te da espacio en el centro. Pero deja un hueco en d5 y un peón atrasado en d6. El caballo se retira a b3.', hacer: [{ marcar: ['d5'], tipo: 'objetivo' }, { marcar: ['d6'], tipo: 'pista' }] },
         { san: 'Be6 f3', di: 'Tu alfil sale a e6 y vigila d5 y b3. f3 protege el peón de e4 y prepara el plan de las blancas: dama a d2 y enroque largo.', hacer: [{ flecha: ['e6', 'd5'] }, { marcar: ['f3'], tipo: 'luz' }] },
         { san: 'Be7 Qd2', di: 'Tu alfil sale a e7 y deja libre el enroque. La dama blanca llega a d2 y se conecta con el alfil de e3: ya se huele el ataque.', hacer: [{ marcar: ['d2'], tipo: 'luz' }] },
-        { san: 'O-O O-O-O', di: 'Enroques opuestos: tú corto, las blancas largo. Cada bando puede lanzar sus peones contra el rey rival sin exponer el propio.', hacer: [{ marcar: ['g8', 'c1'], tipo: 'zona' }] },
+        { san: 'O-O O-O-O', di: 'Enroques opuestos: tú corto, las blancas largo. Cada bando lanza sus peones contra el rey del otro: es una carrera.', hacer: [{ marcar: ['g8', 'c1'], tipo: 'zona' }] },
         {
           san: 'Nbd7 g4',
           di: 'Tu caballo sale a d7 y las blancas empiezan su ataque: g4 y luego g5 para echar tu caballo de f6. Es hora de lanzar tu contrajuego en el otro flanco.',
@@ -73,10 +73,10 @@ export default {
             },
           ],
         },
-        { san: 'b5 g5', di: 'Tu contraataque empieza con ...b5: los peones del flanco de dama avanzan contra el rey blanco. g5 ataca tu caballo y amenaza con ganarlo.', hacer: [{ marcar: ['b5'], tipo: 'sol' }, { flecha: ['g5', 'f6'] }] },
+        { san: 'b5 g5', di: 'Tu contraataque empieza con ...b5: los peones del flanco de dama avanzan contra el rey blanco. g5 ataca tu caballo y lo obliga a moverse.', hacer: [{ marcar: ['b5'], tipo: 'sol' }, { flecha: ['g5', 'f6'] }] },
         { san: 'b4 Ne2', di: '...b4 ataca al caballo de c3 y gana tiempo: lo obliga a retirarse. El caballo se va a e2, desde donde vigila d4 y f4.', hacer: [{ flecha: ['b4', 'c3'] }] },
-        { san: 'Ne8 f4', di: 'Tu caballo se retira a e8: no puedes dejarlo en f6. f4 ataca tu peón de e5 y sigue abriendo líneas contra tu rey.', hacer: [{ marcar: ['e8'], tipo: 'luz' }, { flecha: ['f4', 'e5'] }] },
-        { san: 'a5', di: 'Tus peones del flanco de dama siguen avanzando. Las dos partes atacan al mismo tiempo: gana la que haga el mejor cálculo. Stockfish la ve pareja.', hacer: [{ marcar: ['a5', 'b4'], tipo: 'sol' }] },
+        { san: 'Ne8 f4', di: 'Tu caballo se retira a e8, fuera del ataque de g5. f4 ataca tu peón de e5 y sigue abriendo líneas contra tu rey.', hacer: [{ marcar: ['e8'], tipo: 'luz' }, { flecha: ['f4', 'e5'] }] },
+        { san: 'a5', di: 'Tus peones del flanco de dama siguen avanzando. Las dos partes atacan al mismo tiempo: gana quien calcule mejor. Stockfish ve una ligera ventaja blanca.', hacer: [{ marcar: ['a5', 'b4'], tipo: 'sol' }] },
       ],
     },
     {
@@ -124,7 +124,7 @@ export default {
             {
               nombre: '11…gxf6: aceptar peones doblados',
               san: 'gxf6 a3 Bb7 h4 h6 Rh2 Nc5',
-              di: '...gxf6 deja tus peones doblados, pero abre la columna g y tu caballo puede ir a c5. Es más arriesgada: Stockfish la ve mejor para las blancas.',
+              di: '...gxf6 deja tus peones doblados, pero abre la columna g y tu caballo puede ir a c5. Es más arriesgada: Stockfish prefiere a las blancas.',
             },
           ],
         },
@@ -152,7 +152,7 @@ export default {
       titulo: 'Najdorf: el peón envenenado',
       cabecera: 'Siciliana Najdorf · 6.Bg5 e6 7.f4 Qb6 · con negras · peones centrales',
       lado: 'b',
-      intro: '¿Y si las blancas dejan el peón de b2 sin protección? ...Qb6 y ...Qxb2 lo aceptan. Es famoso porque la dama queda lejos de casa: las blancas ganan tiempos, pero tú tienes un peón de ventaja.',
+      intro: '¿Y si las blancas dejan el peón de b2 sin protección? ...Qb6 y ...Qxb2 lo aceptan. Es famoso porque la dama queda lejos de casa: las blancas aprovechan para atacar, pero tú tienes un peón de ventaja.',
       pasos: [
         { san: 'e4 c5 Nf3 d6 d4 cxd4', di: 'La misma entrada de siempre: cambio en d4 y desarrollo. Aquí no hay diferencia con las demás líneas hasta la sexta jugada.', hacer: [{ marcar: ['d4'], tipo: 'objetivo' }] },
         { san: 'Nxd4 Nf6 Nc3 a6', di: 'Los dos caballos al centro y tu ...a6. Todo está listo para elegir tu plan; la Najdorf te deja muchas opciones.', hacer: [{ marcar: ['a6'], tipo: 'sol' }] },
@@ -213,7 +213,7 @@ export default {
         { san: 'e4 c5 Nf3 d6 d4 cxd4', di: 'Las mismas primeras jugadas: peón al centro y cambio en d4. El caballo recaptura y queda central.', hacer: [{ marcar: ['d4'], tipo: 'objetivo' }] },
         {
           san: 'Nxd4 Nf6 Nc3 a6',
-          di: 'Caballos al centro y ...a6: la Najdorf de siempre. Aquí las blancas eligen su plan; las respuestas con Be2 o Bc4 son las más tranquilas.',
+          di: 'Caballos al centro y ...a6: la Najdorf de siempre. Aquí las blancas eligen su plan; Be2 y Bc4 son las jugadas más tranquilas.',
           hacer: [{ marcar: ['a6'], tipo: 'sol' }],
           variantes: [
             {
@@ -298,7 +298,7 @@ export default {
         { di: 'Tu dama se comió el peón de b2: llevas un peón de ventaja.', hacer: [{ marcar: ['a3'], tipo: 'luz' }] },
         { di: 'Pero está lejos de sus piezas y de su rey: aquí está el riesgo.', hacer: [{ limpiar: true }, { marcar: ['a3'], tipo: 'x' }, { marcar: ['e8'], tipo: 'luz' }] },
         { di: 'Las blancas ganan tiempo: f5 o e5 abren líneas mientras tu dama no ayuda.', hacer: [{ limpiar: true }, { flecha: ['f4', 'f5'] }, { flecha: ['e4', 'e5'] }] },
-        { di: 'Es muy teórica: no la juegues si no te sabes bien las jugadas.', hacer: [{ limpiar: true }] },
+        { di: 'Pide mucha teoría: apréndela bien antes de elegirla.', hacer: [{ limpiar: true }] },
       ],
     },
     {
@@ -331,7 +331,7 @@ export default {
           id: 'v02-e3', tipo: 'mueve', modo: 'ajedrez',
           fen: 'r3kb1r/pppq2pp/2n5/3npp2/6b1/PQ1PPN2/1P3PPP/RNB1KB1R w KQkq - 2 8',
           objetivo: 'captura', destino: 'b7', solucion: ['b3b7'],
-          enunciado: 'El peón envenenado: toma el peón que dejó libre el rival con tu dama.',
+          enunciado: 'El peón envenenado: toma con tu dama el peón que dejó sin defensa el rival.',
           explicacion: 'Es la jugada principal. Pero tu dama queda lejos de casa: ¡riesgo!',
           pistas: { 'no-cumple-objetivo': 'Tu dama puede capturar un peón en la segunda fila rival, por el flanco de dama.' },
         },
@@ -347,8 +347,8 @@ export default {
           id: 'v02-e5', tipo: 'toca', modo: 'ajedrez',
           fen: 'r2q1rk1/ppp1bppp/1nn1b3/4p3/4P3/P2P1N2/1P2BPPP/RNBQ1RK1 w - - 5 9',
           objetivo: 'toca', acepta: { lista: ['c6'] }, solucion: ['c6'],
-          enunciado: 'Estructura clásica: toca el caballo rival que sueña con saltar al hueco central.',
-          explicacion: 'El caballo de la dama va hacia el hueco que tu estructura no puede vigilar con peones.',
+          enunciado: 'Estructura clásica: toca el caballo rival que quiere saltar al hueco central.',
+          explicacion: 'Ese caballo quiere saltar al hueco central que tus peones ya no pueden vigilar.',
           pistas: { 'toca-otra': 'Es el caballo rival de la columna c.' },
         },
       ],

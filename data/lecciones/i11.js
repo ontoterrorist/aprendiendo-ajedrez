@@ -104,12 +104,12 @@ export default {
         },
         {
           san: 'Nd4 Bd7',
-          di: 'El caballo blanco salta a d4 y tú sacas el alfil a d7: así completas tu desarrollo y preparas c6 para mover tus peones sin dejar piezas encerradas.',
+          di: 'El caballo blanco salta a d4 y tú sacas el alfil a d7: así completas tu desarrollo y preparas c6.',
           hacer: [{ flecha: ['c8', 'd7'] }],
         },
         {
           san: 'e4 fxe4',
-          di: 'Las blancas rompen con e4. Tú capturas con fxe4: abres la columna f para tu torre y desaparece el peón que ellas querían usar para atacar.',
+          di: 'Las blancas rompen con e4. Tú capturas con fxe4: abres la columna f para tu torre y cambias tu peón de f por el peón blanco de e.',
           hacer: [{ marcar: ['e4'], tipo: 'x' }, { marcar: ['f8', 'f7'], tipo: 'pista' }],
         },
         {
@@ -119,7 +119,7 @@ export default {
         },
         {
           san: 'Bxe4 c6',
-          di: 'Con c6 golpeas el centro blanco y preparas a tu caballo en c7. La posición queda algo mejor para las blancas, como siempre aquí, pero tu juego es sano.',
+          di: 'Con c6 golpeas el centro blanco y abres el camino de tu caballo a c7. La posición queda algo mejor para las blancas, como siempre aquí, pero tu juego es sano.',
           hacer: [{ marcar: ['c6'], tipo: 'sol' }],
         },
       ],
@@ -135,17 +135,17 @@ export default {
         ...COMUN,
         {
           san: 'Bg2 e6',
-          di: 'Aquí tomas otro camino: e6 abre la diagonal de tu alfil de c8 y prepara d5. Con ese peón empieza a construirse el muro.',
+          di: 'Aquí tomas otro camino: e6 abre la diagonal del alfil de f8 y prepara d5. Con ese peón empieza a construirse el muro.',
           hacer: [{ marcar: ['e6'], tipo: 'sol' }],
         },
         {
           san: 'Nf3 d5',
-          di: 'Con d5 el muro queda armado: peones en f5, e6 y d5. Tu caballo de f6 podrá ir a e4 sin que lo moleste ningún peón blanco.',
+          di: 'Con d5 el muro queda armado: peones en f5, e6 y d5. Tu caballo de f6 podrá ir a e4, una casilla fuerte.',
           hacer: [{ marcar: ['f5', 'e6', 'd5'], tipo: 'sol' }, { flecha: ['f6', 'e4'] }],
         },
         {
           san: 'O-O Bd6',
-          di: 'El alfil va a d6 y vigila la diagonal hacia el rey blanco. Además apoya la casilla e5 y respalda el caballo cuando llegue a e4.',
+          di: 'El alfil va a d6 y vigila la diagonal hacia el rey blanco. Además controla la casilla e5, junto a tu futuro caballo de e4.',
           hacer: [{ flecha: ['d6', 'h2'] }],
         },
         {
@@ -156,7 +156,7 @@ export default {
             {
               nombre: '¿Y si 7.Qc2?',
               san: 'Qc2 O-O Nbd2 Bd7 Ne5 Ne4',
-              di: 'Otra manera de jugar: la dama a c2. Tú enrocas, sacas el alfil a d7 y llevas el caballo a e4, tu casilla fuerte, para que lo cambien.',
+              di: 'Otra manera de jugar: la dama a c2. Tú enrocas, sacas el alfil a d7 y llevas el caballo a e4. Stockfish prefiere a las blancas: juega con cuidado.',
             },
           ],
         },
@@ -168,7 +168,7 @@ export default {
             {
               nombre: '¿Y si 8.a4?',
               san: 'a4 a5 Ba3 Bxa3 Nxa3 O-O',
-              di: 'a4 frena tu avance b6. Tú contestas a5 y, si cambian los alfiles de casillas oscuras con Ba3, enrocas con calma y sigues el plan.',
+              di: 'a4 quita espacio a tu flanco de dama. Tú contestas a5 y, si cambian los alfiles de casillas oscuras con Ba3, enrocas con calma y sigues el plan.',
             },
           ],
         },
@@ -189,7 +189,7 @@ export default {
         },
         {
           san: 'Bxd6 Qxd6',
-          di: 'Se cambian los alfiles y recapturas con la dama: ahora se ve la diagonal entre las damas. Tu muro de peones sigue intacto.',
+          di: 'Se cambian los alfiles y recapturas con la dama: tu dama queda bien centralizada. Tu muro de peones sigue intacto.',
           hacer: [{ marcar: ['d6'], tipo: 'sol' }],
         },
         {
@@ -206,7 +206,7 @@ export default {
       pasos: [
         { di: 'Tu peón de f5 vigila e4 y frena a las blancas en el centro.', hacer: [{ marcar: ['f5'], tipo: 'sol' }, { flecha: ['f5', 'e4'] }] },
         { di: 'Tu alfil de g7 espera detrás: cuando se abra el centro, será un arma.', hacer: [{ limpiar: true }, { marcar: ['g7'], tipo: 'sol' }, { flecha: ['g7', 'a1'] }] },
-        { di: 'Las blancas ganaron espacio con c4 y d5, pero ahora son un blanco.', hacer: [{ limpiar: true }, { marcar: ['c4', 'd5'], tipo: 'zona' }] },
+        { di: 'Con c4 y d5 las blancas ganaron espacio, pero esos peones son tu blanco.', hacer: [{ limpiar: true }, { marcar: ['c4', 'd5'], tipo: 'zona' }] },
         { di: 'Tus golpes de centro son c5 y e5: abren el juego para tus piezas.', hacer: [{ limpiar: true }, { marcar: ['c5', 'e5'], tipo: 'sol' }] },
         { di: 'El caballo de a6 irá a c7 para apoyar esos golpes.', hacer: [{ limpiar: true }, { flecha: ['a6', 'c7'] }] },
       ],
@@ -216,7 +216,7 @@ export default {
       ejercicio: {
         id: 'i11-e1', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ANTES_F5,
         objetivo: 'llega', pieza: 'f2', destino: 'f4', solucion: ['f2f4'],
-        enunciado: 'Al espejo, tú eres las negras. Controla e4: avanza el peón de f dos casillas.',
+        enunciado: 'Al espejo (juegas por las negras): controla e4 y avanza el peón de f dos casillas.',
         explicacion: 'f5 en la partida real: vigila e4 y empieza tu plan de ataque.',
         pistas: { 'no-cumple-objetivo': 'El peón de la columna f es el que da nombre a esta defensa.' },
       },
