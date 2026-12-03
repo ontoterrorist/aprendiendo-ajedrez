@@ -1517,6 +1517,50 @@ export const INDICE = {
       "a12-e2"
     ]
   },
+  "a13": {
+    "estrellas": [
+      "a13-principal",
+      "a13-e1",
+      "a13-e2"
+    ],
+    "ejercicios": [
+      "a13-e1",
+      "a13-e2"
+    ]
+  },
+  "a14": {
+    "estrellas": [
+      "a14-clasica",
+      "a14-e1",
+      "a14-e2"
+    ],
+    "ejercicios": [
+      "a14-e1",
+      "a14-e2"
+    ]
+  },
+  "a15": {
+    "estrellas": [
+      "a15-colle",
+      "a15-e1",
+      "a15-e2"
+    ],
+    "ejercicios": [
+      "a15-e1",
+      "a15-e2"
+    ]
+  },
+  "a16": {
+    "estrellas": [
+      "a16-reti",
+      "a16-e1",
+      "a16-e2"
+    ],
+    "ejercicios": [
+      "a16-e1",
+      "a16-e2"
+    ]
+  },
   "i01": {
     "estrellas": [
       "i01-chigorin",
@@ -1729,6 +1773,90 @@ export const INDICE = {
       "i13-e2",
       "i13-e3",
       "i13-e4"
+    ]
+  },
+  "i14": {
+    "estrellas": [
+      "i14-taimanov",
+      "i14-kan",
+      "i14-e1",
+      "i14-e2",
+      "i14-e3",
+      "i14-e4"
+    ],
+    "ejercicios": [
+      "i14-e1",
+      "i14-e2",
+      "i14-e3",
+      "i14-e4"
+    ]
+  },
+  "i15": {
+    "estrellas": [
+      "i15-principal",
+      "i15-e1",
+      "i15-c3",
+      "i15-d4",
+      "i15-e2",
+      "i15-e3",
+      "i15-e4"
+    ],
+    "ejercicios": [
+      "i15-e1",
+      "i15-e2",
+      "i15-e3",
+      "i15-e4"
+    ]
+  },
+  "i16": {
+    "estrellas": [
+      "i16-d6",
+      "i16-e1",
+      "i16-be7",
+      "i16-rehusado",
+      "i16-e2",
+      "i16-e3",
+      "i16-e4"
+    ],
+    "ejercicios": [
+      "i16-e1",
+      "i16-e2",
+      "i16-e3",
+      "i16-e4"
+    ]
+  },
+  "i17": {
+    "estrellas": [
+      "i17-espanola",
+      "i17-escocesa",
+      "i17-viena",
+      "i17-e1",
+      "i17-e2",
+      "i17-e3",
+      "i17-e4"
+    ],
+    "ejercicios": [
+      "i17-e1",
+      "i17-e2",
+      "i17-e3",
+      "i17-e4"
+    ]
+  },
+  "i18": {
+    "estrellas": [
+      "i18-tromp-ne4",
+      "i18-tromp-d5",
+      "i18-torre",
+      "i18-e1",
+      "i18-e2",
+      "i18-e3",
+      "i18-e4"
+    ],
+    "ejercicios": [
+      "i18-e1",
+      "i18-e2",
+      "i18-e3",
+      "i18-e4"
     ]
   },
   "v01": {
@@ -1952,6 +2080,88 @@ export const INDICE = {
       "v11-e6",
       "v11-e7",
       "v11-e8"
+    ]
+  },
+  "v12": {
+    "estrellas": [
+      "v12-samisch",
+      "v12-rubinstein",
+      "v12-clasica",
+      "v12-e1",
+      "v12-e2",
+      "v12-e3",
+      "v12-e4",
+      "v12-e5",
+      "v12-e6"
+    ],
+    "ejercicios": [
+      "v12-e1",
+      "v12-e2",
+      "v12-e3",
+      "v12-e4",
+      "v12-e5",
+      "v12-e6"
+    ]
+  },
+  "v13": {
+    "estrellas": [
+      "v13-clasica",
+      "v13-samisch",
+      "v13-cuatro-peones",
+      "v13-e1",
+      "v13-e2",
+      "v13-e3",
+      "v13-e4",
+      "v13-e5",
+      "v13-e6"
+    ],
+    "ejercicios": [
+      "v13-e1",
+      "v13-e2",
+      "v13-e3",
+      "v13-e4",
+      "v13-e5",
+      "v13-e6"
+    ]
+  },
+  "v14": {
+    "estrellas": [
+      "v14-clasica",
+      "v14-keres",
+      "v14-ingles",
+      "v14-e1",
+      "v14-e2",
+      "v14-e3",
+      "v14-e4",
+      "v14-e5"
+    ],
+    "ejercicios": [
+      "v14-e1",
+      "v14-e2",
+      "v14-e3",
+      "v14-e4",
+      "v14-e5"
+    ]
+  },
+  "v15": {
+    "estrellas": [
+      "v15-principal",
+      "v15-sin-damas",
+      "v15-central",
+      "v15-e1",
+      "v15-e2",
+      "v15-e3",
+      "v15-e4",
+      "v15-e5",
+      "v15-e6"
+    ],
+    "ejercicios": [
+      "v15-e1",
+      "v15-e2",
+      "v15-e3",
+      "v15-e4",
+      "v15-e5",
+      "v15-e6"
     ]
   },
   "x01": {
@@ -2206,6 +2416,58 @@ export const INDICE = {
       "x10-e6",
       "x10-e7",
       "x10-e9"
+    ]
+  },
+  "x11": {
+    "estrellas": [
+      "x11-rechazado",
+      "x11-e1",
+      "x11-caballo-f7",
+      "x11-e2",
+      "x11-dama-clavada",
+      "x11-e3",
+      "x11-dama-golosa",
+      "x11-e4",
+      "x11-e5",
+      "x11-e6",
+      "x11-e7",
+      "x11-e8"
+    ],
+    "ejercicios": [
+      "x11-e1",
+      "x11-e2",
+      "x11-e3",
+      "x11-e4",
+      "x11-e5",
+      "x11-e6",
+      "x11-e7",
+      "x11-e8"
+    ]
+  },
+  "x12": {
+    "estrellas": [
+      "x12-holandesa-mate",
+      "x12-e1",
+      "x12-holandesa-dama",
+      "x12-e2",
+      "x12-india-rey",
+      "x12-e3",
+      "x12-benoni",
+      "x12-e4",
+      "x12-e5",
+      "x12-e6",
+      "x12-e7",
+      "x12-e8"
+    ],
+    "ejercicios": [
+      "x12-e1",
+      "x12-e2",
+      "x12-e3",
+      "x12-e4",
+      "x12-e5",
+      "x12-e6",
+      "x12-e7",
+      "x12-e8"
     ]
   },
   "c01": {

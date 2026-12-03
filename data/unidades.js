@@ -106,6 +106,10 @@ const APERTURAS = [
   { id: 'a10', titulo: 'Defensa Eslava', icono: 'bn' },
   { id: 'a11', titulo: 'Ataque Índico de Rey', icono: 'wn' },
   { id: 'a12', titulo: 'Defensa Moderna', icono: 'bb' },
+  { id: 'a13', titulo: 'Ruy López', icono: 'wb' },
+  { id: 'a14', titulo: 'Siciliana: la idea', icono: 'bp' },
+  { id: 'a15', titulo: 'Sistema Colle', icono: 'wp' },
+  { id: 'a16', titulo: 'Apertura Réti', icono: 'wn' },
 ];
 
 // Aperturas medias: varias líneas por isla y las variantes que de verdad aparecen en las partidas.
@@ -123,6 +127,11 @@ const INTERMEDIAS = [
   { id: 'i11', titulo: 'Holandesa Leningrado', icono: 'bb' },
   { id: 'i12', titulo: 'Pirc y Alekhine', icono: 'bn' },
   { id: 'i13', titulo: 'India de Dama', icono: 'bb' },
+  { id: 'i14', titulo: 'Siciliana Taimanov y Kan', icono: 'bp' },
+  { id: 'i15', titulo: 'Ruy López abierta', icono: 'bn' },
+  { id: 'i16', titulo: 'Gambito de Rey', icono: 'wp' },
+  { id: 'i17', titulo: 'Cuatro Caballos y Viena', icono: 'wn' },
+  { id: 'i18', titulo: 'Trompowsky y Torre', icono: 'wb' },
 ];
 
 // Aperturas avanzadas: teoría profunda, estructuras de peones y planes de cada bando.
@@ -138,6 +147,10 @@ const AVANZADAS = [
   { id: 'v09', titulo: 'Italiana y Gambito Evans', icono: 'wb' },
   { id: 'v10', titulo: 'Caro-Kann a fondo', icono: 'bb' },
   { id: 'v11', titulo: 'Ruy López: Breyer y Chigorin', icono: 'bn' },
+  { id: 'v12', titulo: 'Nimzoíndia a fondo', icono: 'bb' },
+  { id: 'v13', titulo: 'India de Rey a fondo', icono: 'bb' },
+  { id: 'v14', titulo: 'Siciliana Scheveningen', icono: 'bp' },
+  { id: 'v15', titulo: 'Gambito de Dama Aceptado', icono: 'bp' },
 ];
 
 // Trampas de apertura: cada isla junta las más comunes de una familia (se aprenden para ponerlas y para no caer).
@@ -152,6 +165,8 @@ const TRAMPAS = [
   { id: 'x08', titulo: 'Trampas del Gambito de Dama', icono: 'wq' },
   { id: 'x09', titulo: 'Trampas de Londres y Colle', icono: 'wb' },
   { id: 'x10', titulo: 'Trampas de las Indias', icono: 'bb' },
+  { id: 'x11', titulo: 'Trampas del Gambito de Rey y Danés', icono: 'wp' },
+  { id: 'x12', titulo: 'Trampas de Holandesa, India de Rey y Benoni', icono: 'bb' },
 ];
 
 const CLASICAS = [
