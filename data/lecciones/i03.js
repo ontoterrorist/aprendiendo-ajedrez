@@ -48,7 +48,7 @@ export default {
           variantes: [{
             nombre: 'Peligro: 3…Nxe4 y 4…Nf6??',
             san: 'Nxe4 Qe2 Nf6 Nc6+ Qe7 Nxe7 Bxe7',
-            di: 'Comer e4 enseguida es peligroso: tras Qe2, si retiras el caballo a f6, Nc6+ es jaque descubierto y pierdes la dama. Con 4…Qe7 sobrevives, pero quedas peor.',
+            di: 'Comer e4 enseguida es peligroso: tras Qe2, si retiras el caballo a f6, Nc6+ es jaque descubierto y pierdes la dama. Con 4…Qe7 sobrevives, pero las blancas quedan algo mejor.',
           }],
         },
         {
@@ -58,12 +58,12 @@ export default {
           variantes: [{
             nombre: '¿Y si 5.Nc3?',
             san: 'Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 Nc6 O-O-O',
-            di: 'Las blancas buscan cambiar caballos. Tú recapturas y desarrollas con calma: Be7, enroque y Nc6. Es un juego tranquilo, con enroques opuestos.',
+            di: 'Las blancas buscan cambiar caballos. Tú recapturas y desarrollas con calma: Be7, enroque y Nc6. Es un juego con enroques opuestos: cada bando ataca por su lado.',
           }],
         },
         {
           san: 'd4 d5',
-          di: 'Las blancas toman el centro con d4. Tú contestas d5: defiendes tu caballo de e4 y levantas una cadena firme de peones.',
+          di: 'Las blancas toman el centro con d4. Tú contestas d5: defiendes tu caballo de e4 y ocupas el centro con un peón firme.',
           hacer: [{ marcar: ['d5', 'e4'], tipo: 'sol' }],
         },
         {
@@ -73,7 +73,7 @@ export default {
         },
         {
           san: 'O-O Nc6',
-          di: 'Las blancas enrocan. Tu caballo de b8 sale a c6: presiona d4 y completa tu desarrollo. Ya casi estás listo para enrocar.',
+          di: 'Las blancas enrocan. Tu caballo de b8 sale a c6: presiona d4 y sigue tu desarrollo. Ya casi puedes enrocar.',
           hacer: [{ flecha: ['c6', 'd4'] }],
         },
         {
@@ -114,7 +114,7 @@ export default {
         id: 'i03-e1', tipo: 'mueve', modo: 'ajedrez', fen: FEN_ANTES_NXE4,
         objetivo: 'captura', destino: 'e5', solucion: ['f3e5'],
         enunciado: 'Ejercicio al espejo: recupera el peón central con tu caballo.',
-        explicacion: 'Nxe4: el caballo recupera el peón que las blancas se comieron.',
+        explicacion: 'Nxe5 (Nxe4 en la partida): el caballo recupera el peón que se comieron.',
         pistas: { 'pieza-no-corresponde': 'Tu caballo de f3 salta en L. ¿Qué peón hay a su alcance?' },
       },
     },
@@ -124,7 +124,7 @@ export default {
       modo: 'suelta',
       pasos: [
         { di: 'Así luce la Petroff. Tu caballo de e4 está avanzado, pero protegido por d5.', hacer: [{ marcar: ['e4', 'd5'], tipo: 'sol' }] },
-        { di: 'Las blancas quieren echarlo con Bd3, Re1 y c4.', hacer: [{ limpiar: true }, { flecha: ['d3', 'e4'] }, { flecha: ['e1', 'e4'] }] },
+        { di: 'Las blancas lo presionan con Bd3 y Re1, y minan d5 con c4.', hacer: [{ limpiar: true }, { flecha: ['d3', 'e4'] }, { flecha: ['e1', 'e4'] }] },
         { di: 'Tu plan: Nc6 y Bg4 para presionar d4 y el caballo de f3.', hacer: [{ limpiar: true }, { flecha: ['c6', 'd4'] }, { flecha: ['g4', 'f3'] }] },
         { di: 'Y enrocar pronto: tu rey debe estar a salvo cuando se abra el centro.', hacer: [{ limpiar: true }, { marcar: ['g8', 'f8'], tipo: 'luz' }] },
         { di: 'Sin prisa, la posición es muy segura. La paciencia es tu arma.', hacer: [{ reiniciar: true }] },
@@ -152,13 +152,13 @@ export default {
             {
               nombre: '¿Y si 3.Nc3? (Cuatro caballos)',
               san: 'Nc3 Nc6 Bb5 Nd4 Nxd4 exd4 e5 dxc3 exf6 Qxf6 dxc3 Bc5',
-              di: 'Aparece la partida de los cuatro caballos. Con Nd4 y Bc5 te quedas con buen juego, con piezas activas y sin debilidades.',
+              di: 'Aparece una partida de Cuatro Caballos. Con Nd4 y Bc5 te quedas con piezas activas y una posición igualada.',
             },
           ],
         },
         {
           san: 'd4 Nxe4',
-          di: 'Las blancas atacan el centro con d4. Tú no cambias: comes e4 con el caballo. Es una respuesta sencilla y segura.',
+          di: 'Las blancas atacan el centro con d4. Tú no tocas d4: comes el peón de e4 con el caballo. Es una respuesta sencilla y segura.',
           hacer: [{ marcar: ['e4'], tipo: 'x' }],
         },
         {
@@ -168,7 +168,7 @@ export default {
         },
         {
           san: 'Nxe5 Nd7',
-          di: 'Las blancas se comen e5, pero tú ya te comiste e4: el material sigue parejo. Con Nd7 atacas al caballo intruso y deberán cambiarlo.',
+          di: 'Las blancas se comen e5, pero tú ya te comiste e4: el material sigue parejo. Con Nd7 atacas al caballo intruso y tendrán que cambiarlo.',
           hacer: [{ flecha: ['d7', 'e5'] }],
           variantes: [{
             nombre: '¿Y si 6.Qe2?',
@@ -217,15 +217,15 @@ export default {
         {
           id: 'i03-e3', tipo: 'mueve', modo: 'ajedrez', fen: FEN_ANTES_D5,
           objetivo: 'llega', pieza: 'd3', destino: 'd4', solucion: ['d3d4'],
-          enunciado: 'Al espejo: protege tu caballo central con un peón.',
-          explicacion: 'd4 protege el caballo y levanta una cadena de peones firme.',
+          enunciado: 'Al espejo: protege tu caballo de e5 con el peón de la columna d.',
+          explicacion: 'd4 protege el caballo y ocupa el centro. En la partida sería ...d5.',
           pistas: { 'no-cumple-objetivo': 'Un peón de la columna d puede proteger a tu caballo.' },
         },
         {
           id: 'i03-e4', tipo: 'mueve', modo: 'ajedrez', fen: FEN_ANTES_BG4,
           objetivo: 'llega', pieza: 'c1', destino: 'g5', solucion: ['c1g5'],
           enunciado: 'Al espejo: saca el alfil a g5 y presiona el caballo de f6.',
-          explicacion: 'Bg5 presiona al caballo que defiende a la dama rival.',
+          explicacion: 'Bg5 clava el caballo de f6 contra la dama rival. En la partida sería ...Bg4.',
           pistas: { 'no-cumple-objetivo': 'El alfil sale por la diagonal larga hacia el lado del rey.' },
         },
       ],

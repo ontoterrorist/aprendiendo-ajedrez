@@ -1715,6 +1715,22 @@ export const INDICE = {
       "i12-e4"
     ]
   },
+  "i13": {
+    "estrellas": [
+      "i13-fianchetto",
+      "i13-sin-g3",
+      "i13-e1",
+      "i13-e2",
+      "i13-e3",
+      "i13-e4"
+    ],
+    "ejercicios": [
+      "i13-e1",
+      "i13-e2",
+      "i13-e3",
+      "i13-e4"
+    ]
+  },
   "v01": {
     "estrellas": [
       "v01-principal",
@@ -1910,6 +1926,32 @@ export const INDICE = {
       "v10-e3",
       "v10-e4",
       "v10-e5"
+    ]
+  },
+  "v11": {
+    "estrellas": [
+      "v11-breyer",
+      "v11-breyer-c5",
+      "v11-chigorin",
+      "v11-chigorin-nc6",
+      "v11-e1",
+      "v11-e2",
+      "v11-e3",
+      "v11-e4",
+      "v11-e5",
+      "v11-e6",
+      "v11-e7",
+      "v11-e8"
+    ],
+    "ejercicios": [
+      "v11-e1",
+      "v11-e2",
+      "v11-e3",
+      "v11-e4",
+      "v11-e5",
+      "v11-e6",
+      "v11-e7",
+      "v11-e8"
     ]
   },
   "x01": {
@@ -2118,19 +2160,24 @@ export const INDICE = {
       "x09-e2",
       "x09-londres-qc1",
       "x09-e3",
+      "x09-colle-clavada",
+      "x09-e8",
       "x09-e4",
       "x09-e5",
       "x09-e6",
-      "x09-e7"
+      "x09-e7",
+      "x09-e9"
     ],
     "ejercicios": [
       "x09-e1",
       "x09-e2",
       "x09-e3",
+      "x09-e8",
       "x09-e4",
       "x09-e5",
       "x09-e6",
-      "x09-e7"
+      "x09-e7",
+      "x09-e9"
     ]
   },
   "x10": {
@@ -2141,19 +2188,24 @@ export const INDICE = {
       "x10-e2",
       "x10-nimzo",
       "x10-e3",
+      "x10-grunfeld",
+      "x10-e8",
       "x10-e4",
       "x10-e5",
       "x10-e6",
-      "x10-e7"
+      "x10-e7",
+      "x10-e9"
     ],
     "ejercicios": [
       "x10-e1",
       "x10-e2",
       "x10-e3",
+      "x10-e8",
       "x10-e4",
       "x10-e5",
       "x10-e6",
-      "x10-e7"
+      "x10-e7",
+      "x10-e9"
     ]
   },
   "c01": {

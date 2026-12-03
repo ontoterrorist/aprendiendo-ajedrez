@@ -5,7 +5,7 @@
 //   - Nigel Davies, "Play the Catalan" (8.a4 Bd7 9.Qxc4 Bc6 10.Bg5; 8.Qxc4 b5 9.Qc2 Bb7 10.Bd2; 8.a4 c5 9.dxc5 Nc6 10.Be3; 7.Ne5 Nc6 8.Nxc6; sistema cerrado 7.Qc2 c6 8.Nbd2 b6 9.e4).
 //   - Srinath Narayanan, "Lifetime Repertoires: The Catalan" (10.Bg5 Nbd7 11.Nc3 h6 12.Bxf6 Nxf6; cerrada 9.e4 dxe4 10.Nxe4 Nxe4 11.Qxe4 Bb7 12.Rd1 Qc8; 9…Bb7 10.e5 Ne8 11.cxd5 exd5; 9…dxc4 10.Nxc4 Bb7 11.Bf4 c5).
 //   - Cursos de Catalana de la carpeta (4…dxc4 5.Nf3 a6 6.O-O; 7.Ne5 Nc6 8.Nxc6 bxc6 9.Na3).
-// Stockfish (prof. 14): todas las posiciones quedan entre +0,1 y +0,7 para las blancas (la ligera ventaja normal de esta apertura),
+// Stockfish (prof. 14): todas las posiciones quedan entre +0,1 y +0,8 para las blancas (la ligera ventaja normal de esta apertura),
 // sin ninguna jugada que pierda material; por eso los textos hablan de presión y paciencia, nunca de ventajas decisivas.
 // Los ejercicios son jugadas de la partida real (las blancas llevan el turno en todos).
 
@@ -40,7 +40,7 @@ const COMUN = [
   },
   {
     san: 'Be7 Nf3',
-    di: 'Las negras desarrollan el alfil y tú el caballo de g1: protege el centro y deja listo el enroque. Tu estructura es tranquila y no tiene puntos débiles.',
+    di: 'Las negras desarrollan el alfil y tú el caballo de g1: protege el centro y deja listo el enroque. Tu estructura es sólida y tranquila.',
     hacer: [{ flecha: ['f3', 'e5'] }],
   },
   {
@@ -103,7 +103,7 @@ export default {
         },
         {
           san: 'a4',
-          di: 'a4 es la jugada clave: frena el avance b5 y deja el peón de c4 sin defensa. Sin ese peón en b5, las negras no tienen cómo conservarlo.',
+          di: 'a4 es la jugada clave: frena el avance b5 y deja el peón de c4 sin defensa. Sin la ayuda de b5, a las negras les cuesta mucho conservar el peón.',
           hacer: [{ marcar: ['a4'], tipo: 'sol' }, { marcar: ['b5'], tipo: 'x' }],
           variantes: [
             {
@@ -184,12 +184,12 @@ export default {
         },
         {
           san: 'Nxe4 Qxe4',
-          di: 'Se cambian los caballos y recapturas con la dama: ahora centraliza en e4 y mira hacia b7 junto con tu alfil de g2. Eso ya es mucha presión.',
-          hacer: [{ marcar: ['e4'], tipo: 'sol' }, { flecha: ['e4', 'b7'] }],
+          di: 'Se cambian los caballos y recapturas con la dama: queda centralizada en e4, con tu alfil de g2 detrás, apuntando a c6. Es presión incómoda.',
+          hacer: [{ marcar: ['e4'], tipo: 'sol' }, { flecha: ['e4', 'c6'] }],
         },
         {
           san: 'Bb7 Rd1',
-          di: 'Las negras ponen su alfil en b7 frente a tu alfil y tu dama. Tú pasas la torre a d1: presiona la columna d, donde está el peón de d4 y las piezas negras.',
+          di: 'Las negras ponen su alfil en b7 frente a tu alfil y tu dama. Tú pasas la torre a d1: apoya el peón de d4 y vigila la columna d.',
           hacer: [{ marcar: ['d1', 'd4'], tipo: 'luz' }],
         },
         {
@@ -204,7 +204,7 @@ export default {
       fen: FEN_CERRADA,
       modo: 'suelta',
       pasos: [
-        { di: 'Tu alfil de g2 apunta a b7 y c6: aquí presiona todo el flanco de dama negro.', hacer: [{ flecha: ['g2', 'b7'] }] },
+        { di: 'Tu alfil de g2 apunta a la diagonal larga: solo falta abrir el centro.', hacer: [{ flecha: ['g2', 'b7'] }] },
         { di: 'Los peones de d4 y c4 sujetan el centro. Tu dama de c2 apoya a e4.', hacer: [{ limpiar: true }, { marcar: ['d4', 'c4'], tipo: 'zona' }, { flecha: ['c2', 'e4'] }] },
         { di: 'Tu plan: romper con e4 para abrir la diagonal de tu alfil.', hacer: [{ limpiar: true }, { flecha: ['e2', 'e4'] }] },
         { di: 'Las negras quieren liberarse con ...c5 o con ...dxc4.', hacer: [{ limpiar: true }, { marcar: ['c5', 'c4'], tipo: 'x' }] },

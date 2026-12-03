@@ -1,6 +1,6 @@
 // Trampas 6: Trampas de Caro, Francesa y Escandinava.
 // Trampa 1 (blancas, Caro-Kann): 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nd7 5.Qe2 Ngf6?? 6.Nd6# (mate con el rey encerrado).
-// Trampa 2 (blancas, Caro-Kann): 5.Ng5 h6? 6.Ne6! fxe6 7.Qh5+ g6 8.Qxg6# (el "ataque del caballo").
+// Trampa 2 (blancas, Caro-Kann): 5.Ng5 h6 6.Ne6! fxe6?? 7.Qh5+ g6 8.Qxg6# (el "ataque del caballo"; 5…h6 es jugable: la trampa solo cae si las negras comen en e6).
 // Trampa 3 (blancas, Francesa del Cambio): 1.e4 e6 2.d4 d5 3.exd5 exd5 4.Nf3 Bd6 5.c4 Ne7? 6.c5 (el alfil queda atrapado).
 // Trampa 4 (blancas, Escandinava): 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd8 4.Bc4 Nf6 5.Nf3 Bg4? 6.Ne5 Bxd1?? 7.Bxf7# (mate).
 // Fuentes PGN (cursos de Eric): "11 Opening Traps with 1.e4" (Bartholomew: "Smothered King" y "Knight Raid" de la Caro-Kann), árbol "Traps" (traps1-3 y "Common Opening Traps and Blunders 1.e4"
@@ -21,7 +21,7 @@ const CARO = [
   { san: 'e4 c6', di: 'Las negras responden con ...c6: es la Defensa Caro-Kann. Prepara ...d5 apoyando el peón del centro con otro peón, y por eso es una defensa muy sólida.', hacer: [{ marcar: ['c6'], tipo: 'zona' }] },
   { san: 'd4 d5', di: 'Tomas el centro con dos peones. Las negras plantan el suyo en d5 y atacan a tu peón de e4.', hacer: [{ marcar: ['d4', 'e4'], tipo: 'zona' }] },
   { san: 'Nc3 dxe4', di: 'Nc3 defiende al peón de e4 con una pieza. Las negras lo toman igual: es la jugada principal de esta defensa.', hacer: [{ marcar: ['e4'], tipo: 'pista' }] },
-  { san: 'Nxe4 Nd7', di: 'Recuperas el peón con el caballo. Las negras sacan el caballo de b8 a d7, que protege al otro caballo para cuando salga. Es una jugada natural, pero deja casillas muy débiles.', hacer: [{ marcar: ['d6'], tipo: 'objetivo' }] },
+  { san: 'Nxe4 Nd7', di: 'Recuperas el peón con el caballo. Las negras sacan el caballo de b8 a d7 para poder sacar después el otro a f6. Es natural, pero deja casillas débiles, como d6.', hacer: [{ marcar: ['d6'], tipo: 'objetivo' }] },
 ];
 
 export default {
@@ -42,22 +42,22 @@ export default {
       cabecera: 'Caro-Kann · 3.Nc3 dxe4 4.Nxe4 Nd7 · con blancas · peones centrales',
       lado: 'w',
       final: 'mate',
-      intro: 'En la Caro-Kann el rey negro puede quedar sin casillas si las negras sacan los caballos al mismo lado. Un salto del caballo a d6 y, de pronto, ¡mate! Es una trampa muy rápida. Llevas las blancas.',
+      intro: 'En la Caro-Kann un caballo en d7 le quita casillas a su propio rey. Si las negras no lo notan, un salto a d6 y, de pronto, ¡mate! Es una trampa muy rápida. Llevas las blancas.',
       pasos: [
         ...CARO,
         {
           san: 'Qe2',
-          di: '¡Qe2! Una jugada tranquila, pero con trampa: la dama clava al peón de e7 contra el rey y deja libre la casilla d6 para tu caballo. Hay una sola respuesta natural que pierde.',
+          di: '¡Qe2! Una jugada tranquila, pero con trampa: tu dama queda detrás del caballo de e4 y mira al rey por la columna e. Una respuesta natural pierde de inmediato.',
           hacer: [{ marcar: ['e7'], tipo: 'x' }, { flecha: ['e2', 'e8'] }],
           variantes: [{
             nombre: 'Cómo evitarla: 5…Ndf6',
             san: 'Ndf6 Nxf6+ Nxf6 Nf3',
-            di: 'Con ...Ndf6 el caballo de d7 no se queda en medio: así el rey no queda encerrado. Tras cambiar caballos, la partida está igualada.',
+            di: 'Con ...Ndf6 el caballo sale de d7 y deja casillas libres al rey, así que no hay mate. Tras cambiar caballos, la partida está igualada.',
           }],
         },
         {
           san: 'Ngf6 Nd6#',
-          di: 'Las negras sacan el otro caballo y... ¡mate! Nd6 da jaque. El peón de e7 no puede comer porque está clavado, y el rey no tiene casillas libres.',
+          di: 'Las negras sacan el otro caballo y... ¡mate! Nd6 da jaque y destapa tu dama: el peón de e7 queda clavado y no puede comer. El rey no tiene casillas.',
           hacer: [{ marcar: ['d6'], tipo: 'sol' }, { marcar: ['e8'], tipo: 'x' }],
         },
       ],
@@ -76,7 +76,7 @@ export default {
       tipo: 'linea',
       id: 'x06-caro-ng5',
       titulo: 'Caro-Kann: el ataque del caballo',
-      cabecera: 'Caro-Kann · 5.Ng5 h6? · con blancas · peones centrales',
+      cabecera: 'Caro-Kann · 5.Ng5 h6 6.Ne6 · con blancas · peones centrales',
       lado: 'w',
       final: 'mate',
       intro: 'Otra trampa de la Caro-Kann: tu caballo va a g5 y, si las negras lo atacan con ...h6, lo sacrificas en e6 para abrir el camino a tu dama. Es un sacrificio con mate al final. Llevas las blancas.',
@@ -84,27 +84,27 @@ export default {
         ...CARO,
         {
           san: 'Ng5',
-          di: 'El caballo salta a g5 y amenaza a f7, además de la casilla e6. Las negras tienen que elegir con cuidado: la respuesta natural es sacar el caballo a f6.',
+          di: 'El caballo salta a g5 y mira a f7, h7 y e6. Las negras tienen que elegir con cuidado: lo más tranquilo es sacar el caballo a f6.',
           hacer: [{ flecha: ['g5', 'f7'] }],
           variantes: [{
             nombre: 'Cómo evitarla: 5…Ngf6',
             san: 'Ngf6 Bc4 e6 Qe2 Nb6 Bd3',
-            di: 'Con ...Ngf6 las negras desarrollan una pieza y evitan la trampa. Tras Bc4 e6 la partida queda equilibrada y tu caballo de g5 se retira.',
+            di: 'Con ...Ngf6 las negras desarrollan una pieza y evitan la trampa. Tras Bc4 e6 la partida queda equilibrada (Stockfish: +0,3).',
           }],
         },
         {
           san: 'h6 Ne6',
-          di: 'Las negras atacan al caballo con ...h6. Tú no retrocedes: ¡Ne6! Sacrificas el caballo para abrir la diagonal de h5 al rey negro.',
+          di: 'Las negras atacan al caballo con ...h6. Tú no retrocedes: ¡Ne6! Ofreces el caballo: si el peón de f lo toma, se abre la diagonal de h5 al rey negro.',
           hacer: [{ marcar: ['e6'], tipo: 'sol' }, { marcar: ['g5'], tipo: 'pista' }],
           variantes: [{
             nombre: '¿Y si no cae? 6…Qb6',
             san: 'Qb6 Nxf8 Nxf8 c3 Bf5',
-            di: 'Si las negras no toman el caballo, tú cambias el caballo por el alfil de f8. La partida queda equilibrada: no pierdes nada.',
+            di: 'Si las negras no toman el caballo, tú lo cambias por el alfil de f8. La partida queda equilibrada: no pierdes nada.',
           }],
         },
         {
           san: 'fxe6 Qh5+',
-          di: 'Si el peón de f toma, la diagonal de h5 a e8 se abre. Tu dama da jaque. El rey negro no puede moverse: lo rodean sus propias piezas.',
+          di: 'El peón de f cayó en la trampa y comió el caballo. Ahora la diagonal de h5 a e8 está abierta y tu dama da jaque; al rey lo rodean sus propias piezas.',
           hacer: [{ flecha: ['h5', 'e8'] }],
         },
         {
@@ -135,7 +135,7 @@ export default {
         { san: 'e4 e6', di: 'Las negras responden con ...e6, preparando ...d5: es la Defensa Francesa. Es sólida, pero su alfil de c8 queda encerrado detrás del peón de e6.', hacer: [{ marcar: ['e6'], tipo: 'zona' }] },
         { san: 'd4 d5', di: 'Ocupas el centro con peones y las negras plantan el suyo en d5. Ahora puedes cambiar peones o avanzar a e5; elegimos cambiar.', hacer: [{ marcar: ['d4', 'e4'], tipo: 'zona' }] },
         { san: 'exd5 exd5', di: 'Cambias peones: es la variante del Cambio. Queda una estructura simétrica y las negras liberan el alfil de c8, aunque ya no tienen el centro en tensión.', hacer: [{ marcar: ['d5'], tipo: 'pista' }] },
-        { san: 'Nf3 Bd6', di: 'Sacas el caballo y las negras ponen el alfil en d6, mirando tu flanco de rey. Parece activo, pero le quedan pocas casillas por si lo atacas.', hacer: [{ marcar: ['d6'], tipo: 'objetivo' }] },
+        { san: 'Nf3 Bd6', di: 'Sacas el caballo y las negras ponen el alfil en d6, mirando tu flanco de rey. Parece activo, pero tiene pocas casillas si lo atacan.', hacer: [{ marcar: ['d6'], tipo: 'objetivo' }] },
         {
           san: 'c4',
           di: '¡c4! El peón ataca el centro y prepara c5. Si las negras responden mal, el alfil de d6 queda en peligro. Hay una respuesta que evita todo.',
@@ -153,7 +153,7 @@ export default {
         },
         {
           san: 'Bxc5 dxc5',
-          di: 'El alfil no puede retirarse a e7, b4 ni a ninguna casilla segura. Lo cambia por un peón y tú recapturas. Ganaste una pieza por un peón.',
+          di: 'El alfil no tiene casillas seguras: se come el peón de c5 y tú recapturas con el peón de d. Ganaste un alfil por un peón.',
           hacer: [{ marcar: ['c5'], tipo: 'sol' }],
         },
       ],
@@ -178,8 +178,8 @@ export default {
       intro: 'En la Escandinava las negras sacan la dama muy pronto. Si luego clavan tu caballo con ...Bg4, tú puedes dejar tu dama en el aire como cebo: si la toman, tu alfil da mate en f7. Llevas las blancas.',
       pasos: [
         { san: 'e4 d5', di: 'Las negras atacan tu peón de e4 con el de d5 desde la primera jugada: es la Defensa Escandinava. Es directa y simple de aprender.', hacer: [{ flecha: ['d5', 'e4'] }] },
-        { san: 'exd5 Qxd5', di: 'Tomas el peón de d5 y las negras lo recuperan con la dama, que sale muy pronto. Eso te dará tiempos para desarrollar tus piezas.', hacer: [{ marcar: ['d5'], tipo: 'pista' }] },
-        { san: 'Nc3 Qd8', di: 'Tu caballo ataca a la dama con tiempo. Ella retrocede a d8, que es lo más seguro, y tú ya llevas una pieza desarrollada.', hacer: [{ flecha: ['c3', 'd5'] }] },
+        { san: 'exd5 Qxd5', di: 'Tomas el peón de d5 y las negras lo recuperan con la dama, que sale muy pronto. Eso te da tiempo para desarrollar tus piezas.', hacer: [{ marcar: ['d5'], tipo: 'pista' }] },
+        { san: 'Nc3 Qd8', di: 'Tu caballo ataca a la dama y ganas un tiempo. Ella retrocede a d8, que es lo más seguro, y tú ya tienes una pieza desarrollada.', hacer: [{ flecha: ['c3', 'd5'] }] },
         { san: 'Bc4 Nf6', di: 'Tu alfil apunta a f7, que solo defiende el rey. Las negras sacan el caballo a f6 para ayudar a su centro.', hacer: [{ flecha: ['c4', 'f7'] }, { marcar: ['f7'], tipo: 'objetivo' }] },
         {
           san: 'Nf3',
@@ -188,7 +188,7 @@ export default {
           variantes: [{
             nombre: 'Cómo evitarla: 5…Bf5',
             san: 'Bf5 d4 e6 O-O',
-            di: 'Con ...Bf5 el alfil sale por fuera del peón de e6 y no clava nada. Tras d4 e6 y el enroque, las dos partes tienen un buen juego.',
+            di: 'Con ...Bf5 el alfil sale antes de jugar ...e6 y no clava nada. Tras d4 e6 y el enroque, las dos partes tienen buen juego (Stockfish: +0,3).',
           }],
         },
         {
@@ -198,7 +198,7 @@ export default {
           variantes: [{
             nombre: '¿Y si no cae? 6…Be6',
             san: 'Be6 Bxe6 fxe6 O-O g6 Qf3',
-            di: 'Si las negras retroceden con ...Be6, no hay mate, pero ya quedan peor: cambias el alfil, sus peones quedan doblados y tú dominas el centro.',
+            di: 'Si las negras retroceden con ...Be6, no hay mate, pero ya quedan peor: cambias los alfiles y sus peones quedan doblados (Stockfish: +3,4 para ti).',
           }],
         },
         {
@@ -233,7 +233,7 @@ export default {
           id: 'x06-e6', tipo: 'mueve', modo: 'ajedrez', fen: FEN_TRAS_4ND7,
           objetivo: 'llega', pieza: 'd1', destino: 'e2', solucion: ['d1e2'],
           enunciado: 'Las negras sacaron un caballo a d7. Prepara la trampa de Nd6# con tu dama.',
-          explicacion: 'Qe2 clava el peón de e7: si sacan el otro caballo, Nd6# es mate.',
+          explicacion: 'Qe2 mira al rey por la columna e: si sacan el otro caballo, Nd6# es mate.',
           pistas: { 'pieza-no-corresponde': 'Usa la dama.', 'no-cumple-objetivo': 'La dama baja una casilla, a la columna del rey negro.' },
         },
         {

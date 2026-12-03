@@ -97,7 +97,7 @@ export default {
       titulo: 'Cerrada: 9…Na5 (Chigorin)',
       cabecera: 'Ruy López cerrada, Chigorin · Blancas · peones centrales',
       lado: 'w',
-      intro: 'Tú llevas las blancas. La respuesta más común a 9.h3 es Na5: el caballo ataca tu alfil. Verás el plan de las dos partes. ¡Dale a Siguiente!',
+      intro: 'Tú llevas las blancas. Una de las respuestas más comunes a 9.h3 es Na5: el caballo ataca tu alfil. Verás el plan de cada bando. ¡Dale a Siguiente!',
       pasos: [
         P.e4,
         { ...P.nc6, variantes: [BERLINESA] },
@@ -126,7 +126,7 @@ export default {
           variantes: [{
             nombre: '¿Y si 11…Nd7?',
             san: 'Nd7 Nbd2 exd4 cxd4 Nc6 d5 Nce5 a4',
-            di: 'El caballo vuelve a d7 y tras unos cambios en d4 sale a c6. Tú empujas d5 y ganas espacio; el caballo negro termina bien en e5.',
+            di: 'El caballo de f6 se va a d7 y, tras cambiar en d4, el de a5 vuelve a c6. Tú empujas d5 y ganas espacio; el caballo negro termina bien en e5.',
           }],
         },
         {
@@ -169,7 +169,7 @@ export default {
       titulo: 'Cerrada: 9…Nb8 (Breyer)',
       cabecera: 'Ruy López cerrada, Breyer · Blancas · peones centrales',
       lado: 'w',
-      intro: 'Otra respuesta moderna: las negras retroceden con el caballo a b8 para reubicarlo en d7. Parece raro, pero es muy sólido. ¡Tú mantienes el centro!',
+      intro: 'Otra respuesta clásica: las negras retroceden con el caballo a b8 para reubicarlo en d7. Parece raro, pero es muy sólido. ¡Tú mantienes el centro!',
       pasos: [
         P.e4, P.nc6, P.a6, P.nf6, P.be7, P.b5, P.d6,
         {
@@ -189,7 +189,7 @@ export default {
         },
         {
           san: 'Nb8 d4',
-          di: 'El caballo vuelve a b8 para salir por d7 con tiempo. Mientras tanto tú juegas d4: ya tienes dos peones fuertes, e4 y d4, en el centro.',
+          di: 'El caballo retrocede a b8 para ir luego a d7, una casilla mejor. Mientras tanto tú juegas d4: ya tienes dos peones fuertes, e4 y d4, en el centro.',
           hacer: [{ flecha: ['b8', 'd7'] }, { marcar: ['d4', 'e4'], tipo: 'zona' }],
         },
         {
@@ -253,7 +253,7 @@ export default {
         },
         {
           san: 'h6 Bc2',
-          di: 'h6 evita la clavada de Bg5. Tú retiras el alfil a c2 para dejar b3 y b4 libres a los peones. Aquí cada bando tiene su plan y la lucha es larga.',
+          di: 'h6 evita la clavada de Bg5. Tú retiras el alfil a c2: sigue cuidando e4 y no estorba a tus peones. Aquí cada bando tiene su plan y la lucha es larga.',
           hacer: [{ marcar: ['c2'], tipo: 'luz' }],
           variantes: [{
             nombre: '¿Y si 13…Nb8?',

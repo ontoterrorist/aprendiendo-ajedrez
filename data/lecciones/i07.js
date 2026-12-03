@@ -120,12 +120,12 @@ export default {
         },
         {
           san: 'Bb2 e5',
-          di: 'El alfil blanco sale a b2 y mira hacia e5. Tú juegas e5 igual: tu peón ocupa el centro y tus piezas lo apoyan. ¡Pelea por el centro!',
-          hacer: [{ marcar: ['e5'], tipo: 'sol' }, { flecha: ['b2', 'e5'] }],
+          di: 'El alfil blanco sale a b2 y apoya el peón de d4. Tú juegas e5: tu peón ocupa el centro y tus piezas lo apoyan. ¡Pelea por el centro!',
+          hacer: [{ marcar: ['e5'], tipo: 'sol' }, { flecha: ['b2', 'd4'] }],
         },
         {
           san: 'h3 Bf5',
-          di: 'h3 da aire al rey. Tú sacas el alfil malo a f5: lo habías tenido encerrado detrás de tus peones. Ahora todas tus piezas están en juego.',
+          di: 'h3 da aire al rey. Tú sacas el alfil de c8 a f5: lo habías tenido encerrado detrás de tus peones. Ahora todas tus piezas están en juego.',
           hacer: [{ flecha: ['c8', 'f5'] }],
         },
       ],
@@ -162,7 +162,7 @@ export default {
         },
         {
           san: 'a3 Bxc3+',
-          di: 'a3 pregunta al alfil y tú cambias con jaque en c3. La pareja de alfiles se va, pero ahora el rey blanco debe preocuparse de ese jaque.',
+          di: 'a3 pregunta al alfil y tú cambias en c3, con jaque. Entregas la pareja de alfiles: es el precio de esta línea.',
           hacer: [{ flecha: ['b4', 'c3'] }],
         },
         {
@@ -202,11 +202,11 @@ export default {
         {
           san: 'f3 Nbd7',
           di: 'f3 prepara e4. El caballo de b8 sale a d7 para vigilar e5 y también c5 y f6. Todas las piezas tuyas están contra el centro.',
-          hacer: [{ flecha: ['d7', 'e5' ] }],
+          hacer: [{ flecha: ['d7', 'e5'] }],
         },
         {
           san: 'Bd3 c5',
-          di: 'El alfil blanco sale a d3. Tú juegas c5, el golpe contra el peón de d4: tus alfiles y tus peones van a por el centro.',
+          di: 'El alfil blanco sale a d3. Tú juegas c5, el golpe contra el peón de d4: tu alfil y tus peones van a por el centro.',
           hacer: [{ flecha: ['c5', 'd4'] }],
         },
         {
@@ -237,7 +237,7 @@ export default {
             {
               nombre: '¿Y si 5.d5?',
               san: 'd5 Ne4 Bd2 Bxc3 bxc3 d6',
-              di: 'Las blancas avanzan. Tu caballo salta a e4, cambias el alfil en c3 y juegas d6: cierras el centro y tu caballo queda muy bien puesto.',
+              di: 'Las blancas avanzan. Tu caballo salta a e4, cambias el alfil en c3 y juegas d6: tu caballo queda firme en e4, muy bien puesto.',
             },
             {
               nombre: '¿Y si 5.Bg5?',
@@ -312,7 +312,7 @@ export default {
       ejercicio: {
         id: 'i07-e1', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_CLAVADA,
         objetivo: 'llega', pieza: 'f1', destino: 'b5', solucion: ['f1b5'],
-        enunciado: 'La clavada de la Nimzoíndia: sal con el alfil a la casilla que aprieta al caballo.',
+        enunciado: 'Al espejo: la clavada de la Nimzoíndia. Saca el alfil a la casilla que aprieta al caballo.',
         explicacion: 'Bb4 (b5 aquí) clava el caballo contra el rey.',
         pistas: {
           'pieza-no-corresponde': 'Usa el alfil y busca la casilla frente al caballo clavado.',
@@ -327,21 +327,21 @@ export default {
         {
           id: 'i07-e2', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ANTES_D5,
           objetivo: 'llega', pieza: 'd2', destino: 'd4', solucion: ['d2d4'],
-          enunciado: 'Planta un peón firme en el centro: avanza dos casillas el peón de d.',
+          enunciado: 'Al espejo: planta un peón firme en el centro y avanza dos casillas el peón de d.',
           explicacion: 'd5 en la partida real: el peón central de las negras.',
           pistas: { 'no-cumple-objetivo': 'El peón de d se planta en el centro con un salto de dos casillas.' },
         },
         {
           id: 'i07-e3', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ANTES_BXC3,
           objetivo: 'captura', destino: 'c6', solucion: ['b5c6'],
-          enunciado: 'Las blancas preguntaron con a3. Responde cambiando alfil por caballo.',
-          explicacion: 'Bxc3 deja peones doblados al rival.',
+          enunciado: 'Al espejo: las negras preguntaron con a6. Responde cambiando alfil por caballo.',
+          explicacion: 'Bxc6 (Bxc3 en la partida real) deja peones doblados al rival.',
           pistas: { 'no-cumple-objetivo': 'Tu alfil puede comerse el caballo que estaba apretando.' },
         },
         {
           id: 'i07-e4', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ANTES_B6,
           objetivo: 'llega', pieza: 'b2', destino: 'b3', solucion: ['b2b3'],
-          enunciado: 'Prepara el alfil en la gran diagonal: avanza un paso el peón de b.',
+          enunciado: 'Al espejo: prepara el alfil en la gran diagonal y avanza un paso el peón de b.',
           explicacion: 'b6 en la partida real: el alfil sale a b7.',
           pistas: { 'no-cumple-objetivo': 'Un paso del peón de b abre el camino al alfil.' },
         },

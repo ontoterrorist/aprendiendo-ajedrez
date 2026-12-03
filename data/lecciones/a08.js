@@ -3,7 +3,7 @@
 // Fuentes PGN de Eric (explorador): The Caro-Kann Starter Kit (variante Clásica, con la línea exacta hasta 10…e6 y siguiente 11.Bd2 Ngf6)
 // y Combat the Caro-Kann with 3.exd5 (variante del Cambio). Las jugadas 3.e5 Bf5 4.Nf3 e6 5.Be2 Nd7 (Avance) también figuran
 // en el Starter Kit. 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3 Nd7 tienen cientos de líneas en las carpetas de la Caro-Kann.
-// Stockfish (prof. 18): tras 10…e6 la posición está igualada (+0,3 para las blancas); 4…Bf5 es una de las mejores jugadas (-0,29, casi igual a la primera);
+// Stockfish (prof. 18): tras 10…e6 la posición está igualada (+0,3 para las blancas); 4…Bf5 es la mejor jugada (+0,26; 4…Nf6 da +0,34);
 // en el ejercicio 2 Bh2 (equivale a ...Bh7) es la única jugada razonable.
 // El niño lleva las negras (lado 'b'); los ejercicios usan la posición volteada (colores y filas invertidos) para que muevan las blancas.
 // Las explicaciones son de Capi (originales, CC BY 4.0).
@@ -34,7 +34,7 @@ export default {
       pasos: [
         {
           san: 'e4 c6',
-          di: 'Las blancas abren con e4. Tú contestas c6: un peón modesto que prepara d5 y protege ese peón desde atrás. Es una jugada modesta, pero muy firme.',
+          di: 'Las blancas abren con e4. Tú contestas c6: un peón que prepara d5 y lo protegerá desde atrás. Es una jugada discreta, pero muy firme.',
           hacer: [{ marcar: ['c6'], tipo: 'zona' }, { flecha: ['c6', 'd5'] }],
         },
         {
@@ -56,7 +56,7 @@ export default {
         },
         {
           san: 'Nc3 dxe4',
-          di: 'Nc3 defiende e4 y refuerza el ataque. Tú cambias de peón: dxe4 elimina el peón central de las blancas. Tu alfil de c8 ya tiene el camino libre y saldrá enseguida. Esta es la idea de la Caro-Kann.',
+          di: 'Nc3 defiende e4. Tú lo capturas con dxe4: cambias tu peón de d5 por el de e4 y tu alfil de c8 queda con el camino libre. Esta es la idea de la Caro-Kann.',
           hacer: [{ marcar: ['c8'], tipo: 'luz' }, { flecha: ['d5', 'e4'] }],
         },
         {
@@ -76,7 +76,7 @@ export default {
         },
         {
           san: 'Nf3 Nd7',
-          di: 'Tras Nf3 las blancas desarrollan su caballo. Tú sacas el caballo de b8 a d7 y no a f6, así un cambio en f6 no te estropea los peones. Además deja f6 libre para tu otro caballo.',
+          di: 'Tras Nf3 las blancas desarrollan su caballo. Tú sacas el caballo de b8 a d7 y no a f6: si cambian en f6, recapturas con el otro caballo y tus peones no se estropean.',
           hacer: [{ marcar: ['d7'], tipo: 'sol' }],
         },
         {
@@ -91,7 +91,7 @@ export default {
         },
         {
           san: 'Qxd3 e6',
-          di: 'Ya con tu alfil fuera, puedes cerrar con e6: abre la diagonal de tu otro alfil (f8) y apoya el centro. Posición igualada: tienes un juego sólido y fácil de jugar.',
+          di: 'Ya cambiaste ese alfil, así que puedes cerrar con e6: abre la diagonal de tu alfil de f8 y apoya el centro. Posición igualada, sólida y fácil de jugar.',
           hacer: [{ marcar: ['e6'], tipo: 'zona' }, { marcar: ['f8'], tipo: 'luz' }],
         },
       ],

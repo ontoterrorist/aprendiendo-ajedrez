@@ -61,8 +61,8 @@ export default {
         },
         {
           san: 'Bg2',
-          di: 'Ahora sí: el alfil a g2 ataca el caballo de d5 por la diagonal larga y, si este se va, apunta hacia b7.',
-          hacer: [{ flecha: ['g2', 'd5'] }],
+          di: 'Ahora sí: Bg2 completa tu fianchetto. El caballo de f3 tapa un poco la diagonal larga, pero tu alfil ya está listo para cuando se despeje.',
+          hacer: [{ marcar: ['g2'], tipo: 'sol' }, { marcar: ['f3'], tipo: 'zona' }],
           variantes: [
             {
               nombre: '¿Y si 6…Bc5?',
@@ -73,13 +73,13 @@ export default {
         },
         {
           san: 'Nb6 O-O Be7',
-          di: 'El caballo negro retrocede a b6 y los dos bandos terminan de desarrollarse: tú enrocas y ellas sacan el alfil a e7. Todo está tranquilo y claro.',
+          di: 'El caballo negro retrocede a b6 y los dos bandos terminan de desarrollarse: tú enrocas y las negras sacan el alfil a e7. Todo está tranquilo y claro.',
           hacer: [{ marcar: ['g1', 'g2'], tipo: 'luz' }],
           variantes: [
             {
               nombre: '¿Y si 8.Rb1?',
               san: 'Rb1 g5 d3 h5',
-              di: 'Rb1 prepara b4 enseguida. Las negras lanzan g5 y h5, un ataque rápido contra tu rey, mientras tú sigues con tu plan en el flanco de dama.',
+              di: 'Rb1 prepara b4. Si las negras lanzan g5 y h5 contra tu rey, tú sigues con tu plan: Stockfish prefiere a las blancas.',
             },
           ],
         },
@@ -120,7 +120,7 @@ export default {
         },
         {
           san: 'Nc3 Nc6',
-          di: 'Cada uno saca el caballo de b a c. Tus caballos vigilan d5; los de las negras, d4.',
+          di: 'Cada uno saca el caballo de b a c. Tu caballo vigila d5; el de las negras, d4.',
           hacer: [{ flecha: ['c3', 'd5'] }],
         },
         {
@@ -130,7 +130,7 @@ export default {
         },
         {
           san: 'Bg2 Bg7',
-          di: 'Los alfiles se instalan en g2 y g7, frente a frente en la misma diagonal. Los dos reyes tendrán detrás un buen escudo.',
+          di: 'Los alfiles se instalan en g2 y g7, cada uno en su diagonal larga. Los dos reyes tendrán detrás un buen escudo.',
           hacer: [{ marcar: ['g2', 'g7'], tipo: 'luz' }],
         },
         {
@@ -172,7 +172,7 @@ export default {
         },
         {
           san: 'Nd5',
-          di: 'Nd5: tu caballo se instala en el centro y ningún peón negro puede echarlo: los de c5 y e5 ya avanzaron y no vuelven. Es una casilla fuerte.',
+          di: 'Nd5: tu caballo se instala en el centro y ningún peón negro puede echarlo: los de c5 y e5 ya avanzaron y no vuelven. Solo pueden cambiarlo por una pieza.',
           hacer: [{ marcar: ['d5'], tipo: 'sol' }],
         },
       ],
@@ -182,7 +182,7 @@ export default {
       fen: FEN_ANTES_B4,
       modo: 'suelta',
       pasos: [
-        { di: 'Tu alfil de g2 vigila toda la diagonal larga hasta b7.', hacer: [{ flecha: ['g2', 'b7'] }] },
+        { di: 'Tu alfil de g2 apunta a la diagonal larga, tapada por ahora por el caballo de f3.', hacer: [{ flecha: ['g2', 'b7'] }] },
         { di: 'Tu plan: empujar los peones de a y b por el flanco de dama.', hacer: [{ limpiar: true }, { flecha: ['b2', 'b4'] }, { marcar: ['a3'], tipo: 'sol' }] },
         { di: 'Los caballos de c3 y f3 vigilan d5 y e5, las casillas del centro.', hacer: [{ limpiar: true }, { flecha: ['c3', 'd5'] }, { flecha: ['f3', 'e5'] }] },
         { di: 'El peón negro de e5 es la base de las negras en el centro.', hacer: [{ limpiar: true }, { marcar: ['e5'], tipo: 'x' }] },
@@ -206,8 +206,8 @@ export default {
         {
           id: 'i10-e2', tipo: 'mueve', modo: 'ajedrez', fen: FEN_ANTES_BG2,
           objetivo: 'llega', pieza: 'f1', destino: 'g2', solucion: ['f1g2'],
-          enunciado: 'Ataca el caballo central con el alfil por la diagonal larga.',
-          explicacion: 'Bg2 presiona el caballo de d5 desde el costado.',
+          enunciado: 'Completa el fianchetto: saca el alfil de rey a su casilla de la diagonal larga.',
+          explicacion: 'Bg2 completa el fianchetto; el caballo de f3 tapa un poco la diagonal.',
           pistas: { 'no-cumple-objetivo': 'Tu alfil de casillas blancas sale por detrás del peón de g.' },
         },
         {

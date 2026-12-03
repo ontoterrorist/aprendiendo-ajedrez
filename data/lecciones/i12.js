@@ -9,7 +9,7 @@
 //   - Cyrus Lakdawala, "The Alekhine Defence – Move by Move" y Zahar Efimenko, "Complete Repertoire against Alekhine and Scandinavian" (4.Nf3 Bg4 5.Be2 e6 6.O-O Be7 7.h3 Bh5 8.c4 Nb6 9.Nc3 O-O 10.Be3 d5 11.c5 Bxf3 12.Bxf3 Nc4;
 //     4.c4 Nb6 5.f4 dxe5 6.fxe5 Nc6 7.Be3 Bf5 8.Nc3 e6; 4.Nf3 dxe5 5.Nxe5 c6 6.Be2; 7.c4 Nb6 8.Nc3 O-O).
 // La idea inicial 7.a4 Nbd7 8.Re1 e5 no figura en los PGN (0 líneas); se enseña 8.a5 Qc7 9.h3 e5. El «Ataque de 150» (4.Be3 c6 5.Qd2 b5) va como variante de la línea 1.
-// Stockfish (prof. 14): todas las posiciones quedan entre 0,0 y +1,0 para las blancas (la ligera ventaja blanca normal en estas defensas, el Austriaco queda en 0,0),
+// Stockfish (prof. 14): todas las posiciones quedan entre 0,0 y +1,1 para las blancas (la ligera ventaja blanca normal en estas defensas, el Austriaco queda en 0,0),
 // sin ninguna jugada que pierda material; por eso los textos hablan de plan y de solidez, nunca de ventajas decisivas.
 // Los ejercicios son con las blancas (regla del proyecto): se presentan con los colores volteados (espejo) de la posición real de las negras.
 
@@ -83,13 +83,13 @@ export default {
         },
         {
           san: 'O-O c6',
-          di: 'Las blancas enrocan y tú juegas c6: prepara la dama en c7 y el golpe central e5, y quita a las blancas la idea de jugar e5 con tempo.',
+          di: 'Las blancas enrocan y tú juegas c6: prepara la dama en c7 y el golpe central e5.',
           hacer: [{ marcar: ['c6'], tipo: 'sol' }],
           variantes: [
             {
               nombre: '¿Y si 7.Bf4?',
               san: 'Bf4 Qc7 e5 Nh5 Bg5 dxe5',
-              di: 'Bf4 presiona d6. Tú Qc7 y, si e5, el caballo sale a h5 y tú capturas dxe5. El juego queda tenso pero tu posición es sólida.',
+              di: 'Bf4 presiona d6. Tú juegas Qc7 y, si e5, el caballo sale a h5 y tú capturas dxe5. El juego queda tenso pero tu posición es sólida.',
             },
           ],
         },
@@ -122,7 +122,7 @@ export default {
         },
         {
           san: 'Be3 Re8',
-          di: 'Las blancas desarrollan el alfil y tú pones la torre en e8, apoyando e5. La posición queda pareja y tienes planes claros: Nf8 y Be6.',
+          di: 'Las blancas desarrollan el alfil y tú pones la torre en e8, apoyando e5. Las blancas quedan algo más cómodas, pero tienes planes claros: Nf8 y Be6.',
           hacer: [{ marcar: ['e8'], tipo: 'luz' }],
         },
       ],
@@ -180,7 +180,7 @@ export default {
             {
               nombre: '¿Y si 8…Nd5?',
               san: 'Nd5 Nxd5 Qxd5 c3 Be6',
-              di: 'Otra opción: el caballo salta al centro y se cambia por el de c3. Las blancas conservan algo más de espacio, pero tu juego es sano.',
+              di: 'Otra opción: el caballo salta al centro y se cambia por el de c3. Stockfish prefiere a las blancas aquí, así que es una opción menos recomendable.',
             },
           ],
         },
@@ -191,7 +191,7 @@ export default {
         },
         {
           san: 'Bg4 Be2',
-          di: 'Con Bg4 presionas el caballo de f3, que sostiene el centro blanco. Las blancas retiran el alfil a e2 para desclavarlo.',
+          di: 'Con Bg4 presionas el caballo de f3, que sostiene el centro blanco. Las blancas llevan el alfil a e2 para apoyar al caballo.',
           hacer: [{ flecha: ['g4', 'f3'] }],
         },
         {
@@ -206,7 +206,7 @@ export default {
         },
         {
           san: 'Re8',
-          di: 'Tu torre ocupa la columna e. La partida está equilibrada: tienes piezas activas y ningún peligro para tu rey. El Ataque Austriaco no asusta si sabes responder.',
+          di: 'Tu torre ocupa la columna e. La partida está equilibrada: tienes piezas activas y un rey seguro. El Ataque Austriaco no asusta si sabes responder.',
           hacer: [{ marcar: ['e8'], tipo: 'luz' }],
         },
       ],
@@ -255,7 +255,7 @@ export default {
         },
         {
           san: 'Bg4 Be2',
-          di: 'Bg4 presiona el caballo de f3, que sostiene el centro blanco. Las blancas retiran el alfil de f1 a e2 y quedan listas para enrocar.',
+          di: 'Bg4 presiona el caballo de f3, que sostiene el centro blanco. Las blancas desarrollan el alfil de f1 a e2 y quedan listas para enrocar.',
           hacer: [{ flecha: ['g4', 'f3'] }],
         },
         {
@@ -271,7 +271,7 @@ export default {
             {
               nombre: '¿Y si 7.c4?',
               san: 'c4 Nb6 Nc3 O-O',
-              di: 'c4 echa tu caballo de d5 sin perder tiempo. Tú vas a b6 y enrocas: la posición es muy parecida a la línea principal.',
+              di: 'c4 ataca tu caballo de d5. Tú vas a b6 y enrocas: la posición es muy parecida a la línea principal.',
             },
           ],
         },
@@ -314,7 +314,7 @@ export default {
       pasos: [
         { di: 'Tu alfil de g7 está tapado, pero se liberará cuando se abra el centro.', hacer: [{ marcar: ['g7'], tipo: 'sol' }] },
         { di: 'Tu golpe central e5 presiona d4: las blancas deben decidir qué hacen.', hacer: [{ limpiar: true }, { marcar: ['e5'], tipo: 'sol' }, { flecha: ['e5', 'd4'] }] },
-        { di: 'c6 y Qc7 apoyan e5, y el caballo de d7 también.', hacer: [{ limpiar: true }, { marcar: ['c6', 'c7', 'd7'], tipo: 'luz' }] },
+        { di: 'El peón de d6, la dama de c7 y el caballo de d7 apoyan e5.', hacer: [{ limpiar: true }, { marcar: ['d6', 'c7', 'd7'], tipo: 'luz' }] },
         { di: 'Las blancas tienen más espacio, pero su centro es ahora un blanco.', hacer: [{ limpiar: true }, { marcar: ['d4', 'e4'], tipo: 'zona' }] },
         { di: 'Tu plan: cambiar en e5 y mover tus piezas a casillas activas.', hacer: [{ limpiar: true }, { flecha: ['d7', 'f8'] }] },
       ],
@@ -336,7 +336,7 @@ export default {
       ejercicio: {
         id: 'i12-e1', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ANTES_G6,
         objetivo: 'llega', pieza: 'g2', destino: 'g3', solucion: ['g2g3'],
-        enunciado: 'Al espejo, tú eres las negras. Prepara el fianchetto: peón de g una casilla.',
+        enunciado: 'Al espejo (juegas por las negras): prepara el fianchetto con un paso del peón de g.',
         explicacion: 'g6 en la partida real: deja libre g7 para el alfil de la Pirc.',
         pistas: { 'no-cumple-objetivo': 'El peón de la columna g da un solo paso para abrir camino al alfil.' },
       },
@@ -348,9 +348,9 @@ export default {
         {
           id: 'i12-e2', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ANTES_C6,
           objetivo: 'llega', pieza: 'c2', destino: 'c3', solucion: ['c2c3'],
-          enunciado: 'Al espejo, Pirc: prepara e5 con un paso del peón de c.',
-          explicacion: 'c6 en la partida real: apoya e5 y libera c7 para la dama.',
-          pistas: { 'no-cumple-objetivo': 'Un paso del peón de c apoya el centro y deja libre la casilla de la dama.' },
+          enunciado: 'Al espejo, Pirc: prepara el golpe central con un paso del peón de c.',
+          explicacion: 'c6 en la partida real: libera c7 para la dama y prepara e5.',
+          pistas: { 'no-cumple-objetivo': 'Un paso del peón de c deja libre la casilla de la dama.' },
         },
         {
           id: 'i12-e3', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ANTES_ND5,

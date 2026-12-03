@@ -84,7 +84,7 @@ export default {
             {
               nombre: '10.Bb3: otro orden de jugadas',
               san: 'Bb3 Rc8 h4 h5 O-O-O Ne5 Bg5 Rc5',
-              di: 'Las blancas pueden lanzar h4 antes de enrocar. Llegas a una posición casi igual con ...Rc8, ...h5 y ...Ne5. Al final, ...Rc5 ataca el alfil de g5.',
+              di: 'Las blancas pueden lanzar h4 antes de enrocar. Llegas a una posición casi igual con ...Rc8, ...h5 y ...Ne5. Al final, ...Rc5 refuerza a tu caballo de e5.',
             },
           ],
         },
@@ -101,19 +101,19 @@ export default {
             {
               nombre: '12.Kb1 Nc4: cuidado con 14.Bh6?',
               san: 'Kb1 Nc4 Bxc4 Rxc4 Bh6 Rxd4',
-              di: 'Con Kb1 el rey blanco se esconde. Si cambias en c4 y las blancas juegan Bh6?, ...Rxd4! gana material: el alfil dejó de defender el caballo. Stockfish lo confirma.',
+              di: 'Con Kb1 el rey blanco se esconde. Si tu caballo va a c4, cambian y las blancas juegan Bh6?, ...Rxd4! gana material: el alfil de e3 ya no defiende el caballo de d4. Stockfish lo confirma.',
             },
           ],
         },
         {
           san: 'h4 h5',
-          di: 'Las blancas lanzan el peón h para abrir tu rey. Con ...h5 lo bloqueas: ya no puede avanzar sin ser capturado, y ganas tiempo para tu ataque en la columna c.',
+          di: 'Las blancas lanzan el peón h para abrir tu rey. Con ...h5 lo frenas: queda de frente al tuyo y no puede avanzar. Así ganas tiempo para tu ataque en la columna c.',
           hacer: [{ marcar: ['h4'], tipo: 'x' }, { marcar: ['h5'], tipo: 'sol' }],
           variantes: [
             {
               nombre: '13.Bg5 Rc5: la torre entra en acción',
               san: 'Bg5 Rc5 Kb1 b5 g4 a5',
-              di: 'Después de h5, Bg5 ataca tu caballo de f6. ...Rc5 ataca ese alfil, y tus peones del flanco de dama (...b5, ...a5) empezarán a empujar contra el rey blanco.',
+              di: 'Después de h5, Bg5 ataca tu caballo de f6. ...Rc5 refuerza a tu caballo de e5, y tus peones del flanco de dama (...b5, ...a5) empezarán a empujar contra el rey blanco.',
             },
           ],
         },
@@ -168,7 +168,7 @@ export default {
         },
         {
           san: 'Be3 O-O',
-          di: 'Be3 completa el desarrollo blanco. Tú enrocas: tu rey queda a salvo y tu alfil de g7 ya tiene respaldo. Falta decidir dónde sacas el alfil de c8.',
+          di: 'Be3 completa el desarrollo blanco. Tú enrocas: tu rey queda a salvo y tu alfil de g7 queda bien protegido. Falta decidir dónde sacas el alfil de c8.',
           hacer: [{ marcar: ['g8', 'f8'], tipo: 'luz' }],
         },
         {
@@ -200,7 +200,7 @@ export default {
         },
         {
           san: 'Ne5',
-          di: 'Tu caballo se planta en e5, ataca el peón de g4 y busca la casilla c4. Con tantos peones adelantados, el rey blanco también queda algo expuesto.',
+          di: 'Tu caballo se planta en e5, ataca el peón de g4 y busca la casilla c4. Con tantos peones adelantados, el rey blanco queda expuesto: Stockfish prefiere a las negras.',
           hacer: [{ marcar: ['e5'], tipo: 'sol' }, { flecha: ['e5', 'g4'] }],
           variantes: [
             {
@@ -244,7 +244,7 @@ export default {
           id: 'i04-e2', tipo: 'mueve', modo: 'ajedrez',
           fen: '2kr3r/pppq2pp/2n1bp2/2bnp3/8/2NP1NP1/PP1BPPBP/R2Q1RK1 w - - 6 10',
           objetivo: 'llega', pieza: 'a1', destino: 'c1', solucion: ['a1c1'],
-          enunciado: 'Las blancas enrocaron largo. Pon tu torre en la columna del rey rival.',
+          enunciado: 'Al revés: el rival enrocó largo. Pon tu torre en la columna de su rey.',
           explicacion: 'Con la torre en la columna c ya presionas a su rey y a sus piezas.',
           pistas: { 'no-cumple-objetivo': 'La torre se mueve en línea recta. Elige la columna donde estaba el peón que cambiaste.' },
         },
@@ -252,7 +252,7 @@ export default {
           id: 'i04-e3', tipo: 'mueve', modo: 'ajedrez',
           fen: '1k1r3r/pppq2pp/2n2p2/2Rnp3/8/3P1NPb/PP1BPPBP/3Q1RK1 w - - 1 14',
           objetivo: 'captura', destino: 'd5', solucion: ['c5d5'],
-          enunciado: 'Las blancas movieron el alfil que defendía su caballo. ¡Cómetelo con la torre!',
+          enunciado: 'Al revés: el rival movió el alfil que defendía su caballo. ¡Cómelo con la torre!',
           explicacion: 'Si recapturan con la dama, tu alfil de la esquina se come el otro alfil: ganas material.',
           pistas: { 'no-cumple-objetivo': 'Tu torre ataca un caballo rival que ya no tiene tantos defensores. ¡Cómelo!' },
         },
@@ -260,9 +260,9 @@ export default {
           id: 'i04-e4', tipo: 'mueve', modo: 'ajedrez',
           fen: '2kr3r/pppq2p1/1bn2p2/3np2p/4N1bP/3P1NP1/PP1BPPB1/2RQ1RK1 w - - 1 13',
           objetivo: 'llega', pieza: 'c1', destino: 'c4', solucion: ['c1c4'],
-          enunciado: 'El alfil rival amenaza tu caballo. Sube tu torre de la columna c y ataca ese alfil.',
-          explicacion: 'La torre ataca el alfil y no abandona la columna c: contraataque con tiempo.',
-          pistas: { 'no-cumple-objetivo': 'La torre sube por su columna hasta la casilla desde la que mira al alfil.' },
+          enunciado: 'El alfil rival presiona tu caballo de f3. Sube la torre a c4 y refuerza tu caballo de e4.',
+          explicacion: 'Rc4 refuerza el caballo de e4 y deja la torre activa. En la partida sería ...Rc5.',
+          pistas: { 'no-cumple-objetivo': 'La torre sube por la columna c hasta la fila de tu caballo de e4.' },
         },
       ],
     },

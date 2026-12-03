@@ -3,7 +3,7 @@
 // Fuentes PGN de Eric (solo jugadas, los comentarios son de Capi): cursos 'GermanMC - Ruy Lopez - Masterclass Edition' (Berlin Defense 2-4),
 // 'Kiril Georgiev - Play the Berlin against Ruy Lopez' (9.Nc3 y 5.Re1), 'John Emms - Easy Guide to the Ruy Lopez', 'Short & Sweet - The Ruy Lopez'
 // (4.d3 Bc5 5.Bxc6) y 'Grandelius - The Grand Ruy Lopez' (Anti-Berlín 5.c3). El orden de jugadas 9.h3 Ke8 10.Nc3 está en 'Berlin Defense 4' de GermanMC.
-// Stockfish (prof. 16-18): la línea del Muro termina en +0.17 y la Anti-Berlín en +0.59 para las blancas (ventaja mínima: posiciones sanas para las
+// Stockfish (prof. 16-18): la línea del Muro termina en +0.17 y la Anti-Berlín en +0.59 para las blancas (ventaja pequeña: posiciones sanas para las
 // negras); 4.d3 Bc5 5.Bxc6 dxc6 6.Nbd2 O-O 7.Nc4 Nd7 queda en +0.09; 5.Re1 Nd6 … 8.Rxe5 O-O en +0.28.
 
 const FEN_ANTES_NXE4 = 'rnbq1rk1/pppp1ppp/5n2/4p3/1b2P3/2N2N2/PPPP1PPP/R1BQKB1R w KQ - 5 4';
@@ -21,7 +21,7 @@ const P = {
   },
   nc6: {
     san: 'Nf3 Nc6',
-    di: 'El caballo blanco ataca e5 y tu caballo lo defiende. Así empieza la Ruy López, que es una apertura muy jugada por los campeones.',
+    di: 'El caballo blanco ataca e5 y tu caballo lo defiende. Hasta aquí es igual en muchas aperturas: la siguiente jugada blanca decide cuál es.',
     hacer: [{ flecha: ['f3', 'e5'] }, { flecha: ['c6', 'e5'] }],
   },
 };
@@ -59,7 +59,7 @@ export default {
         },
         {
           san: 'O-O Nxe4',
-          di: 'Las blancas enrocan y tú te comes el peón de e4 con el caballo. Parece que regalan un peón, pero lo recuperarán: es parte del plan.',
+          di: 'Las blancas enrocan y tú te comes el peón de e4 con el caballo. Parece que ganaste un peón, pero las blancas lo recuperarán enseguida: es parte del plan.',
           hacer: [{ marcar: ['e4'], tipo: 'x' }],
           variantes: [{
             nombre: '¿Y si 5.Re1?',
@@ -106,13 +106,13 @@ export default {
         },
         {
           san: 'Nc3 h5',
-          di: 'h5 es una jugada típica: impide g4, que atacaría tu caballo de f5. Con la pareja de alfiles por delante, la estructura es tuya.',
+          di: 'h5 es una jugada típica: impide g4, que atacaría tu caballo de f5. Así tu caballo queda firme en su puesto.',
           hacer: [{ marcar: ['h5'], tipo: 'sol' }, { marcar: ['g4'], tipo: 'x' }],
         },
         {
           san: 'Bf4 Be7',
-          di: 'El alfil blanco apunta a c7. Tú sacas el alfil de f8 a e7: lo pones a salvo y te acercas a conectar tus torres.',
-          hacer: [{ flecha: ['f4', 'c7'] }],
+          di: 'El alfil blanco defiende su peón de e5. Tú desarrollas el alfil de f8 a e7: vigila d6 y g5 y deja libre f8 para tu torre.',
+          hacer: [{ flecha: ['f4', 'e5'] }],
         },
         {
           san: 'Rad1 Be6',
@@ -127,7 +127,7 @@ export default {
         id: 'i02-e1', tipo: 'mueve', modo: 'ajedrez', fen: FEN_ANTES_NXE4,
         objetivo: 'captura', destino: 'e5', solucion: ['f3e5'],
         enunciado: 'Ejercicio al espejo: come el peón central con tu caballo.',
-        explicacion: 'Es el golpe de la Berlinesa: el caballo se come el peón de e4.',
+        explicacion: 'Es el golpe de la Berlinesa: el caballo come el peón central (aquí e5; con negras, e4).',
         pistas: { 'pieza-no-corresponde': 'Un caballo sale de f3 y captura en L. ¿Qué peón hay a tu alcance?' },
       },
     },
@@ -137,7 +137,7 @@ export default {
       modo: 'suelta',
       pasos: [
         { di: 'Así queda el Muro de Berlín. Parece raro, pero es muy sólido.', hacer: [] },
-        { di: 'Tu rey, en e8, no corre peligro: sin damas nadie lo ataca.', hacer: [{ marcar: ['e8'], tipo: 'luz' }] },
+        { di: 'Tu rey, en e8, corre poco peligro: sin damas es difícil atacarlo.', hacer: [{ marcar: ['e8'], tipo: 'luz' }] },
         { di: 'Tienes la pareja de alfiles: cubren todo el tablero.', hacer: [{ limpiar: true }, { marcar: ['e6', 'e7'], tipo: 'sol' }] },
         { di: 'Las blancas tienen cuatro peones contra tres en ese flanco.', hacer: [{ limpiar: true }, { marcar: ['e5', 'f2', 'g2', 'h3'], tipo: 'zona' }] },
         { di: 'Tus peones de c están doblados: ese es tu punto flojo.', hacer: [{ limpiar: true }, { marcar: ['c6', 'c7'], tipo: 'x' }] },
@@ -170,7 +170,7 @@ export default {
           variantes: [{
             nombre: '¿Y si 5.Bxc6?',
             san: 'Bxc6 dxc6 Nbd2 O-O Nc4 Nd7',
-            di: 'Cambian el alfil por tu caballo. Recapturas con el peón y enrocas; luego tu caballo vuelve a d7. Es una posición sana y sin problemas.',
+            di: 'Cambian el alfil por tu caballo. Recapturas con el peón y enrocas; luego sacas el caballo a d7. Es una posición sana y sin problemas.',
           }],
         },
         {
@@ -185,7 +185,7 @@ export default {
           variantes: [{
             nombre: '¿Y si 7.Nbd2?',
             san: 'Nbd2 Ne7 d4 exd4 cxd4 Bb6 Re1',
-            di: 'Con Nbd2 las blancas desarrollan el último caballo. Tú sigues con Ne7, cambias en d4 y retiras el alfil a b6: tu juego es muy cómodo.',
+            di: 'Con Nbd2 las blancas desarrollan el último caballo. Tú sigues con Ne7, cambias en d4 y retiras el alfil a b6: tu juego es cómodo.',
           }],
         },
         {
@@ -215,7 +215,7 @@ export default {
         },
         {
           san: 'a5 Ba7',
-          di: 'a5 echa a tu alfil de b6. Se va a a7, donde sigue apuntando a d4: las blancas ganan espacio, pero tu juego es sólido y sin debilidades.',
+          di: 'a5 echa a tu alfil de b6. Se va a a7, donde sigue apuntando a d4: las blancas ganan algo de espacio, pero tu juego sigue sólido.',
           hacer: [{ marcar: ['a7'], tipo: 'luz' }, { flecha: ['a7', 'd4'] }],
         },
       ],
@@ -228,21 +228,21 @@ export default {
           id: 'i02-e2', tipo: 'mueve', modo: 'ajedrez', fen: FEN_ANTES_ND6,
           objetivo: 'llega', pieza: 'e5', destino: 'd3', solucion: ['e5d3'],
           enunciado: 'Al espejo: lleva tu caballo a d3, atacando el alfil de b4.',
-          explicacion: 'Nd6 retira el caballo y ataca al alfil. ¡Dos ideas en una!',
+          explicacion: 'Nd3 (Nd6 en la partida) retira el caballo y ataca al alfil: ¡dos ideas en una!',
           pistas: { 'no-cumple-objetivo': 'Busca la casilla desde donde el caballo mira al alfil rival.' },
         },
         {
           id: 'i02-e3', tipo: 'mueve', modo: 'ajedrez', fen: FEN_ANTES_KXD8,
           objetivo: 'captura', destino: 'd1', solucion: ['e1d1'],
-          enunciado: 'Cambiaron damas con jaque. Recaptura con el rey.',
-          explicacion: 'Kxd8: el rey recaptura y el Muro de Berlín queda armado.',
+          enunciado: 'Al espejo: cambiaron damas con jaque. Recaptura con el rey.',
+          explicacion: 'Kxd1 (Kxd8 en la partida): el rey recaptura y el Muro de Berlín queda armado.',
           pistas: { 'pieza-no-corresponde': 'Tu rey está justo al lado de la dama rival. ¡Cómela!' },
         },
         {
           id: 'i02-e4', tipo: 'mueve', modo: 'ajedrez', fen: FEN_ANTES_H5,
           objetivo: 'llega', pieza: 'h2', destino: 'h4', solucion: ['h2h4'],
           enunciado: 'Tu caballo de f4 está en peligro: impide el avance g5 con un peón.',
-          explicacion: 'h4 vigila g5. Así nadie podrá atacar a tu caballo de f4.',
+          explicacion: 'h4 vigila g5: así el peón negro no echa a tu caballo de f4.',
           pistas: { 'no-cumple-objetivo': 'Un peón del flanco de rey puede vigilar g5. ¿Cuál es?' },
         },
       ],

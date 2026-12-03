@@ -7,8 +7,8 @@
 //     "The French Tarrasch" (también 7...Qb6 8.Nf3 cxd4 9.cxd4 Bb4 10.Bd2 Bxd2 11.Qxd2) y Jacobs (9.Nf4 Nxd4 10.Qh5+ Ke7).
 //   - Tarrasch 3...c5 4.exd5 exd5 5.Ngf3 Nc6 6.Bb5 Bd6 7.O-O Nge7 8.dxc5 Bxc5 9.Nb3 Bd6 10.Re1 O-O 11.Bd3 h6 12.h3 Nf5: Castellanos, "Positional Repertoire Against the French"
 //     (también 9...Bb6 10.Re1 O-O 11.Be3 Bg4 12.Bxb6 Qxb6 13.Bxc6 Nxc6 14.Qxd5) y Jacobs (10.Bg5 O-O 11.Bh4; Karpov-Uhlmann, Karpov-Kuzmin; 7.dxc5 Bxc5 8.O-O).
-// Stockfish (prof. 14-16): todas las líneas principales quedan entre 0,0 y +0,5 (equilibradas o una ligera ventaja blanca). Casos aparte, que los textos NO prometen como buenos:
-//   6.Bd3 (Milner-Barry) deja a las negras algo mejor (-0,9), 9.Nf4 Nxd4 10.Qh5+ queda igualado (-0,2) y 12.Qd2 g5 tras 11...h5 favorece a las negras (-0,9): por eso la linea
+// Stockfish (prof. 14-16): todas las líneas principales quedan entre -0,1 y +0,5 (equilibradas o una ligera ventaja blanca). Casos aparte, que los textos NO prometen como buenos:
+//   6.Bd3 (Milner-Barry) deja a las negras algo mejor (-0,9), 9.Nf4 Nxd4 10.Qh5+ queda igualado (-0,2) y 12.Qd2 g5 tras 11...h5 favorece a las negras (-0,9): por eso la línea
 //   termina en 11...h5, donde Stockfish prefiere 12.b5 (+0,1), y no se recomienda 12.Qd2. El resto de variantes (9.Be3, 10.g4, 6...c4, 7...Qb6, 9...Bb6, 10.Bg5, 7.dxc5) quedan entre -0,2 y +0,8.
 // Los ejercicios son con las blancas, igual que las líneas: no hace falta espejo.
 
@@ -83,7 +83,7 @@ export default {
               di: 'Otra forma de defender d4. Las negras rompen con f6 y, si cambian el alfil, tus peones de e3 y d4 quedan algo torpes, pero la posición es equilibrada.' },
           ] },
         { san: 'Bb2 Bd7',
-          di: 'Bb2 protege d4: la casilla que parecía débil es el mejor lugar para el alfil. Las negras sacan por fin su alfil de c8 a d7.',
+          di: 'Bb2 protege d4 y deja al alfil en la diagonal larga. Las negras sacan por fin su alfil de c8 a d7.',
           hacer: [{ flecha: ['b2', 'd4'] }],
           variantes: [
             { nombre: '¿Y si 10.g4?', san: 'g4 Nh6 h3 f6',
@@ -129,7 +129,7 @@ export default {
           hacer: [{ flecha: ['c6', 'd4'] }, { flecha: ['e2', 'd4'] }],
           variantes: [
             { nombre: '¿Y si 7...Qb6?', san: 'Qb6 Nf3 cxd4 cxd4 Bb4 Bd2 Bxd2 Qxd2',
-              di: 'La dama negra aprieta d4, pero tú sacas el caballo y, tras los cambios, tu centro queda firme. Las blancas conservan algo más de espacio.' },
+              di: 'La dama negra aprieta d4, pero tú sacas el caballo y, tras los cambios, tu centro queda firme. Las blancas quedan algo mejor.' },
           ] },
         { san: 'cxd4 cxd4',
           di: 'Las negras cambian en d4 y recapturas con el peón. Tu cadena d4-e5 está intacta y el alfil de d3 vigila toda la diagonal hacia el rey.',
@@ -139,7 +139,7 @@ export default {
           hacer: [{ flecha: ['f6', 'e5'] }, { marcar: ['e5'], tipo: 'objetivo' }],
           variantes: [
             { nombre: '¿Y si 9.Nf4?', san: 'Nf4 Nxd4 Qh5+ Ke7',
-              di: 'Sacrificas el peón de d4 para dar jaque con la dama. El rey negro se queda en el centro, pero la partida queda igualada. Es una línea afilada.' },
+              di: 'Dejas que capturen el peón de d4 para dar jaque con la dama. El rey negro se queda en el centro, pero la partida queda igualada. Es una línea afilada.' },
           ] },
         { san: 'exf6 Nxf6',
           di: 'Cambias en f6 y el juego se abre. Ya no hay cuña en e5: ahora ganan las piezas mejor colocadas, y eso depende de tu desarrollo.',
@@ -181,7 +181,7 @@ export default {
           hacer: [{ flecha: ['b5', 'e8'] }, { marcar: ['c6'], tipo: 'objetivo' }],
           variantes: [
             { nombre: '¿Y si 7.dxc5?', san: 'dxc5 Bxc5 O-O Nge7 Nb3 Bd6 Bg5 O-O',
-              di: 'Capturas en c5 antes de enrocar y se llega a una posición igual por otro camino. Queda equilibrado.' },
+              di: 'Capturas en c5 antes de enrocar y se llega a una posición muy parecida. Queda equilibrado.' },
           ] },
         { san: 'O-O Nge7',
           di: 'Enrocas y las negras rompen la clavada con Nge7. Ahora puedes cambiar en c5 y dejar al peón de d5 sin vecinos: se queda aislado.',
@@ -197,7 +197,7 @@ export default {
               di: 'Las negras retiran el alfil a b6. Tras los cambios, las blancas ganan el peón de d5, pero las negras tienen piezas activas: queda equilibrado.' },
           ] },
         { san: 'Bd6',
-          di: 'El alfil se va a d6 y sigue protegiendo al peón. Las dos partes ya tienen todas las piezas pequeñas en juego.',
+          di: 'El alfil se retira a d6, esquiva a tu caballo y sigue apuntando a tu rey.',
           hacer: [{ flecha: ['d6', 'h2'] }],
           variantes: [
             { nombre: '¿Y si 10.Bg5?', san: 'Bg5 O-O Bh4 Bg4',
