@@ -13,7 +13,11 @@ export const ZONAS = [
     saludo: 'Aquí ya no basta con mover piezas: hay que hacer planes. ¡Vamos, que tú puedes!',
   },
   { id: 'tacticas', nombre: 'Tácticas', icono: 'rayo', libre: true, etiqueta: (n) => `Táctica ${n}`, saludo: 'Aquí se afilan los ojos: cada isla es un truco. Elige la que quieras.' },
-  { id: 'aperturas', nombre: 'Aperturas', icono: 'libro', libre: true, etiqueta: (n) => `Apertura ${n}`, saludo: 'Aperturas para empezar con buen pie. ¿Con cuál empezamos?' },
+  // Las aperturas van por niveles (básico, intermedio, avanzado) y las trampas aparte: cada nivel es una zona con su pestaña.
+  { id: 'aperturas', nombre: 'Aperturas básicas', icono: 'libro', libre: true, etiqueta: (n) => `Básica ${n}`, saludo: 'Aperturas para empezar con buen pie: una idea clara y pocas jugadas. ¿Con cuál empezamos?' },
+  { id: 'intermedias', nombre: 'Aperturas medias', icono: 'libro', libre: true, etiqueta: (n) => `Media ${n}`, saludo: 'Ahora con más variantes: el rival no siempre juega lo que esperas. ¡Prepárate!' },
+  { id: 'avanzadas', nombre: 'Aperturas avanzadas', icono: 'libro', libre: true, etiqueta: (n) => `Avanzada ${n}`, saludo: 'Teoría profunda: planes, estructuras de peones y las líneas más afiladas.' },
+  { id: 'trampas', nombre: 'Trampas', icono: 'alerta', libre: true, etiqueta: (n) => `Trampas ${n}`, saludo: 'Las trampas más famosas de la apertura: aprende a ponerlas... ¡y a no caer en ellas!' },
   { id: 'clasicas', nombre: 'Clásicas', icono: 'trofeo', libre: true, etiqueta: (n) => `Partida ${n}`, saludo: 'Cien partidas famosas. Yo te las explico y tú las juegas de memoria.' },
 ];
 
@@ -88,11 +92,64 @@ const TACTICAS = [
   { id: 't06', titulo: 'Desviar y atraer', icono: 'balanza' },
 ];
 
+// Aperturas básicas: una idea clara por isla. Con peones centrales (e4, d4, c4) o con fianchetto (alfil en g2/g7).
 const APERTURAS = [
   { id: 'a01', titulo: 'La Italiana', icono: 'wb' },
   { id: 'a02', titulo: 'Gambito Escocés', icono: 'wp' },
   { id: 'a03', titulo: 'Negras con 1…e5 (I)', icono: 'bp' },
   { id: 'a04', titulo: 'Negras con 1…e5 (II)', icono: 'bn' },
+  { id: 'a05', titulo: 'Gambito de Dama', icono: 'wp' },
+  { id: 'a06', titulo: 'Sistema Londres', icono: 'wb' },
+  { id: 'a07', titulo: 'Defensa Francesa', icono: 'bp' },
+  { id: 'a08', titulo: 'Defensa Caro-Kann', icono: 'bb' },
+  { id: 'a09', titulo: 'Defensa Escandinava', icono: 'bq' },
+  { id: 'a10', titulo: 'Defensa Eslava', icono: 'bn' },
+  { id: 'a11', titulo: 'Ataque Índico de Rey', icono: 'wn' },
+  { id: 'a12', titulo: 'Defensa Moderna', icono: 'bb' },
+];
+
+// Aperturas medias: varias líneas por isla y las variantes que de verdad aparecen en las partidas.
+const INTERMEDIAS = [
+  { id: 'i01', titulo: 'Ruy López cerrada', icono: 'wb' },
+  { id: 'i02', titulo: 'Defensa Berlinesa', icono: 'bn' },
+  { id: 'i03', titulo: 'Defensa Petroff', icono: 'bn' },
+  { id: 'i04', titulo: 'Siciliana Dragón', icono: 'bb' },
+  { id: 'i05', titulo: 'Alapin y Rossolimo', icono: 'wp' },
+  { id: 'i06', titulo: 'India de Rey', icono: 'bb' },
+  { id: 'i07', titulo: 'Nimzoíndia', icono: 'bb' },
+  { id: 'i08', titulo: 'Catalana', icono: 'wb' },
+  { id: 'i09', titulo: 'Francesa: Avance y Tarrasch', icono: 'wp' },
+  { id: 'i10', titulo: 'Apertura Inglesa', icono: 'wn' },
+  { id: 'i11', titulo: 'Holandesa Leningrado', icono: 'bb' },
+  { id: 'i12', titulo: 'Pirc y Alekhine', icono: 'bn' },
+];
+
+// Aperturas avanzadas: teoría profunda, estructuras de peones y planes de cada bando.
+const AVANZADAS = [
+  { id: 'v01', titulo: 'Ruy López: Marshall', icono: 'wb' },
+  { id: 'v02', titulo: 'Siciliana Najdorf', icono: 'bp' },
+  { id: 'v03', titulo: 'Siciliana Sveshnikov', icono: 'bn' },
+  { id: 'v04', titulo: 'Defensa Grünfeld', icono: 'bn' },
+  { id: 'v05', titulo: 'Semieslava', icono: 'bp' },
+  { id: 'v06', titulo: 'Gambito de Dama a fondo', icono: 'wq' },
+  { id: 'v07', titulo: 'Defensa Benoni', icono: 'bp' },
+  { id: 'v08', titulo: 'Francesa Winawer', icono: 'bb' },
+  { id: 'v09', titulo: 'Italiana y Gambito Evans', icono: 'wb' },
+  { id: 'v10', titulo: 'Caro-Kann a fondo', icono: 'bb' },
+];
+
+// Trampas de apertura: cada isla junta las más comunes de una familia (se aprenden para ponerlas y para no caer).
+const TRAMPAS = [
+  { id: 'x01', titulo: 'Mate del Pastor y del Loco', icono: 'mate' },
+  { id: 'x02', titulo: 'Trampas de la Italiana', icono: 'wb' },
+  { id: 'x03', titulo: 'Trampas de la Escocesa', icono: 'wn' },
+  { id: 'x04', titulo: 'Trampas del Ruy López', icono: 'wb' },
+  { id: 'x05', titulo: 'Trampas Petroff y Philidor', icono: 'bn' },
+  { id: 'x06', titulo: 'Trampas de Caro, Francesa y Escandinava', icono: 'bp' },
+  { id: 'x07', titulo: 'Trampas de la Siciliana', icono: 'bp' },
+  { id: 'x08', titulo: 'Trampas del Gambito de Dama', icono: 'wq' },
+  { id: 'x09', titulo: 'Trampas de Londres y Colle', icono: 'wb' },
+  { id: 'x10', titulo: 'Trampas de las Indias', icono: 'bb' },
 ];
 
 const CLASICAS = [
@@ -206,6 +263,9 @@ export const UNIDADES = [
   ...numerar('superaventura', SUPERAVENTURA),
   ...numerar('tacticas', TACTICAS),
   ...numerar('aperturas', APERTURAS),
+  ...numerar('intermedias', INTERMEDIAS),
+  ...numerar('avanzadas', AVANZADAS),
+  ...numerar('trampas', TRAMPAS),
   ...numerar('clasicas', CLASICAS),
 ];
 

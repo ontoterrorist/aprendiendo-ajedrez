@@ -1,14 +1,14 @@
 // Capturas de las pantallas principales para revisar el diseno de un vistazo.
 // Uso: node tools/capturar-rutas.mjs <prefijo> [--rutas=mapa,primos]    -> capturas/<prefijo>-<ruta>-{movil,escritorio}.png
 import { abrir } from './navegador.mjs';
+import { ZONAS } from '../data/unidades.js';
+import { rutaDeZona } from '../js/ui/rutas.js';
 
 const prefijo = process.argv[2] ?? 'rutas';
 const RUTAS = {
   inicio: '#/inicio',
   mapa: '#/',
-  tacticas: '#/mapa/tacticas',
-  aperturas: '#/mapa/aperturas',
-  clasicas: '#/mapa/clasicas',
+  ...Object.fromEntries(ZONAS.filter((z) => z.id !== 'aventura').map((z) => [z.id, rutaDeZona(z.id)])), // una captura por zona (tacticas, aperturas, intermedias, trampas...)
   primos: '#/primos',
   tablero: '#/herramienta/tablero',
   reloj: '#/herramienta/reloj',

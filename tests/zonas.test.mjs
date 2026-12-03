@@ -4,8 +4,11 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { ZONAS, UNIDADES, unidadesDeZona, unidadPorId, zonaPorId } from '../data/unidades.js';
 
-test('hay cinco zonas con las cantidades esperadas', () => {
-  assert.deepEqual(ZONAS.map((z) => [z.id, unidadesDeZona(z.id).length]), [['aventura', 15], ['superaventura', 40], ['tacticas', 6], ['aperturas', 4], ['clasicas', 100]]);
+test('hay ocho zonas con las cantidades esperadas (aperturas por niveles y trampas)', () => {
+  assert.deepEqual(ZONAS.map((z) => [z.id, unidadesDeZona(z.id).length]), [
+    ['aventura', 15], ['superaventura', 40], ['tacticas', 6],
+    ['aperturas', 12], ['intermedias', 12], ['avanzadas', 10], ['trampas', 10], ['clasicas', 100],
+  ]);
 });
 
 test('los ids son unicos y todo id tiene su archivo de leccion', () => {

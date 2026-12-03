@@ -1,4 +1,4 @@
-/* Pestañas de archipiélagos en el mapa: aventura, superaventura, tácticas, aperturas y partidas clásicas. */
+/* Pestañas de archipiélagos en el mapa: aventura, superaventura, tácticas, aperturas (básicas, medias, avanzadas), trampas y partidas clásicas. */
 .mapa-tope { position: sticky; top: 0; z-index: 3; padding-bottom: 8px; background: url("../assets/fondo.svg") 0 0 / 260px, linear-gradient(180deg, var(--cielo) 0%, var(--fondo) 45%) fixed; } /* el mismo fondo que la pantalla, para que no se vea la costura */
 .mapa-tope .mapa-cabecera { position: static; padding-bottom: 8px; }
 .mapa-zonas { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 6px; }
@@ -14,14 +14,17 @@
 [data-zona="superaventura"] { --zona: #ff7a7a; }
 [data-zona="tacticas"] { --zona: #ff9f43; }
 [data-zona="aperturas"] { --zona: #6a9bff; }
+[data-zona="intermedias"] { --zona: #9d8cff; }
+[data-zona="avanzadas"] { --zona: #d48cff; }
+[data-zona="trampas"] { --zona: #ff7fb0; }
 [data-zona="clasicas"] { --zona: #62d6e0; }
 .zona-tab[aria-selected="true"] { background: var(--zona); border-color: var(--zona); color: var(--sobre-color); box-shadow: var(--brillo), 0 4px 0 rgba(0, 0, 0, 0.5); }
 .zona-cuenta { font-size: 0.8rem; font-weight: 800; color: var(--tinta-suave); }
 .zona-tab[aria-selected="true"] .zona-cuenta { color: var(--sobre-color); }
-/* Celular vertical: las cinco pestañas caben a la vez (nombre arriba, cuenta abajo), así siempre se ve cuál está activa.
-   "Superaventura" es larga: se parte con guión (hyphens) en vez de salirse de su casilla. */
+/* Celular vertical: todas las pestañas caben a la vez, en dos filas de cuatro (nombre arriba, cuenta abajo), así siempre se ve cuál está activa.
+   "Superaventura" y "Aperturas avanzadas" son largas: se parten con guión (hyphens) en vez de salirse de su casilla. */
 @media (max-width: 520px) {
-  .mapa-zonas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; gap: 4px; }
+  .mapa-zonas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; gap: 4px; }
   .zona-tab { flex-direction: column; gap: 0; padding: 2px 2px; font-size: 0.78rem; line-height: 1.15; }
   .zona-tab .icono { display: none; }
   .zona-nombre { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; white-space: normal; text-align: center; }

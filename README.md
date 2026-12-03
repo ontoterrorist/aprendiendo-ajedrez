@@ -2,12 +2,18 @@
 
 Una app web para que niños de 6 a 10 años aprendan ajedrez desde cero, en español, con Capi, un caballito de madera con bufanda roja que los acompaña.
 
-Son cuatro islas, 15 + 6 + 4 + 20 unidades:
+Son ocho zonas en el mapa (cada una con su pestaña):
 
 - **Aventura** (15): del tablero a una partida completa.
+- **Superaventura** (40): se abre al terminar la Aventura.
 - **Tácticas** (6): clavadas, horquillas, enfilada y rayos X, descubiertas, mate del pasillo, desviar y atraer.
-- **Aperturas** (4): la Italiana, el Gambito Escocés con blancas y un repertorio con 1...e5 con negras.
-- **Clásicas** (20): partidas famosas para memorizar y comprender, con Capi explicando las ideas.
+- **Aperturas básicas** (12): Italiana, Gambito Escocés, 1...e5 con negras, Gambito de Dama, Londres, Francesa, Caro-Kann, Escandinava, Eslava, Ataque Índico de Rey y Defensa Moderna.
+- **Aperturas medias** (12): Ruy López cerrada, Berlinesa, Petroff, Dragón, Alapin y Rossolimo, India de Rey, Nimzoíndia, Catalana, Francesa (Avance y Tarrasch), Inglesa, Holandesa y Pirc/Alekhine.
+- **Aperturas avanzadas** (10): Marshall, Najdorf, Sveshnikov, Grünfeld, Semieslava, Gambito de Dama a fondo, Benoni, Winawer, Italiana/Evans y Caro-Kann a fondo.
+- **Trampas** (10): las trampas más comunes de cada apertura, con la defensa para no caer.
+- **Clásicas** (100): partidas famosas para memorizar y comprender, con Capi explicando las ideas.
+
+Las jugadas de las aperturas y trampas salen de los PGN de la carpeta de ajedrez de su autor; lo que no está allí lo respalda Stockfish y se declara en la cabecera de cada lección (ver `data/lecciones/GUIA.md`).
 
 Cada unidad es un mazo de diapositivas: portada, explicación animada, "Tu turno" guiado, desafío y premio. Las aperturas y las clásicas traen además una **línea** con dos modos: "Mira" (Capi juega y explica) y "De memoria" (el niño pone sus jugadas). Hay estrellas, medallas, un mapa de aventura, accesorios para Capi, racha diaria y un repaso de los ejercicios que costaron.
 

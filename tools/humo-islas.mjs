@@ -3,7 +3,7 @@
 // Uso: node tools/humo-islas.mjs [id ...] [--capturas] [--tam=movil|horizontal]     (sin ids: todas las islas nuevas disponibles)
 // Imprime una linea por isla (con su tiempo) para poder ver que avanza: recorrerlas todas con clics reales tarda decenas de minutos.
 import { mkdir } from 'node:fs/promises';
-import { UNIDADES } from '../data/unidades.js';
+import { UNIDADES, ZONAS } from '../data/unidades.js';
 import { preparar, ejerciciosDe } from '../js/lecciones.js';
 import { compilarLinea, ladoDe } from '../js/reglas/linea.js';
 import { abrir } from './navegador.mjs';
@@ -11,7 +11,9 @@ import { irAEntrada } from './menu.mjs';
 
 const CAPTURAR = process.argv.includes('--capturas');
 const pedidas = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-const islas = UNIDADES.filter((u) => u.zona !== 'aventura' && (pedidas.length ? pedidas.includes(u.id) : u.disponible));
+// Solo las zonas libres: las de la aventura (y la superaventura, que pide terminarla) tienen candado y la URL directa rebota al mapa.
+const ZONAS_LIBRES = ZONAS.filter((z) => z.libre).map((z) => z.id);
+const islas = UNIDADES.filter((u) => ZONAS_LIBRES.includes(u.zona) && (pedidas.length ? pedidas.includes(u.id) : u.disponible));
 const SOLO_TAM = process.argv.find((a) => a.startsWith('--tam='))?.split('=')[1];
 const TAMANOS = [{ nombre: 'movil', ancho: 390, alto: 800 }, { nombre: 'horizontal', ancho: 844, alto: 390 }].filter((t) => !SOLO_TAM || t.nombre === SOLO_TAM);
 const fallos = [];
@@ -115,7 +117,7 @@ async function herramientas(tam) {
       }
     }
     await irAEntrada(pagina, 'mapa');
-    for (const zona of ['tacticas', 'aperturas', 'clasicas']) {
+    for (const zona of ZONAS_LIBRES) {
       await pagina.locator(`.zona-tab[data-zona="${zona}"]`).click();
       await pagina.waitForSelector(`.mapa[data-zona="${zona}"]`);
     }

@@ -76,6 +76,62 @@ Consejos de didáctica:
 - **Partida clásica (`c02`–`c20`)**: como `c01`: `portada` → `linea` → 1 a 3 `tuTurno` con el golpe decisivo → `premio`.
   La `portada` cuenta quiénes jugaron, dónde y cuándo (solo datos que figuren en las cabeceras del PGN o que estén bien establecidos).
 
+## Aperturas por niveles y trampas (zonas `aperturas`, `intermedias`, `avanzadas`, `trampas`)
+
+Ids y `numero`: `a01`–`a12` (básicas), `i01`–`i12` (medias), `v01`–`v10` (avanzadas), `x01`–`x10` (trampas). El `numero` de la lección es el puesto
+dentro de su zona (`a05` → 5, `i03` → 3, `v10` → 10, `x07` → 7) y el título debe ser el de `data/unidades.js`. Ids de línea: `<id>-<tema>` (`i01-cerrada`); de ejercicio: `<id>-e1`…
+La voz es la de Capi, pero en medias y avanzadas el vocabulario puede ser un poco más técnico (columna abierta, estructura, ruptura) si lo explica con una imagen simple.
+En la `cabecera` de cada `linea` anota el bando y el estilo: `· peones centrales` o `· fianchetto` (alfil en g2/g7/b2/b7) cuando aplique.
+
+| Nivel | Líneas (`linea`) | Jugadas por bando | Variantes | Otras diapositivas |
+| --- | --- | --- | --- | --- |
+| Básica `aNN` | 1 principal | 8 a 10 | 2 a 4 en total | 2 `tuTurno` |
+| Media `iNN` | 2 o 3 (sistema principal + las respuestas más comunes del rival) | 10 a 12 | 3 a 6 por línea | 1 `explicacion` ("el plan de cada bando" con tablero y marcas) + 3 o 4 ejercicios (`tuTurno` y 1 `desafio` de 2 o 3) |
+| Avanzada `vNN` | 3 o 4 (columna principal + subvariantes críticas) | 12 a 16 | 4 a 8 por línea | 1 o 2 `explicacion` (estructura de peones, planes, errores típicos) + 1 `desafio` de 3 o 4 + 1 o 2 `tuTurno` |
+| Trampas `xNN` | 3 o 4 trampas, una `linea` corta cada una (6 a 12 jugadas) | las de la trampa | "¿Y si no cae?" con la defensa correcta | 1 `tuTurno` por trampa ("¡Aprovecha la trampa!") + 1 `desafio` final "¿Caes o no caes?" |
+
+En una trampa, `lado` es el bando que **la pone** (el que sale ganando); la `intro` dice cómo se arma y los pasos explican por qué el rival "muerde".
+Cada trampa debe enseñar también la defensa: una variante `¿Y si no cae?` o `Cómo evitarla`, para que se aprenda a ponerla **y** a no caer.
+Las aperturas básicas y medias se presentan con la idea de cada bando (centro, desarrollo, enroque, plan) y no solo con jugadas.
+
+### De dónde salen las jugadas (obligatorio)
+
+Todo sale de los PGN de la carpeta de Eric, con el explorador (`tools/explorar-apertura.mjs`, ver su cabecera). Ejemplos:
+
+```
+node tools/explorar-apertura.mjs "e4 e5 Nf3 Nc6 Bc4 Bc5" --ruta="Italian"          # qué sigue después, con conteos de líneas
+node tools/explorar-apertura.mjs "d4 d5 c4 e6" --ruta="Queen" --partidas=3 --arbol=0   # y 3 líneas completas
+node tools/explorar-apertura.mjs "e4 e5 Nf3 Nc6 Bb5" --ruta="Tactics.Traps"          # el árbol de trampas (traps1-3.pgn)
+```
+
+`--ruta` es una expresión regular sobre la ruta del archivo (carpeta del curso incluida). Fuentes útiles: los cursos "Short & Sweet" (Italiana, Londres, Ruy López, Escocesa,
+Eslava, Taimanov, Francesa, Holandesa, Najdorf, Gambito de Dama), `Mega Training Pack/Tactics/Traps`, `Psilohead - Trappy Repertoire`, `Bartholomew - 11 Opening Traps`
+(en `entrenador-pgn/data/cursos/ff2669bab3d5.pgn`; pasa `--raiz=` apuntando a esa carpeta), los repertorios de `Mega Training Pack/! Modern Chess Database` (Marin, Avrukh, Kuljasevic...),
+`Chessable PGN Collection` (`1. Openings`) y `Mega Training Pack/Openings - Learning` (`All Chess Openings a00 to a99`, `Opening Laboratory`).
+
+Reglas de verificación:
+1. Cada jugada de la línea principal (y de las variantes) debe aparecer en esas fuentes: pregunta al explorador con el prefijo de jugadas hasta ahí y comprueba que la jugada siguiente figura. Si algo no está, o es una trampa muy conocida que tus PGN no traen, puedes usarla **solo si Stockfish la respalda** (`node tools/evaluar.mjs "<fen>" --prof=18`, `tools/fen.mjs` da el FEN de una línea) y lo dices en el comentario de la cabecera del archivo.
+2. Toda afirmación de Capi del tipo "gana la dama", "queda mejor" o "es un error" se comprueba con Stockfish. Una trampa que no funciona (la refutación es simple y el rival queda bien) se descarta o se presenta como "trampa que falla si el rival sabe".
+3. No se inventan nombres, jugadores, años ni anécdotas. Si no estás seguro, no lo escribas: es mejor decir "una trampa clásica" que atribuirla mal.
+4. Cabecera del archivo (comentarios `//`): apertura, nivel, qué archivos o cursos de PGN sirvieron (por nombre de curso, no por ruta completa), qué se comprobó con Stockfish y cualquier recorte.
+5. Los textos de Capi son originales: no copies comentarios de los cursos; los PGN solo aportan jugadas, que son hechos.
+
+### Herramientas y reglas duras para quien escribe un lote
+
+Todas se ejecutan con `cwd` = la carpeta del proyecto, en `cmd.exe` de Windows (no existen `head`, `wc` ni `grep`: usa `findstr` o el explorador).
+
+- `node tools\explorar-apertura.mjs "e4 e5 Nf3" --ruta="regex" [--partidas=3 --arbol=0 --largo=30]`: tus PGN como explorador (lee también las variantes). Prueba varios `--ruta`.
+- `node tools\fen.mjs "e4 e5 Nf3" [--volteado] [--pos]`: FEN tras unas jugadas. Los ejercicios SIEMPRE mueven blancas; si en tu posición mueven negras usa `--volteado` y di en el enunciado que es "al espejo".
+- `node tools\evaluar.mjs "<fen>" --prof=18`: Stockfish, para toda afirmación de Capi del tipo "gana material" o "es un error".
+- `node tools\validar.mjs <id1> <id2>`: debe terminar en "Todo en orden".
+
+Límites del validador que conviene tener presentes: `enunciado` y `explicacion` de un ejercicio, y el `di` de cada paso de una diapositiva `explicacion`, **≤ 110 caracteres**;
+`di`/`intro` de una `linea` ≤ 260; nombre de variante ≤ 40; un `desafio` lleva **de 3 a 5** ejercicios (para menos, usa `tuTurno`).
+
+Reglas: textos con tildes reales y sin emojis; no edites nada fuera de tus `data/lecciones/<ids>.js` (ni `unidades.js`, ni tests, ni GUIA, ni lecciones ajenas); scripts temporales solo en `%TEMP%`;
+no corras `npm test`; aplica DRY (un FEN repetido va en una constante al inicio del archivo); mira un ejemplo ya terminado de tu nivel (`a05`, `i01`, `v02`...) para el tono y la estructura.
+Al terminar: `validar` con tus ids, relee tus textos buscando faltas y afirmaciones dudosas, y reporta por id: título, líneas/ejercicios, fuentes PGN, qué verificaste con Stockfish y dudas o recortes.
+
 ## Para terminar
 
 1. `node tools/validar.mjs <id>` en cada lección → "Todo en orden".
