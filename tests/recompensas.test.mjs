@@ -8,6 +8,7 @@ import { ACCESORIOS, accesoriosDesbloqueados, accesorioDeUnidad } from '../js/ga
 import { ACCESORIO_IDS } from '../js/avatar/accesorios.js';
 import { ICONOS_DISPONIBLES } from '../js/ui/iconos.js';
 import { Almacen } from '../js/estado/almacen.js';
+import { unidadesDeZona } from '../data/unidades.js';
 
 const perfil = (extra = {}) => ({ ejercicios: {}, errores: {}, unidadesCompletas: [], medallas: [], repasos: 0, racha: null, ...extra });
 const res = (estrellas, intentos = 1) => ({ estrellas, intentos });
@@ -63,6 +64,16 @@ test('medallas: una unidad completa da la medalla de esa unidad, una sola vez', 
   const p = perfil({ unidadesCompletas: ['u01', 'u06'] });
   assert.deepEqual(ids(medallasNuevas(p, catalogo)), ['primera-isla', 'domador-caballo']);
   assert.deepEqual(ids(medallasNuevas({ ...p, medallas: ['primera-isla', 'domador-caballo'] }, catalogo)), []);
+});
+
+test('medallas: terminar todas las unidades disponibles de una zona de aperturas da su medalla (y con una menos, no)', () => {
+  const MEDALLA_DE_ZONA = { aperturas: 'aperturista', intermedias: 'estratega', avanzadas: 'teorico', trampas: 'cazatrampas' };
+  for (const [zona, medalla] of Object.entries(MEDALLA_DE_ZONA)) {
+    const disponibles = unidadesDeZona(zona).filter((u) => u.disponible).map((u) => u.id);
+    assert.ok(disponibles.length > 0, zona);
+    assert.ok(ids(medallasNuevas(perfil({ unidadesCompletas: disponibles }), [])).includes(medalla), `${zona}: completa`);
+    assert.ok(!ids(medallasNuevas(perfil({ unidadesCompletas: disponibles.slice(1) }), [])).includes(medalla), `${zona}: le falta una`);
+  }
 });
 
 test('medallas: "Sin pistas" pide 3 estrellas en cada ejercicio de una unidad', () => {
