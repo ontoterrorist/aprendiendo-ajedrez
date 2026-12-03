@@ -1,4 +1,4 @@
-"""Las 9 medallas como sprite stacking: una moneda de pie sobre un pedestal, con moño rojo y un emblema por medalla.
+"""Las medallas como sprite stacking: una moneda de pie sobre un pedestal, con moño rojo y un emblema por medalla.
 
 Todas comparten forma (y vistas de arriba y de lado); cambian el color del fondo y el emblema.
 Medidas nativas (pixeles de arte): 26 de ancho x 30 de alto x 8 de fondo.
@@ -32,6 +32,10 @@ EMBLEMAS = {
               '..OOYYYYOO..', '.OOOYYYYOOO.', '.OOYYYYYYOO.', '.OOYYWWYYOO.', '..OOYWWYOO..', '...OOOOOO...'],
     'repetir': ['....GGGGG...', '..GGGGGGWWW.', '.GGGG...WWWW', '.GGG.....WW.', 'GGG.......W.', 'GGG.......G.',
                 'GGG.......G.', '.GGG.....GG.', '.GGGG...GGG.', '..GGGGGGGG..', '....GGGGG...', '............'],
+    'libro': ['............', '.WWWWW.WWWWW', 'WWWWWWWWWWWW', 'WBBBBWWBBBBW', 'WWWWWWWWWWWW', 'WBBBBWWBBBBW',
+              'WWWWWWWWWWWW', 'WBBBBWWBBBBW', 'WWWWWWWWWWWW', '.RRRRRRRRRR.', '............', '............'],
+    'alerta': ['....YYYY....', '....YYYY....', '....YYYY....', '...YYDDYY...', '...YYDDYY...', '..YYYDDYYY..',
+               '..YYYDDYYY..', '.YYYYYYYYYY.', '.YYYYDDYYYY.', 'YYYYYDDYYYYY', 'YYYYYYYYYYYY', 'YYYYYYYYYYYY'],
     'trofeo': ['.YYYYYYYYYY.', 'YY.YYYYYY.YY', 'Y..YYYYYY..Y', 'YY.YYYYYY.YY', '.YYYYYYYYYY.', '..YYYYYYYY..',
                '....YYYY....', '.....YY.....', '.....YY.....', '....YYYY....', '...YYYYYY...', '...YYYYYY...'],
 }
@@ -47,6 +51,10 @@ MEDALLAS = {
     'racha-10': ('fuego', '#161616'),
     'repaso': ('repetir', '#2b5fb0'),
     'rey-del-tablero': ('trofeo', '#7a3d10'),
+    'aperturista': ('libro', '#5b3a8f'),
+    'estratega': ('libro', '#9a4b12'),
+    'teorico': ('libro', '#1d5f7a'),
+    'cazatrampas': ('alerta', '#8f1f2b'),
 }
 
 
