@@ -40,6 +40,12 @@ function nodo(u, { estado, nota }, esActual, alElegir) {
 
 const irA = (ruta) => () => { location.hash = ruta; };
 
+/** Con 8 zonas las pestañas no caben en una pantalla ancha: deja la activa centrada en la barra (solo en horizontal, sin mover la página). */
+function centrarPestana(barra) {
+  const activa = barra.querySelector('[aria-selected="true"]');
+  if (activa) barra.scrollLeft = activa.offsetLeft - (barra.clientWidth - activa.offsetWidth) / 2;
+}
+
 /** Pestañas de archipiélagos, con cuántas islas ya tienen estrellas. */
 function pestanas(zonaActual, datos) {
   return h('nav', { class: 'mapa-zonas', role: 'tablist', 'aria-label': TEXTOS.zonas },
@@ -121,6 +127,7 @@ export async function mostrarMapa(app, zonaId = 'aventura') {
   const lista = h('ol', { class: 'camino' }, trazo, items);
   const el = h('div', { class: 'mapa', 'data-zona': zona.id }, h('div', { class: 'mapa-tope' }, encabezado, pestanas(zona.id, datos)), lista);
   shell.escena.replaceChildren(el);
+  centrarPestana(el.querySelector('.mapa-zonas'));
 
   const observador = new ResizeObserver(() => trazarCamino(lista, trazo));
   observador.observe(lista);
