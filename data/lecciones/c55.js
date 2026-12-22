@@ -72,7 +72,7 @@ export default {
         },
         {
           san: 'Qg5',
-          di: 'Qg5 ataca la dama de e7 y el caballo de f6. Ahora Marshall tiene que elegir bien su jugada.',
+          di: 'Qg5 ataca el caballo de f6, que está justo delante de la dama de e7. Ahora Marshall tiene que elegir bien su jugada.',
           variantes: [
             {
               nombre: 'Mejor era Qf8',

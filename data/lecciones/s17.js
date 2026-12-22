@@ -35,7 +35,7 @@ export default {
       ejercicio: {
         id: 's17-e1', tipo: 'toca', modo: 'ajedrez',
         fen: '4k3/pp3p1p/8/3P4/8/2P5/PP4PP/4K3 w - - 0 1',
-        objetivo: 'toca', acepta: { lista: ['d5', 'c3', 'b2', 'g2'] }, solucion: ['d5'],
+        objetivo: 'toca', acepta: { lista: ['d5'] }, solucion: ['d5'],
         enunciado: 'Toca el peón blanco que es pasado.',
         explicacion: 'El de d5: no hay peones negros ni delante ni en c y e.',
         pistas: { 'toca-otra': 'Busca el peón al que ningún peón negro puede cerrar el paso ni comer.' },
@@ -46,7 +46,7 @@ export default {
       ejercicio: {
         id: 's17-e2', tipo: 'toca', modo: 'ajedrez',
         fen: '6k1/pp3p1p/3n4/3P4/8/8/PP4PP/4K3 w - - 0 1',
-        objetivo: 'toca', acepta: { lista: ['d6', 'd5', 'b7'] }, solucion: ['d6'],
+        objetivo: 'toca', acepta: { lista: ['d6'] }, solucion: ['d6'],
         enunciado: 'Un caballo negro bloquea el peón pasado. Tócalo.',
         explicacion: 'El caballo de d6 está justo delante del peón y le cierra el paso.',
         pistas: { 'toca-otra': 'El bloqueador está delante de tu peón, en su misma columna.' },

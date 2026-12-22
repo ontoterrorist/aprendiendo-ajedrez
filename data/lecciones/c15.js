@@ -40,8 +40,8 @@ export default {
         },
         {
           san: 'Bg5 O-O',
-          di: 'Bg5 clava el caballo de f6 contra la dama: si el caballo se mueve, el alfil ataca a la dama. Las negras enrocan para poner su rey a salvo.',
-          hacer: [{ flecha: ['g5', 'd8'] }],
+          di: 'Bg5 presiona al caballo de f6: así su alfil de e7 queda atado a defenderlo. Las negras enrocan para poner su rey a salvo.',
+          hacer: [{ flecha: ['g5', 'f6'] }],
         },
         {
           san: 'e3 h6',
@@ -49,7 +49,7 @@ export default {
         },
         {
           san: 'Bh4 b6',
-          di: 'El alfil mantiene la clavada. Con b6 las negras preparan sacar su alfil de c8 y ganar espacio en el flanco de dama.',
+          di: 'El alfil sigue presionando al caballo de f6. Con b6 las negras preparan sacar su alfil de c8 y ganar espacio en el flanco de dama.',
         },
         {
           san: 'cxd5 Nxd5',

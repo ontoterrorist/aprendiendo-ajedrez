@@ -34,7 +34,7 @@ export default {
       pasos: [
         {
           san: 'b4 Na7',
-          di: 'Anand empuja el peón de b contra el rey negro, que enrocó largo. Karpov esconde su caballo en a7, donde protege a su alfil de c6.',
+          di: 'Anand empuja el peón de b contra el rey negro, que enrocó largo. Karpov esconde su caballo en a7, desde donde vigila c6 y b5.',
           hacer: [{ flecha: ['b3', 'b4'] }],
         },
         {
@@ -77,7 +77,7 @@ export default {
         },
         {
           san: 'e5 Bc6',
-          di: 'El peón de e4 avanza a e5 y se apoya en su amigo d4. Karpov saca su alfil a c6, que mira la diagonal larga hacia g2.',
+          di: 'El peón de e4 avanza a e5 y se apoya en su amigo d4. Karpov saca su alfil a c6, que mira hacia la torre blanca de f3.',
           hacer: [{ flecha: ['e4', 'e5'] }],
         },
         {
@@ -105,7 +105,7 @@ export default {
         },
         {
           san: 'Rd1 Qxb4',
-          di: 'La torre blanca ataca la dama de d4. Karpov la mueve y toma el peón de b4.',
+          di: 'La torre blanca se pone en d1, detrás de su alfil, frente a la dama de d4. Karpov mueve la dama y toma el peón de b4.',
         },
         {
           san: 'Rb1 Qa4',

@@ -119,7 +119,7 @@ export default {
       lado: 'w',
       fen: '2r3k1/p4ppp/8/8/8/8/P3QPPP/4R1K1 w - - 0 1',
       final: 'mate',
-      intro: 'No es una partida famosa, es un truco muy típico. Las negras no tienen ventanita. Con una dama y una torre en la misma columna, ¡el mate llega en tres jugadas!',
+      intro: 'No es una partida famosa, es un truco muy típico. Con una dama y una torre en la misma columna y sin ventanita, el mate llega enseguida. ¡Dale a Siguiente!',
       pasos: [
         {
           san: 'Qe7',

@@ -297,7 +297,7 @@ export default {
       fen: CUATRO_PEONES_10,
       modo: 'suelta',
       pasos: [
-        { di: 'Las blancas tienen un gran centro: c4, d5, e4 y f4.', hacer: [{ marcar: ['c4', 'd5', 'e4', 'f4'], tipo: 'zona' }] },
+        { di: 'Las blancas tienen un gran centro: d5, e4 y f4.', hacer: [{ marcar: ['d5', 'e4', 'f4'], tipo: 'zona' }] },
         { di: 'Tu plan: presionar e4 con la torre de e8 y los cambios de piezas.', hacer: [{ limpiar: true }, { flecha: ['f6', 'e4'] }, { flecha: ['f8', 'e8'] }] },
         { di: 'Tu alfil de g4 vigila f3: si cambias ese caballo, el centro pierde apoyo.', hacer: [{ limpiar: true }, { flecha: ['g4', 'f3'] }] },
         { di: 'Tu alfil de g7 apunta a la gran diagonal: tu arma si el centro se abre.', hacer: [{ limpiar: true }, { flecha: ['g7', 'c3'] }] },

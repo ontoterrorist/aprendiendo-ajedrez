@@ -72,10 +72,10 @@ export default {
       tipo: 'tuTurno',
       ejercicio: {
         id: 't03-e4', tipo: 'mueve', modo: 'ajedrez',
-        fen: '4r3/5k2/8/8/8/8/8/3Q2K1 w - - 0 1',
-        objetivo: 'llega', pieza: 'd1', destino: 'h5', solucion: ['d1h5'],
-        enunciado: 'Da jaque con la dama y gana la torre de e8.',
-        explicacion: 'En h5 la dama da jaque. Detrás del rey queda la torre.',
+        fen: '1r6/8/3k4/8/8/8/8/2Q3K1 w - - 0 1',
+        objetivo: 'llega', pieza: 'c1', destino: 'f4', solucion: ['c1f4'],
+        enunciado: 'Da jaque con la dama y gana la torre de b8.',
+        explicacion: 'En f4 la dama da jaque. Detrás del rey queda la torre.',
         pistas: {
           'pieza-no-corresponde': 'La dama puede ir recta o en diagonal. Busca la diagonal del rey.',
           'no-cumple-objetivo': 'Busca el jaque por la diagonal que sigue hasta la torre.',

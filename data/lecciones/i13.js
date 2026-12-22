@@ -176,7 +176,7 @@ export default {
         },
         {
           san: 'Nbd2 Ne4',
-          di: 'Las blancas sacan su caballo de b1. Tú saltas con el caballo de f6 a e4, ¡la casilla clave! Lo apoya tu alfil de b7 desde lejos.',
+          di: 'Las blancas sacan su caballo de b1. Tú saltas con el caballo de f6 a e4, ¡la casilla clave! Lo apoya tu peón de d5.',
           hacer: [{ marcar: ['e4'], tipo: 'sol' }],
           variantes: [
             {
@@ -188,7 +188,7 @@ export default {
         },
         {
           san: 'Rc1 f5',
-          di: 'La torre blanca va a c1. Tú apoyas tu caballo con f5: peón y caballo juntos controlan e4 y e5.',
+          di: 'La torre blanca va a c1. Tú apoyas tu caballo con f5: así el peón y el caballo se quedan con la casilla e4.',
           hacer: [{ marcar: ['f5', 'e4'], tipo: 'sol' }],
         },
         {

@@ -32,7 +32,7 @@ export default {
         },
         {
           san: 'c4 e6 cxd5 exd5',
-          di: 'Las blancas cambian en d5 y las negras recapturan con el peón de e. Ahora las negras tienen un peón solo en d5, sin amigos a los lados.',
+          di: 'Las blancas cambian en d5 y las negras recapturan con el peón de e. Las negras quedan con un peón en d5, en el centro: Rubinstein lo mirará con su alfil.',
           hacer: [{ marcar: ['d5'], tipo: 'objetivo' }],
         },
         {

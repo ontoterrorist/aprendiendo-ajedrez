@@ -40,7 +40,7 @@ export default {
         },
         {
           san: 'Bg5 Nbd7',
-          di: 'El alfil de Capablanca sale a g5 y aprieta al caballo de f6. Lasker saca el otro caballo a d7 para cuidar f6 y d5.',
+          di: 'El alfil de Capablanca sale a g5 y aprieta al caballo de f6. Lasker saca el otro caballo a d7 para cuidar f6 y e5.',
         },
         {
           san: 'e3 Be7',

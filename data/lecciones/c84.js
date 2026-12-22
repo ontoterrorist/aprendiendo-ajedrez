@@ -50,11 +50,11 @@ export default {
         },
         {
           san: 'e5 cxd5',
-          di: 'e5 ataca al peón de d6 y abre la diagonal del alfil de c3. El peón negro captura en d5 y se lleva el peón central.',
+          di: 'e5 ataca al peón de d6 y abre la diagonal del alfil de g2. El peón negro captura en d5 y se lleva el peón central.',
         },
         {
           san: 'Bxd5 Rad8',
-          di: 'El alfil de g2 captura en d5 y queda muy bien en el centro. La torre negra sube a d8 y presiona al peón de d6.',
+          di: 'El alfil de g2 captura en d5 y queda muy bien en el centro. La torre negra sube a d8 y defiende su peón de d6, atacado por e5.',
         },
         {
           san: 'Qf4 Qf8',
@@ -137,7 +137,7 @@ export default {
         },
         {
           san: 'Qe2 a4',
-          di: 'La dama blanca se retira a e2. El peón de a avanza a a4: ahora los dos peones están juntos, uno al lado del otro.',
+          di: 'La dama blanca se retira a e2. El peón de a avanza a a4: ahora los dos peones están en columnas vecinas y el de b5 protege al de a4.',
         },
         {
           san: 'Qe3 b4',

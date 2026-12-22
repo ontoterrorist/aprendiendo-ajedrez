@@ -120,8 +120,8 @@ export default {
         },
         {
           san: 'Bb2 e5',
-          di: 'El alfil blanco sale a b2 y apoya el peón de d4. Tú juegas e5: tu peón ocupa el centro y tus piezas lo apoyan. ¡Pelea por el centro!',
-          hacer: [{ marcar: ['e5'], tipo: 'sol' }, { flecha: ['b2', 'd4'] }],
+          di: 'El alfil blanco sale a b2 y mira al centro, aunque su peón de c3 le tapa el paso. Tú juegas e5: tu peón ocupa el centro y tus piezas lo apoyan. ¡Pelea por el centro!',
+          hacer: [{ marcar: ['e5'], tipo: 'sol' }, { marcar: ['c3'], tipo: 'zona' }],
         },
         {
           san: 'h3 Bf5',
@@ -268,7 +268,7 @@ export default {
         },
         {
           san: 'Qb3 Bxc3+',
-          di: 'La dama ataca tu alfil y tu peón de d5. Tú cambias el alfil en c3 con jaque: sales de la amenaza y haces lo que querías.',
+          di: 'La dama ataca tu alfil de b4 y apoya al peón de c4, que presiona d5. Tú cambias el alfil en c3 con jaque: sales de la amenaza y haces lo que querías.',
           hacer: [{ flecha: ['b3', 'b4'] }, { flecha: ['b4', 'c3'] }],
         },
         {

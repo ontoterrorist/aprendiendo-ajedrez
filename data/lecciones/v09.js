@@ -83,7 +83,7 @@ export default {
         { san: 'b4 Bxb4', di: 'Tu gambito: el peón de b4. Si el alfil lo toma, tú ganas el tiempo con c3.', hacer: [{ marcar: ['b4'], tipo: 'x' }] },
         { san: 'c3 Ba5', di: 'c3 ataca el alfil, que se retira a a5. Tú ya tienes el peón en c3 listo para apoyar d4.', hacer: [{ flecha: ['c3', 'b4'] }] },
         { san: 'd4 d6', di: 'Esta vez las negras no toman en d4: defienden e5 con ...d6. Es sólido, pero cede espacio en el centro y deja su alfil de a5 lejos de casa.', hacer: [{ marcar: ['d6'], tipo: 'sol' }] },
-        { san: 'Qb3 Qd7', di: 'Tu dama ataca f7 y b7. Las negras defienden f7 con ...Qd7, pero esa dama ya no vigila a su alfil de a5. Ojo con esa pieza.', hacer: [{ flecha: ['b3', 'f7'] }, { flecha: ['b3', 'b7'] }] },
+        { san: 'Qb3 Qd7', di: 'Tu dama ataca f7 y b7. Las negras defienden f7 con ...Qd7, pero su alfil de a5 queda lejos de casa. Es buen momento para abrir el centro.', hacer: [{ flecha: ['b3', 'f7'] }, { flecha: ['b3', 'b7'] }] },
         {
           san: 'dxe5',
           di: 'dxe5 abre el juego antes de que las negras se organicen. Las negras tienen dos ideas: recapturar con el peón (...dxe5) o poner a salvo el alfil con ...Bb6, que es lo que sigue aquí.',
@@ -105,7 +105,7 @@ export default {
         { san: 'Nbd2 Na5', di: 'Nbd2 desarrolla el caballo y apoya c4 y e4. El caballo negro salta a a5: ataca tu dama y tu alfil de c4 a la vez.', hacer: [{ flecha: ['a5', 'b3'] }, { flecha: ['a5', 'c4'] }] },
         { san: 'Qb4 Nxc4', di: 'La dama sale a b4, ataca el alfil de b6 y mantiene la presión. Las negras toman tu alfil de c4: es una jugada natural, que les saca la pieza más peligrosa.', hacer: [{ marcar: ['c4'], tipo: 'x' }] },
         { san: 'Nxc4 Bc5', di: 'Recapturas con el caballo, que ahora mira a d6 y e5. El alfil negro sale a c5 para no ser atacado y mantiene la diagonal contra f2.', hacer: [{ flecha: ['c4', 'd6'] }] },
-        { san: 'Qb3 Ne7', di: 'La dama vuelve a b3, apuntando otra vez a b7 y f7. El caballo negro va a e7, desde donde defiende f7 y se prepara para enrocar.', hacer: [{ marcar: ['e7'], tipo: 'sol' }] },
+        { san: 'Qb3 Ne7', di: 'La dama vuelve a b3 y apunta a b7. El caballo negro va a e7 para enrocar enseguida: así su rey queda a salvo y sus piezas, listas.', hacer: [{ marcar: ['e7'], tipo: 'sol' }] },
         { san: 'O-O O-O', di: 'Los dos reyes están a salvo. Tienes más espacio central y las negras, ninguna debilidad grave. El plan es abrir líneas con exd6.', hacer: [{ marcar: ['g1', 'g8'], tipo: 'zona' }] },
         { san: 'exd6 cxd6', di: 'exd6 abre el centro; las negras recapturan con el peón de c y su peón de d6 puede ser un blanco. La posición sigue equilibrada.', hacer: [{ marcar: ['d6'], tipo: 'pista' }] },
         { san: 'Ba3 Qc7', di: 'Tu alfil sale a a3 y ataca el alfil de c5 y, detrás, el peón de d6. La dama negra sube a c7 para defender d6 y vigilar la diagonal b8-h2.', hacer: [{ flecha: ['a3', 'c5'] }] },
@@ -145,7 +145,7 @@ export default {
           di: 'La torre va a e1 para proteger el peón de e4 y apoyar un posible d4 más adelante. Las negras responderán con ...a6.',
           hacer: [{ marcar: ['e1'], tipo: 'luz' }],
           variantes: [
-            { nombre: '7…a5: más espacio', san: 'a5 h3 Ba7 Bb3 h6 Nbd2 Be6 Bc2 Re8 Nf1 d5 exd5 Qxd5 Ng3 b5 Nh4 a4', di: 'Con ...a5 y luego ...b5 las negras ganan espacio. Tras cambios de peón, el juego se abre en el flanco de dama. Posición igualada.' },
+            { nombre: '7…a5: más espacio', san: 'a5 h3 Ba7 Bb3 h6 Nbd2 Be6 Bc2 Re8 Nf1 d5 exd5 Qxd5 Ng3 b5 Nh4 a4', di: 'Con ...a5 y luego ...b5 las negras ganan espacio en el flanco de dama. Tras los cambios, Stockfish la ve igualada.' },
           ],
         },
         { san: 'a6 Bb3', di: 'Las negras juegan ...a6 para quitarte la casilla b5 y preparar ...Ba7. Tu alfil se retira a b3, donde sigue apuntando a f7 con seguridad.', hacer: [{ marcar: ['b3'], tipo: 'luz' }] },
@@ -177,7 +177,7 @@ export default {
         { san: 'O-O Bxc3', di: 'Enrocas. Las negras toman tu caballo con ...Bxc3 y tú abres el centro con d5: es la idea del ataque Möller.', hacer: [{ marcar: ['c3'], tipo: 'x' }] },
         {
           san: 'd5',
-          di: 'd5 ataca el caballo de c6 y abre la diagonal de tu alfil. El alfil negro de c3 también está atacado: ...Bf6 es la respuesta principal; ojo con ...Ne5.',
+          di: 'd5 ataca el caballo de c6. El alfil negro de c3 también está atacado: ...Bf6 es la respuesta principal; ojo con ...Ne5.',
           hacer: [{ marcar: ['d5'], tipo: 'sol' }],
           variantes: [
             { nombre: '9…Ne5?: pierde material', san: 'Ne5 bxc3 Nxc4 Qd4 Ncd6 Qxg7 Qf6 Qxf6 Nxf6 Re1+ Kf8 Bh6 Kg8 Re5', di: 'Si el caballo salta a e5, tras bxc3 y Qd4 atacas dos piezas a la vez. Las negras quedan en grandes problemas: Stockfish da ventaja clara a las blancas.' },
@@ -185,7 +185,7 @@ export default {
         },
         { san: 'Bf6 Re1', di: 'El alfil huye a f6 y tú pones la torre en la columna e: ataca el caballo de e4 y apunta al rey negro.', hacer: [{ flecha: ['e1', 'e4'] }] },
         { san: 'Ne7 Rxe4', di: 'El caballo de c6 se retira a e7 para proteger el rey. Tú recuperas el peón con la torre: ahora tienes mucha presión pero las negras están seguras.', hacer: [{ marcar: ['e4'], tipo: 'luz' }] },
-        { san: 'd6 Bg5', di: 'Las negras apoyan el centro con ...d6. Tu alfil de c1 sale a g5 y clava el alfil de f6 contra la dama: amenaza cambiar la pieza que defiende el rey.', hacer: [{ flecha: ['g5', 'f6'] }] },
+        { san: 'd6 Bg5', di: 'Las negras apoyan el centro con ...d6. Tu alfil de c1 sale a g5 y presiona el alfil de f6: amenaza cambiar la pieza que defiende el rey.', hacer: [{ flecha: ['g5', 'f6'] }] },
         { san: 'Bxg5 Nxg5', di: 'Cambias alfiles y tu caballo salta a g5, amenazando a h7 y a f7. Las negras tienen que responder con exactitud para no caer en el ataque.', hacer: [{ marcar: ['g5'], tipo: 'x' }] },
         {
           san: 'h6',
@@ -269,7 +269,7 @@ export default {
           fen: 'r1bqk2r/pppp1ppp/2n5/8/2BPn3/2b2N2/PP3PPP/R1BQ1RK1 w kq - 0 9',
           objetivo: 'llega', pieza: 'd4', destino: 'd5', solucion: ['d4d5'],
           enunciado: 'Ataque Möller: las negras tomaron en c3. Avanza el peón de d y ataca el caballo de c6.',
-          explicacion: 'd5 ataca el caballo de c6 y abre la diagonal de tu alfil de c4 hacia f7.',
+          explicacion: 'd5 ataca el caballo de c6 y gana espacio en el centro: es la idea del ataque Möller.',
           pistas: { 'pieza-no-corresponde': 'Usa el peón de d4, que ya está en el centro.', 'no-cumple-objetivo': 'El peón de d4 avanza una casilla.' },
         },
       ],

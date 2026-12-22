@@ -107,7 +107,7 @@ export default {
         },
         {
           san: 'Rhe1 d4',
-          di: 'La segunda torre llega a la columna e y no hay peones en medio. Las negras empujan d4 para sacar al caballo de b3 y ganar espacio. La tensión sube.',
+          di: 'La segunda torre llega a la columna e, aunque el peón de e4 todavía está delante. Las negras empujan d4 para echar al caballo de c3 y ganar espacio. La tensión sube.',
         },
         {
           san: 'Nd5 Nbxd5',

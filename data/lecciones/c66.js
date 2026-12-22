@@ -138,7 +138,7 @@ export default {
         },
         {
           san: 'Qc5 Qf3',
-          di: 'Tal ataca de nuevo al caballo de c7, que solo está defendido por la torre de g7. Botvinnik contraataca con la dama y amenaza el alfil de d3.',
+          di: 'Tal lleva la dama a c5: desde ahí amenaza dar jaque en g5. El caballo de c7 solo está defendido por la torre de g7. Botvinnik contraataca con la dama y amenaza el alfil de d3.',
           hacer: [{ marcar: ['c7'], tipo: 'objetivo' }],
           variantes: [
             {
@@ -150,7 +150,7 @@ export default {
         },
         {
           san: 'Bxh7+ Rxh7',
-          di: '¡Sacrificio de alfil! El rey no puede tomarlo, así que la torre de g7 captura. Esa torre defendía al caballo de c7: acaba de dejarlo solo.',
+          di: '¡Sacrificio de alfil! El rey no puede tomarlo. La torre de g7 lo captura, y Tal va a ir a por esa torre para dejar solo al caballo de c7.',
           hacer: [{ marcar: ['h7'], tipo: 'sol' }],
         },
         {
@@ -202,7 +202,7 @@ export default {
         fen: '6k1/ppn3rp/2p1p2R/2Q5/3P4/1P1B1qP1/P4P2/6K1 w - - 4 46',
         objetivo: 'llega', pieza: 'd3', destino: 'h7', solucion: ['d3h7'],
         enunciado: '¡Sacrifica el alfil! Llévalo a h7 con jaque y desvía a la torre que protege al caballo.',
-        explicacion: 'Bxh7+: la torre de g7 debe capturar y deja al caballo de c7 sin defensa.',
+        explicacion: 'Bxh7+: la torre de g7 lo captura y, tras los jaques que vienen, el caballo de c7 se queda sin defensa.',
         pistas: { 'no-cumple-objetivo': 'Lleva el alfil de d3 a h7 por la diagonal.', 'pieza-no-corresponde': 'Usa el alfil de casillas claras.' },
       },
     },

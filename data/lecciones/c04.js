@@ -83,8 +83,8 @@ export default {
         },
         {
           san: 'Qa4 Bb6',
-          di: 'La dama en a4 clava el caballo de c6 contra el rey: si se mueve, la dama ve a e8. También ataca el alfil de a5, que se retira a b6.',
-          hacer: [{ marcar: ['c6', 'e8'], tipo: 'zona' }],
+          di: 'La dama en a4 ataca el caballo de c6 y el alfil de a5. El alfil se retira a b6.',
+          hacer: [{ marcar: ['c6', 'd7'], tipo: 'zona' }],
         },
         {
           san: 'Nbd2 Bb7',

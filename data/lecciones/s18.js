@@ -36,7 +36,7 @@ export default {
       ejercicio: {
         id: 's18-e1', tipo: 'toca', modo: 'ajedrez',
         fen: '6k1/pp3p1p/8/3P4/4P3/2P5/PP4PP/4K3 w - - 0 1',
-        objetivo: 'toca', acepta: { lista: ['d5', 'e4', 'c3', 'b2'] }, solucion: ['d5'],
+        objetivo: 'toca', acepta: { lista: ['d5'] }, solucion: ['d5'],
         enunciado: 'Toca el peón blanco que es pasado y además está protegido.',
         explicacion: 'El de d5: nadie lo para con peones y el peón de e4 lo protege.',
         pistas: { 'toca-otra': 'Busca un peón sin peones negros delante, y con un peón blanco que lo proteja.' },
@@ -61,7 +61,7 @@ export default {
       ejercicio: {
         id: 's18-e3', tipo: 'toca', modo: 'ajedrez',
         fen: '3r1k2/1p5p/1p1P3n/p2RP1p1/P1B2r2/4K2P/1P6/2R5 w - - 0 34',
-        objetivo: 'toca', acepta: { lista: ['d6', 'e5', 'b2', 'h3'] }, solucion: ['e5'],
+        objetivo: 'toca', acepta: { lista: ['e5'] }, solucion: ['e5'],
         enunciado: 'Colores cambiados. Tu peón de d6 es pasado. Toca el peón que lo protege.',
         explicacion: 'El peón de e5 protege al de d6. Es la pareja que decide la partida.',
         pistas: { 'toca-otra': 'El protector está al lado del pasado, una fila más abajo.' },

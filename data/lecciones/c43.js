@@ -111,8 +111,8 @@ export default {
         },
         {
           san: 'Rf7 Kh7',
-          di: 'Una torre pasa a f7 y la otra sigue en c7: dos torres en la séptima fila. Yates mueve el rey a h7.',
-          hacer: [{ marcar: ['f7', 'c7'], tipo: 'sol' }],
+          di: 'La torre de c7 pasa a f7; la otra espera en c6 para subir también. Yates mueve el rey a h7.',
+          hacer: [{ marcar: ['f7', 'c6'], tipo: 'sol' }],
         },
         {
           san: 'Rcc7 Rg8',
@@ -124,7 +124,7 @@ export default {
         },
         {
           san: 'Nf6 Rgf8',
-          di: 'Nf6 ataca la torre de g8 y se mete en el ataque. Yates la mueve a f8, pero el caballo blanco queda atacado por esa torre.',
+          di: 'Nf6 ataca la torre de g8 y se mete en el ataque. Yates la mueve a f8, pero la torre de f7 tapa al caballo: si se va, el caballo queda atacado.',
         },
         {
           san: 'Rxg7 Rxf6',
@@ -138,8 +138,8 @@ export default {
         },
         {
           san: 'Rh7+ Kg8',
-          di: 'Rh7 da jaque. El rey negro no puede tomarla, porque la otra torre en g7 la protege. Tiene que ir a g8.',
-          hacer: [{ marcar: ['h7', 'g7'], tipo: 'sol' }],
+          di: 'Rh7 da jaque. El rey negro no puede tomarla, porque la torre de c7 la protege por la séptima fila. Tiene que ir a g8.',
+          hacer: [{ marcar: ['h7', 'c7'], tipo: 'sol' }],
         },
         {
           san: 'Rcg7#',

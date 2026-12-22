@@ -29,7 +29,7 @@ export default {
       pasos: [
         {
           san: 'Be3 Ra8',
-          di: 'El alfil sale a e3 y mira hacia a7. La torre negra se pone en la columna a, que está abierta: las dos partes quieren usarla.',
+          di: 'El alfil sale a e3 y apunta al peón negro de c5. La torre negra se pone en la columna a, que está abierta: las dos partes quieren usarla.',
         },
         {
           san: 'Qd2 Rfc8',
@@ -41,7 +41,7 @@ export default {
         },
         {
           san: 'Ng3 Bf8',
-          di: 'El caballo de f1 va a g3: desde ahí podrá saltar a f5 o a h5. El alfil negro retrocede a f8 para defender sus peones de d6 y c5.',
+          di: 'El caballo de f1 va a g3: desde ahí podrá saltar a f5 o a h5. El alfil negro retrocede a f8 para defender su peón de d6.',
         },
         {
           san: 'Ra2 c4',

@@ -56,7 +56,7 @@ export default {
         },
         {
           san: 'Bf4 Bb7 Bxd6 cxd6',
-          di: 'Lasker cambia su alfil por el alfil negro de d6: Capablanca se queda sin la pareja de alfiles. Su peón de d6 queda aislado, sin peones vecinos que lo cuiden.',
+          di: 'Lasker cambia su alfil por el alfil negro de d6: Capablanca se queda sin la pareja de alfiles. Su peón de d6 queda débil: las torres blancas lo van a atacar.',
           hacer: [{ marcar: ['d6'], tipo: 'zona' }],
         },
         {

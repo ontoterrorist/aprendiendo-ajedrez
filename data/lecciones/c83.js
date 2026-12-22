@@ -116,7 +116,7 @@ export default {
         },
         {
           san: 'axb5 Qxb5',
-          di: 'El peón de a4 recaptura. La dama negra toma el peón de b5 y ataca a la dama blanca.',
+          di: 'El peón de a4 recaptura. La dama negra se come ese peón de b5.',
         },
         {
           san: 'c4 Qc5',

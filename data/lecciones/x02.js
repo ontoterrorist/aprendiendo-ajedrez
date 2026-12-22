@@ -65,7 +65,7 @@ export default {
         { san: 'e4 e5', di: 'Centro y centro. Las dos partes ocupan el mismo espacio y se preparan para sacar caballos.', hacer: [{ marcar: ['e4', 'e5'], tipo: 'luz' }] },
         { san: 'Nf3 Nc6', di: 'El caballo ataca e5 y el rival lo defiende. Hasta aquí es un comienzo normal de la Italiana.', hacer: [{ flecha: ['f3', 'e5'] }] },
         { san: 'Bc4 Nf6', di: 'Tu alfil apunta a f7. Las negras sacan el caballo y atacan e4: es la Defensa de los Dos Caballos. Tú tienes un golpe especial.', hacer: [{ flecha: ['c4', 'f7'] }, { flecha: ['f6', 'e4'] }] },
-        { san: 'Ng5 d5', di: 'El caballo salta a g5 y apunta también a f7: ya hay dos atacantes. Las negras defienden con ...d5 y abren la diagonal de su dama.', hacer: [{ flecha: ['g5', 'f7'] }, { marcar: ['f7'], tipo: 'objetivo' }] },
+        { san: 'Ng5 d5', di: 'El caballo salta a g5 y apunta también a f7: ya hay dos atacantes. Las negras responden con ...d5: atacan tu alfil y abren la salida de su alfil de c8.', hacer: [{ flecha: ['g5', 'f7'] }, { marcar: ['f7'], tipo: 'objetivo' }] },
         {
           san: 'exd5',
           di: 'Tomas en d5. Las negras tienen dos formas de recapturar: con el caballo (la trampa) o con la jugada ...Na5, que es la defensa correcta.',
@@ -97,7 +97,7 @@ export default {
           di: 'Enrocas pronto. Las negras deben desarrollar sus piezas con calma. Si juegan ...f5 para atacar e4, se debilitan: es la trampa.',
           hacer: [{ marcar: ['g1'], tipo: 'luz' }],
           variantes: [
-            { nombre: '¿Y si no cae? 4…d6', san: 'd6 d3 Bg4 Nc3 Nd4 Be3', di: 'Con ...d6 el rival desarrolla con calma y no regala nada. La posición queda equilibrada: así es como se evita la trampa.' },
+            { nombre: '¿Y si no cae? 4…d6', san: 'd6 d3 Bg4 c3', di: 'Con ...d6 el rival desarrolla con calma y no regala nada. La posición queda equilibrada: así se evita la trampa.' },
           ],
         },
         { san: 'f5 d4', di: '...f5 ataca e4, pero deja al rey negro sin la protección del peón de f. Tú respondes con d4: ataca el alfil de c5 y el peón de e5 a la vez.', hacer: [{ marcar: ['f5'], tipo: 'x' }, { flecha: ['d4', 'c5'] }] },

@@ -36,7 +36,7 @@ export default {
         },
         {
           san: 'Bb2 Be7',
-          di: 'El alfil b2 es como un cañón apuntando hacia g7, aunque ahora hay peones en medio. Las negras sacan su alfil de rey para poder enrocar.',
+          di: 'El alfil b2 es como un cañón apuntando hacia g7, aunque ahora el caballo negro de f6 le tapa el paso. Las negras sacan su alfil de rey para poder enrocar.',
           hacer: [{ flecha: ['b2', 'g7'] }],
         },
         {

@@ -30,7 +30,7 @@ export default {
         },
         {
           san: 'Nf3 e6',
-          di: 'Caballo a f3 y peón a e6: las negras protegen d5 y abren el camino de su alfil de casillas claras.',
+          di: 'Caballo a f3 y peón a e6: las negras protegen d5 y abren el camino de su alfil de casillas oscuras.',
         },
         {
           san: 'e3 c5',
@@ -128,8 +128,8 @@ export default {
         },
         {
           san: 'Qxd2 Bxe4+',
-          di: 'La dama se come la torre, y llega Bxe4+: jaque, y además la dama blanca de d2 queda bajo el fuego de la torre de d8. No tiene tiempo para nada más.',
-          hacer: [{ flecha: ['b7', 'e4'] }, { flecha: ['d8', 'd2'] }],
+          di: 'La dama se come la torre, pero llega Bxe4+: jaque. Las blancas tienen que taparlo y la dama ya no puede defender h2.',
+          hacer: [{ flecha: ['b7', 'e4'] }],
         },
         {
           san: 'Qg2 Rh3',

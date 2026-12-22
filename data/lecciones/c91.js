@@ -127,7 +127,7 @@ export default {
         },
         {
           san: 'f5 Nd5',
-          di: 'f5 amenaza el peón de g6. El caballo negro va al centro, a d5, justo al frente de la dama de c2.',
+          di: 'f5 amenaza el peón de g6. El caballo negro va al centro, a d5, y desde ahí prepara un salto a b4.',
           variantes: [
             {
               nombre: 'Mejor era Qf2',
@@ -156,7 +156,7 @@ export default {
         },
         {
           san: 'Bg5 Rd5',
-          di: 'El alfil blanco ataca la torre de d8 desde g5. Shirov la lleva a d5, donde ataca al alfil. Shirov ganó en 53 jugadas.',
+          di: 'El alfil blanco ataca la torre de d8 desde g5. Shirov la lleva a d5, donde protege a su alfil de e5. Shirov ganó en 53 jugadas.',
         },
       ],
     },

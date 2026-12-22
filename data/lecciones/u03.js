@@ -98,10 +98,10 @@ export default {
     },
     {
       tipo: 'explicacion',
-      fen: '8/8/8/5p2/8/8/8/2B5 w - - 0 1',
+      fen: '8/8/8/8/5p2/8/8/2B5 w - - 0 1',
       modo: 'suelta',
       pasos: [
-        { di: 'Si en su diagonal hay una pieza rival...', hacer: [{ marcar: 'f5', tipo: 'pista' }] },
+        { di: 'Si en su diagonal hay una pieza rival...', hacer: [{ marcar: 'f4', tipo: 'pista' }] },
         { di: '¡El alfil se la puede comer!', hacer: [{ limpiar: true }, { mover: ['c1', 'f4'] }] },
       ],
     },

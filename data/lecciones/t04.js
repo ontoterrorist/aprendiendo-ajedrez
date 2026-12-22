@@ -111,7 +111,7 @@ export default {
         mueve('t04-e6', '3q1rk1/pp4pp/8/3R4/8/1B6/PPP2PPP/6K1 w - - 0 1', {
           objetivo: 'captura', destino: 'd8', solucion: ['d5d8'],
           enunciado: 'Come la dama con la torre. ¡Tu alfil da jaque desde atrás!',
-          explicacion: 'La torre come la dama y el alfil da jaque. La torre de f8 no puede ayudar: está clavada.',
+          explicacion: 'La torre come la dama y el alfil da jaque. La de f8 no puede recapturar: el rey está en jaque.',
           pistas: {
             'pieza-no-corresponde': 'Busca la pieza tuya que llega a la dama negra.',
             'no-cumple-objetivo': 'Tu alfil mira al rey, pero la torre lo tapa. Si la torre come algo, hay jaque descubierto.',

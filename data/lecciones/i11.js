@@ -60,7 +60,7 @@ export default {
         },
         {
           san: 'Nf3 Bg7',
-          di: 'Caballo a f3 y tu alfil se instala en g7, protegido por el peón de g6. Desde allí vigila la diagonal larga hasta la esquina a1.',
+          di: 'Caballo a f3 y tu alfil se instala en g7, detrás del peón de g6. Desde allí vigilará la diagonal larga hasta a1 cuando se mueva tu caballo de f6.',
           hacer: [{ flecha: ['g7', 'a1'] }],
         },
         {
@@ -162,7 +162,7 @@ export default {
         },
         {
           san: 'b3 Qe7',
-          di: 'Las blancas preparan Bb2 con b3. Tú pones la dama en e7: protege el alfil de d6 y vigila e4 antes de enrocar.',
+          di: 'Las blancas preparan Bb2 con b3. Tú pones la dama en e7: protege el alfil de d6 y se queda cerca de tu rey.',
           hacer: [{ flecha: ['e7', 'd6'] }],
           variantes: [
             {
@@ -216,7 +216,7 @@ export default {
       ejercicio: {
         id: 'i11-e1', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ANTES_F5,
         objetivo: 'llega', pieza: 'f2', destino: 'f4', solucion: ['f2f4'],
-        enunciado: 'Al espejo (juegas por las negras): controla e4 y avanza el peón de f dos casillas.',
+        enunciado: 'Al espejo (juegas por las negras): avanza el peón de f dos casillas, como en la Holandesa.',
         explicacion: 'f5 en la partida real: vigila e4 y empieza tu plan de ataque.',
         pistas: { 'no-cumple-objetivo': 'El peón de la columna f es el que da nombre a esta defensa.' },
       },

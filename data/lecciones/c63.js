@@ -32,7 +32,7 @@ export default {
         },
         {
           san: 'Nf3 Nc6',
-          di: 'Los dos sacan un caballo hacia el centro. Cada uno protege su peón y se prepara para pelear por d4.',
+          di: 'Los dos sacan un caballo hacia el centro. Los dos miran la casilla d4: ahí se va a decidir quién manda en el centro.',
         },
         {
           san: 'd4 cxd4',

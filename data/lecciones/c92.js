@@ -59,7 +59,7 @@ export default {
         },
         {
           san: 'cxd4 exd4',
-          di: 'Se cambian peones. Kramnik recapturó con el peón de e3 y quedó con un peón solo en d4: se llama peón aislado, pero da más espacio a sus piezas.',
+          di: 'Se cambian peones. Kramnik recaptura con el peón de e3 y su peón de d4 queda en el centro, con espacio para sus piezas.',
         },
         {
           san: 'dxc4 Bxc4',
@@ -86,7 +86,7 @@ export default {
         },
         {
           san: 'Be7 Bxf6',
-          di: 'El alfil negro se retira a e7 para desclavar el caballo. Pero Kramnik cambia su alfil por el caballo de f6: quita una defensa de e6.',
+          di: 'El alfil negro se retira a e7 para desclavar el caballo. Pero Kramnik cambia su alfil por el caballo de f6: prepara el golpe en e6.',
         },
         {
           san: 'Nxf6 Bxe6',

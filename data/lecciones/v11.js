@@ -1,4 +1,4 @@
-// Apertura avanzada 13: Ruy López, Breyer y Chigorin (con negras, peones centrales). Sistema cerrado 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3
+// Apertura avanzada 11: Ruy López, Breyer y Chigorin (con negras, peones centrales). Sistema cerrado 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3
 // y dos formas de seguir: 9…Nb8 (Breyer: el caballo vuelve a casa para ir a d7) y 9…Na5 (Chigorin: el caballo ataca al alfil de b3). El niño lleva las negras (lado 'b').
 // Cuatro líneas: Breyer principal (12…Re8, hasta 17…Nf8), Breyer con 12…c5 (hasta 16…Rfb8), Chigorin principal (hasta 17…Qb7) y Chigorin con 12…Nc6 y 13.dxc5 (hasta 18…fxe6).
 // Fuentes PGN de Eric (solo jugadas; los textos de Capi son originales). Cada jugada de las líneas y de las variantes aparece en estos cursos:
@@ -211,7 +211,7 @@ export default {
           di: 'En vez de cambiar en d4, tu caballo vuelve a c6 y apoya la presión sobre d4. El centro está muy tenso: ahora las blancas deciden.',
           hacer: [{ flecha: ['c6', 'd4'] }, { marcar: ['d4'], tipo: 'objetivo' }],
           variantes: [
-            { nombre: '13.d5: cerrar el centro', san: 'd5 Nd8', di: 'Las blancas cierran con d5. Tu caballo se va a d8, desde donde puede ir a b7 o a e8. Posición cerrada: las blancas tienen algo más de espacio.' },
+            { nombre: '13.d5: cerrar el centro', san: 'd5 Nd8', di: 'Las blancas cierran con d5. Tu caballo se va a d8, desde donde vuelve al juego por b7. Posición cerrada: las blancas tienen más espacio y algo de ventaja.' },
           ],
         },
         { san: 'dxc5 dxc5', di: 'Las blancas cambian en c5 y tú recapturas con el peón de d: ahora tu peón de c5 domina d4 y tus piezas ganan espacio.', hacer: [{ marcar: ['c5'], tipo: 'sol' }, { marcar: ['d4'], tipo: 'luz' }] },

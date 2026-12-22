@@ -58,7 +58,7 @@ export default {
         },
         {
           san: 'Qxf3 Nc6',
-          di: 'La dama recupera en f3 y ahora apunta a f6. El caballo negro sale a c6, presionando el peón de d4.',
+          di: 'La dama recupera en f3 y se instala cerca del centro. El caballo negro sale a c6, presionando el peón de d4.',
         },
         {
           san: 'Be3 e5',

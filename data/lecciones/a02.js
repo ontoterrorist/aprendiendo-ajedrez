@@ -143,7 +143,7 @@ export default {
         fen: 'r2qkb1r/pppb1ppp/2n5/1B1pP3/3Nn3/8/PPP2PPP/RNBQK2R w KQkq - 1 8',
         objetivo: 'llega', pieza: 'b5', destino: 'c6', solucion: ['b5c6'],
         enunciado: 'El alfil blanco quiere cambiarse por el caballo de c6. ¡Hazlo!',
-        explicacion: 'Bxc6 fuerza a las negras a doblar sus peones en la columna c.',
+        explicacion: 'Bxc6 cambia alfil por caballo. Si recapturan con el peón, las negras quedan con peones doblados.',
         pistas: { 'no-cumple-objetivo': 'Mueve tu alfil de b5 hasta c6, donde está el caballo negro.' },
       },
     },

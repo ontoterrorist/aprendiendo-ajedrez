@@ -66,7 +66,7 @@ export default {
         },
         {
           san: 'Bxc4 Nc6',
-          di: 'El alfil de f1 recupera el peón y mira hacia f7. Karpov saca su caballo a c6: protege el centro y vigila d4.',
+          di: 'El alfil de f1 recupera el peón y apunta a e6. Karpov saca su caballo a c6: protege el centro y vigila d4.',
         },
         {
           san: 'O-O Be7',
@@ -78,15 +78,15 @@ export default {
         },
         {
           san: 'a3 Bb7',
-          di: 'a3 le quita b4 al caballo y al alfil negros. Karpov pone el alfil en la gran diagonal, donde mira hacia g2.',
+          di: 'a3 le quita b4 al caballo y al alfil negros. Karpov pone el alfil en b7, en la diagonal larga, aunque su caballo de c6 le tapa el paso.',
         },
         {
           san: 'Bg3 Rc8',
-          di: 'El alfil de g5 viaja a g3: cuida su casa y mira la diagonal larga. Karpov pone una torre en c8, frente a la torre blanca de c1.',
+          di: 'El alfil de h4 se retira a g3, desde donde vigila la diagonal hacia c7 y b8. Karpov pone una torre en c8, en la misma columna que la torre blanca de c1.',
         },
         {
           san: 'Ba2 Bd6',
-          di: 'El alfil blanco se coloca en a2, sobre la diagonal que apunta a f7. Karpov lleva su alfil a d6 para cambiarlo por el de g3.',
+          di: 'El alfil blanco se coloca en a2, en una diagonal que pasa por d5 y e6, detrás del peón negro de e6. Karpov lleva su alfil a d6 para cambiarlo por el de g3.',
         },
         {
           san: 'd5 Nxd5',
@@ -102,7 +102,7 @@ export default {
         },
         {
           san: 'Bxd5 Qf6',
-          di: 'El alfil blanco toma el peón en d5 y queda muy activo en el centro. Karpov saca la dama a f6, que apunta a b2 y al rey enemigo.',
+          di: 'El alfil blanco toma el peón en d5 y queda muy activo en el centro. Karpov saca la dama a f6, que apunta a b2 y al caballo de f3.',
           hacer: [{ marcar: ['d5'], tipo: 'sol' }],
         },
         {

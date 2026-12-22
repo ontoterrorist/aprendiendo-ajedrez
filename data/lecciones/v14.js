@@ -276,7 +276,7 @@ export default {
         },
         {
           san: 'Rh3 Rc8',
-          di: 'La torre se retira a h3 y presiona a tu caballo. Tú pones la torre en c8, en la columna de c, frente al rey blanco. Las blancas están algo mejor; hay que jugar con precisión.',
+          di: 'La torre se retira a h3 y apoya el avance del peón de h. Tú pones la torre en c8, en la columna c, frente al rey blanco. Las blancas están algo mejor; hay que jugar con precisión.',
           hacer: [{ marcar: ['c8', 'c1'], tipo: 'zona' }, { marcar: ['h3'], tipo: 'x' }],
         },
       ],
@@ -421,7 +421,7 @@ export default {
       ejercicio: {
         id: 'v14-e1', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_TRAS_G4,
         objetivo: 'llega', pieza: 'h2', destino: 'h3', solucion: ['h2h3'],
-        enunciado: 'Al espejo (tú abajo): las blancas lanzaron g4. Responde con el peón de h, un paso.',
+        enunciado: 'Al espejo (tú abajo): las negras lanzaron g5. Responde con el peón de h, un paso.',
         explicacion: 'h6 en la partida real: evita que g5 eche a tu caballo.',
         pistas: { 'pieza-no-corresponde': 'Usa el peón de la columna h, junto a tu torre.', 'no-cumple-objetivo': 'El peón avanza solo una casilla.' },
       },
@@ -433,7 +433,7 @@ export default {
         {
           id: 'v14-e2', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ENROQUE,
           objetivo: 'llega', pieza: 'e1', destino: 'g1', solucion: ['e1g1'],
-          enunciado: 'Al espejo (tú abajo): las blancas ya enrocaron. Pon a tu rey a salvo con el enroque corto.',
+          enunciado: 'Al espejo (tú abajo): las negras ya enrocaron. Pon a tu rey a salvo con el enroque corto.',
           explicacion: 'O-O en la partida real: rey seguro y torre activa antes de la lucha.',
           pistas: { 'pieza-no-corresponde': 'Mueve el rey: se va a la banda y la torre salta a su lado.', 'no-cumple-objetivo': 'El rey se desplaza dos casillas hacia la torre del flanco de rey.' },
         },

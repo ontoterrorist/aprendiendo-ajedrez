@@ -321,7 +321,7 @@ export default {
           fen: 'r2qkb1r/ppp2ppp/2n1pn2/3p1b2/2PP4/1QN5/PP2PPPP/R1B1KBNR w KQkq - 2 5',
           objetivo: 'llega', pieza: 'b3', destino: 'a4', solucion: ['b3a4'],
           enunciado: 'Al espejo: llevas las blancas. Comer b7 con la dama cae en la trampa. Retírala a a4.',
-          explicacion: 'Qa4 es la jugada segura. Con Qxb7?, el caballo rival salta a a5 y atrapa tu dama.',
+          explicacion: 'Qa4 es la jugada segura. Con Qxb7?, ...Nxd4 deja a tu dama en peligro y pierdes material.',
           pistas: {
             'pieza-no-corresponde': 'Mueve tu dama, que está en b3.',
             'no-cumple-objetivo': 'La dama retrocede por la diagonal hasta a4.',

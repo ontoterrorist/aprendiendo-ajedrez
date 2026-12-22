@@ -98,7 +98,7 @@ export default {
             {
               nombre: '7…Qb6 8.Nb3: la opción tranquila',
               san: 'Qb6 Nb3 Be7 Qf3 Nbd7 O-O-O Qc7 Bd3 b5 a3 Rb8',
-              di: 'Tras ...Qb6 las blancas pueden proteger b2 con Nb3 y el juego se vuelve más tranquilo. La línea más afilada, con 8.Qd2, se estudia en la tercera línea.',
+              di: 'Si las blancas juegan 8.Nb3, el juego se vuelve más tranquilo: tú sigues con ...Be7 y ...Nbd7 y desarrollas con calma. La línea más afilada, con 8.Qd2, se estudia en la tercera línea.',
             },
           ],
         },
@@ -159,13 +159,13 @@ export default {
         { san: 'Bg5 e6', di: 'Bg5 y ...e6, como antes. Las blancas jugarán f4 y tú tienes una jugada muy conocida: sacar la dama a b6.', hacer: [{ flecha: ['g5', 'f6'] }] },
         {
           san: 'f4 Qb6',
-          di: '...Qb6 ataca el peón de b2 y el caballo de d4. Es una invitación: si las blancas protegen con Nb3 el juego es tranquilo; si no, empieza el famoso peón envenenado.',
+          di: '...Qb6 ataca el peón de b2 y el caballo de d4. Es una invitación: si las blancas retiran el caballo a b3 el juego es tranquilo; si no, empieza el famoso peón envenenado.',
           hacer: [{ flecha: ['b6', 'b2'] }, { marcar: ['b2'], tipo: 'objetivo' }],
           variantes: [
             {
               nombre: '8.Nb3: no tomar el riesgo',
               san: 'Nb3 Be7 Qf3 Nbd7 O-O-O Qc7 Bd3 b5 a3 Rb8',
-              di: 'Si las blancas protegen el peón con Nb3 en vez de Qd2, el juego es mucho más tranquilo y las dos partes se desarrollan con normalidad.',
+              di: 'Si las blancas retiran el caballo con Nb3 en vez de jugar Qd2, el juego es mucho más tranquilo y las dos partes se desarrollan con normalidad.',
             },
           ],
         },
@@ -308,7 +308,7 @@ export default {
         fen: 'r1bqkb1r/ppp2ppp/2n5/3np3/8/3P1N2/PP2PPPP/RNBQKB1R w KQkq - 2 5',
         objetivo: 'llega', pieza: 'a2', destino: 'a3', solucion: ['a2a3'],
         enunciado: 'Vista al revés (tú abajo): juega la jugada característica de la Najdorf.',
-        explicacion: 'El peón de la torre de dama avanza una casilla: quita la casilla b5 al rival.',
+        explicacion: 'El peón de la torre de dama avanza una casilla: quita la casilla b4 al rival.',
         pistas: { 'no-cumple-objetivo': 'Es un movimiento corto de peón en el borde del tablero, en tu flanco de dama.' },
       },
     },
@@ -318,7 +318,7 @@ export default {
         id: 'v02-e2', tipo: 'mueve', modo: 'ajedrez',
         fen: 'r2qkb1r/ppp2ppp/2n1b3/3np3/8/P2P1N2/1P2PPPP/RNBQKB1R w KQkq - 1 6',
         objetivo: 'llega', pieza: 'e2', destino: 'e4', solucion: ['e2e4'],
-        enunciado: 'Las blancas sacaron el alfil a e3. Gana espacio en el centro con tu peón de rey.',
+        enunciado: 'El rival sacó el alfil a e6. Gana espacio en el centro con tu peón de rey.',
         explicacion: 'El peón de rey avanza dos casillas: echa al caballo rival y te da espacio en el centro.',
         pistas: { 'pieza-no-corresponde': 'Usa el peón de rey, el de la columna e.', 'no-cumple-objetivo': 'El peón de rey avanza dos casillas.' },
       },

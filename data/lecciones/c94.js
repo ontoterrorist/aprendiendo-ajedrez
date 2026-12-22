@@ -93,7 +93,7 @@ export default {
         },
         {
           san: 'Rg6+ Kh7',
-          di: 'La torre da jaque en g6, y el alfil de h5 la protege. El rey negro tiene que ir a h7.',
+          di: 'La torre da jaque en g6, y el alfil de h5 la protege. El rey negro se aparta a h7.',
           hacer: [{ flecha: ['e6', 'g6'] }],
         },
         {

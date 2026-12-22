@@ -72,18 +72,18 @@ export default {
           san: 'Bf3 Qf8',
           di: 'El alfil sale a f3: defiende el peón de d5 y deja libre la columna e para las torres. La dama negra se retira a f8.',
           hacer: [{ flecha: ['e2', 'f3'] }],
+          variantes: [
+            {
+              nombre: 'Una opción más tranquila',
+              san: 'h3 Nh7',
+              di: 'h3 también era posible, pero deja respirar a las negras. Stockfish prefiere Nxe5 (+2,6 contra +0,9).',
+            },
+          ],
         },
         {
           san: 'Nxe5 Bb7',
           di: 'El caballo de c4 captura el peón de e5 y recupera el peón perdido. Queda enorme en el centro. Las negras ponen el alfil en b7.',
           hacer: [{ marcar: ['e5'], tipo: 'sol' }],
-          variantes: [
-            {
-              nombre: 'Una opción más tranquila',
-              san: 'h3 Nh7',
-              di: 'h3 también era posible, pero deja respirar a las negras. Stockfish prefiere Nxe5 (+2,7 contra +1,1).',
-            },
-          ],
         },
         {
           san: 'Ndc4 Rad8',

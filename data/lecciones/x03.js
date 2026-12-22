@@ -102,7 +102,7 @@ export default {
         P.d4,
         {
           san: 'Bc4 Qf6',
-          di: 'Tu alfil apunta a f7. Las negras sacan la dama a f6, que ataca a f2 y a d4. Parece atrevida, pero ahí empieza el problema de la dama.',
+          di: 'Tu alfil apunta a f7. Las negras sacan la dama a f6: defiende su peón de d4 y presiona tu caballo de f3. Parece atrevida, pero ahí empieza el problema de la dama.',
           hacer: [{ marcar: ['f6'], tipo: 'pista' }, { flecha: ['c4', 'f7'] }],
         },
         {

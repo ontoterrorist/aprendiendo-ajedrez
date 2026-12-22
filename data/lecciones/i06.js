@@ -48,7 +48,7 @@ export default {
         },
         {
           san: 'Nc3 Bg7',
-          di: 'Tu alfil se instala en g7, en el costado del tablero y protegido por el peón de g6: eso se llama fianchetto. Desde allí mira toda la diagonal hasta la esquina a1.',
+          di: 'Tu alfil se instala en g7, detrás del peón de g6, en el borde del tablero: eso se llama fianchetto. Cuando se mueva tu caballo de f6, verá más lejos por la diagonal larga.',
           hacer: [{ flecha: ['g7', 'a1'] }],
         },
         {
@@ -144,7 +144,7 @@ export default {
         },
         {
           san: 'g3 Bg7',
-          di: 'Las blancas preparan su propio fianchetto con g3. Tú juegas Bg7 y ya tienes tu alfil en la diagonal larga, frente a frente con el suyo.',
+          di: 'Las blancas preparan su propio fianchetto con g3. Tú juegas Bg7 y tu alfil queda en la diagonal larga, la que llega hasta a1.',
           hacer: [{ flecha: ['g7', 'a1'] }],
         },
         {

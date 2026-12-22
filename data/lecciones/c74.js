@@ -1,4 +1,4 @@
-// Partida clásica 74: Tigran Petrosian – Yakov Estrin, 1968, 1-0 en 26 jugadas. Apertura Inglesa que termina en un ataque directo contra el rey: la torre y el alfil se sacrifican en la columna h.
+// Partida clásica 74: Tigran Petrosian – Yakov Estrin, 1968, 1-0 en 26 jugadas. Apertura Inglesa que termina en un ataque directo contra el rey: las dos torres se sacrifican en la columna h.
 // Elección documentada: es la única partida Petrosian – Estrin del índice. Fuente de las jugadas: archivo immortal_games.pgn (carpeta "Annotated Games - Mix Pack"), cabecera Event "?", White "Petrosian", Black "Estrin",
 // Date 1968.??.??, Result 1-0, 51 medias jugadas. La cabecera es pobre (sin lugar, sin ronda, sin nombres de pila), así que en la lección solo se dice "1968" y no se afirma dónde se jugó.
 // Los comentarios del PGN no se copian; las explicaciones son de Capi (originales, CC BY 4.0). La línea empieza en la jugada 9 (tras 8...Bg7), con fen, y llega a 26.Qh4, la última jugada del PGN (1-0).
@@ -14,7 +14,7 @@ export default {
     {
       tipo: 'portada',
       titulo: 'Petrosian – Estrin',
-      texto: '1968. Una torre y un alfil se sacrifican para atacar al rey.',
+      texto: '1968. Dos torres se sacrifican en la columna h para atacar al rey.',
       estado: 'contento',
     },
     {
@@ -25,7 +25,7 @@ export default {
       fen: 'r2nk1nr/pppq1pbp/3pb1p1/1P2p3/2P5/2NP1NP1/P3PPBP/R1BQK2R w KQkq - 3 9',
       lado: 'w',
       final: 'abandono',
-      intro: '1968: Tigran Petrosian, con blancas, ganó a Yakov Estrin en 26 jugadas. Empezamos en la jugada 9, de una Apertura Inglesa. Fíjate cómo las blancas abren la columna h y entregan una torre y un alfil para atacar al rey.',
+      intro: '1968: Tigran Petrosian, con blancas, ganó a Yakov Estrin en 26 jugadas. Empezamos en la jugada 9, de una Apertura Inglesa. Fíjate cómo las blancas abren la columna h y entregan dos torres para atacar al rey.',
       pasos: [
         {
           san: 'Ng5 e4',

@@ -88,9 +88,9 @@ export default {
           hacer: [{ flecha: ['d2', 'b4'] }],
           variantes: [
             {
-              nombre: '7…Nxe4?: la trampa de f7',
+              nombre: '7…Nxe4: sacrificio en f7',
               san: 'Nxe4 Bxb4 Nxb4 Bxf7+ Kxf7 Qb3+ d5 Ne5+',
-              di: 'Si las negras se llevan el peón, Bxb4 y luego Bxf7+ arrastran su rey al centro. Con Qb3+ y Ne5+ el caballo de b4 queda sin defensa y las blancas atacan con fuerza.',
+              di: 'Si las negras se llevan el peón, Bxb4 y luego Bxf7+ arrastran su rey al centro. Con Qb3+ y Ne5+ hay mucho juego, pero Stockfish la ve igualada: es una línea afilada, no una trampa que gane.',
             },
           ],
         },

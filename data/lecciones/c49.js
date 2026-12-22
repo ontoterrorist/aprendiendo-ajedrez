@@ -79,7 +79,7 @@ export default {
         },
         {
           san: 'Rh1 Qc7',
-          di: 'La torre vuelve a h1 y ataca a la dama, que se retira a c7. Las negras tienen dos peones de más, pero las piezas blancas están más activas.',
+          di: 'La torre vuelve a h1 y ataca a la dama, que se retira a c7. Las negras se llevaron dos peones, pero las piezas blancas están más activas.',
         },
         {
           san: 'Qb2 Qc5',

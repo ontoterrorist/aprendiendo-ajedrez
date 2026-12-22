@@ -90,7 +90,7 @@ export default {
           id: 's16-e5', tipo: 'mueve', modo: 'ajedrez',
           fen: '8/p5rp/4p3/1pk1K1PP/2p5/1P4R1/P4P2/8 w - - 3 37',
           objetivo: 'llega', pieza: 'g5', destino: 'g6', solucion: ['g5g6'],
-          enunciado: 'Colores cambiados. Empuja g6: ataca la torre y el peón de h7.',
+          enunciado: 'Colores cambiados. Empuja g6: ataca el peón de h7 y fuerza el cambio.',
           explicacion: 'g6 fuerza el cambio de peones. Es el golpe de la mayoría.',
           pistas: {
             'pieza-no-corresponde': 'Mueve el peón de g5, un paso adelante.',

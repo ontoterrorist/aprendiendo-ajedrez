@@ -128,7 +128,7 @@ export default {
         },
         {
           san: 'g3 Rf6',
-          di: 'El peón de g3 protege al alfil de f4. La torre negra de g6 va a f6 y también lo presiona.',
+          di: 'El peón de g3 protege al alfil de f4. La torre negra de g6 va a f6 y se prepara para empujar el peón a g5.',
         },
         {
           san: 'Qc5 g5',

@@ -30,7 +30,7 @@ export default {
       pasos: [
         {
           san: 'Qd2 Bf6',
-          di: 'La dama blanca se va a d2 y protege al alfil de f4. El alfil negro sale a f6, presiona el peón de d4 y mira hacia las casillas blancas del flanco del rey.',
+          di: 'La dama blanca se va a d2 y protege al alfil de f4. El alfil negro sale a f6, presiona el peón de d4 y mira hacia g5 y h4, en el flanco del rey.',
         },
         {
           san: 'Rc1 Rc8',

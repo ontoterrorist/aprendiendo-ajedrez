@@ -70,7 +70,7 @@ export default {
         },
         {
           san: 'h3 Rab8',
-          di: 'El peón de h3 también le da aire al rey blanco. Spassky pone una torre en b8 para defender el peón de b7.',
+          di: 'El peón de h3 también le da aire al rey blanco. Spassky pone una torre en b8 para defender el peón de b6.',
         },
         {
           san: 'a5 Rb7',

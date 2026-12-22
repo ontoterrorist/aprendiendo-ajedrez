@@ -135,7 +135,7 @@ export default {
         },
         {
           san: 'c5',
-          di: 'c5 ataca el peón de d6. Las negras pueden defenderse con Rd7; pero si toman con la torre, ¡dejan sin protección el peón de h7!',
+          di: 'c5 ataca el peón de d6. Las negras pueden defenderse con Rd7; pero si toman con la torre, ¡llega Rxh7+ y el ataque es decisivo!',
           hacer: [{ flecha: ['c5', 'd6'] }, { marcar: ['h7'], tipo: 'zona' }],
           variantes: [
             {

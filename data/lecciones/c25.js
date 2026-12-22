@@ -130,7 +130,7 @@ export default {
         },
         {
           san: 'Nb5 Ne8',
-          di: '¡Nb5! La mejor jugada: el caballo ataca el peón de d6 y los de a7 y c7. Anderssen defiende d6 con el caballo de e8.',
+          di: '¡Nb5! La mejor jugada: el caballo ataca el peón de d6 y el de a7. Anderssen defiende d6 con el caballo de e8.',
           hacer: [{ flecha: ['b5', 'd6'] }, { flecha: ['b5', 'a7'] }],
         },
         {
@@ -181,7 +181,7 @@ export default {
         id: 'c25-e2', tipo: 'mueve', modo: 'ajedrez',
         fen: 'r2k1bnr/pp4qp/3pBn2/2pP4/5Bp1/2N2pP1/PPP2K1P/R2QR3 w - - 0 23',
         objetivo: 'llega', pieza: 'c3', destino: 'b5', solucion: ['c3b5'],
-        enunciado: 'Tu caballo de c3 puede saltar a una casilla desde donde ataca el peón de d6 y los peones de a7 y c7.',
+        enunciado: 'Tu caballo de c3 puede saltar a una casilla desde donde ataca los peones de d6 y de a7.',
         explicacion: 'Nb5! mira a d6, a7 y c7 y obliga a las negras a defenderse. Es la mejor jugada.',
         pistas: { 'no-cumple-objetivo': 'El caballo de c3 salta a b5.', 'pieza-no-corresponde': 'Usa el caballo de c3.' },
       },

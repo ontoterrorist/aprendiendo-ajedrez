@@ -45,7 +45,7 @@ export default {
             {
               nombre: '¿Y si 5…dxe5?',
               san: 'dxe5 Qxg4',
-              di: 'Si las negras comen el caballo, Qxg4: las blancas ganan el alfil. Una pieza de ventaja y todo sale bien.',
+              di: 'Si comen el caballo, Qxg4 gana el alfil negro y las blancas quedan con un peón más y mejor juego.',
             },
           ],
         },

@@ -137,21 +137,21 @@ export default {
     },
     {
       tipo: 'explicacion',
-      fen: '7k/5K2/8/8/8/8/8/Q7 w - - 0 1',
+      fen: '7k/5K2/8/8/8/8/8/3Q4 w - - 0 1',
       modo: 'suelta',
       pasos: [
-        { di: 'También se da mate con dama y rey contra rey solo.', hacer: [{ marcar: ['f7', 'a1'], tipo: 'sol' }] },
+        { di: 'También se da mate con dama y rey contra rey solo.', hacer: [{ marcar: ['f7', 'd1'], tipo: 'sol' }] },
         { di: 'Tu rey ayuda: vigila casillas del rival.', hacer: [{ limpiar: true }, { marcar: ['e8', 'f8', 'g8', 'g7', 'g6'], tipo: 'zona', cada: 60 }] },
-        { di: 'La dama llega a h1 y vigila toda la columna h.', hacer: [{ limpiar: true }, { mover: ['a1', 'h1'] }, { marcar: 'linea:h2-h7', tipo: 'x', cada: 60 }] },
+        { di: 'La dama llega a h1 y vigila toda la columna h.', hacer: [{ limpiar: true }, { mover: ['d1', 'h1'] }, { marcar: 'linea:h2-h7', tipo: 'x', cada: 60 }] },
         { di: 'Rey y dama juntos cierran todas las salidas.', hacer: [{ marcar: 'h8', tipo: 'sol' }] },
       ],
     },
     {
       tipo: 'tuTurno',
       ejercicio: mate(
-        'u10-e5', '7k/5K2/8/8/8/8/8/Q7 w - - 0 1', ['a1h1', 'a1g7'],
+        'u10-e5', '7k/5K2/8/8/8/8/8/3Q4 w - - 0 1', ['d1h1', 'd1h5'],
         'Da jaque mate con la dama. Tu rey ayuda.',
-        'En h1 o en g7 hay mate. Tu rey cierra g8 y g7.',
+        'En h1 o en h5 hay mate. Tu rey cierra g8 y g7.',
       ),
     },
     {
@@ -172,9 +172,9 @@ export default {
           'En f8 hay jaque. En f7 no habría jaque y el rey quedaría ahogado.',
         ),
         mate(
-          'u10-d6', 'k7/8/1K6/8/8/8/8/7Q w - - 0 1', ['h1b7', 'h1h8'],
+          'u10-d6', 'k7/8/1K6/8/8/2Q5/8/8 w - - 0 1', ['c3c8', 'c3h8'],
           'Da jaque mate. Hay dos formas de hacerlo.',
-          'La dama da jaque en b7 o en h8. Tu rey cierra las salidas.',
+          'La dama da jaque mate en c8 o en h8. Tu rey cierra las salidas.',
         ),
         mate(
           'u10-d7', '3k4/8/3K4/8/8/8/8/6Q1 w - - 0 1', ['g1g8'],

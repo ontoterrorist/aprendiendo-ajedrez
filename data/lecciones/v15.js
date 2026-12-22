@@ -152,7 +152,7 @@ export default {
           hacer: [{ marcar: ['e2'], tipo: 'zona' }],
           variantes: [
             { nombre: '¿Y si 10…Bd7?', san: 'Bd7 Bf3 Nc6 Bxc6 Bxc6 Nxc6 bxc6',
-              di: 'Con Bd7 cambias el caballo de e5 por el tuyo, y tras los cambios tu peón queda doblado en c6.' },
+              di: 'Con Bd7 vienen muchos cambios: caballos y alfiles se van y tu peón de b recaptura en c6. Queda un final tranquilo y muy parejo.' },
           ] },
         { san: 'Nbd7',
           di: 'Nbd7 desarrolla tu último caballo y ataca al caballo de e5. Las blancas tienen que decidir qué hacer con él.',
@@ -308,7 +308,7 @@ export default {
         {
           id: 'v15-e3', tipo: 'mueve', modo: 'ajedrez', fen: ESPEJO_ANTES_C5,
           objetivo: 'llega', pieza: 'c2', destino: 'c4', solucion: ['c2c4'],
-          enunciado: 'Golpea el centro blanco: avanza el peón de c dos casillas.',
+          enunciado: 'Golpea el centro negro: avanza el peón de c dos casillas.',
           explicacion: 'c5 en la partida real: es la jugada clave del gambito.',
           pistas: { 'no-cumple-objetivo': 'El peón de c salta dos casillas y mira al centro rival.' },
         },

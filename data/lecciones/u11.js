@@ -150,10 +150,10 @@ export default {
           pistas: { 'ahogado-pedia-mate': PISTA_AHOGADO, 'no-cumple-objetivo': PISTA_NO_MATE },
         },
         {
-          id: 'u11-d3', tipo: 'mueve', modo: 'ajedrez', fen: '7k/8/6K1/8/8/8/8/Q7 w - - 0 1',
-          objetivo: 'mate1', solucion: ['a1a8', 'a1g7'], revisaDefensa: false,
+          id: 'u11-d3', tipo: 'mueve', modo: 'ajedrez', fen: '7k/8/6K1/8/8/Q7/8/8 w - - 0 1',
+          objetivo: 'mate1', solucion: ['a3a8', 'a3f8'], revisaDefensa: false,
           enunciado: 'Da mate en una jugada. Hay dos formas. ¡Y dos de ahogar!',
-          explicacion: 'Dama a a8 o dama a g7 dan mate. Dama a a2 ahoga.',
+          explicacion: 'Dama a a8 o dama a f8 dan mate. Dama a b3 ahoga.',
           pistas: { 'ahogado-pedia-mate': PISTA_AHOGADO, 'no-cumple-objetivo': PISTA_NO_MATE },
         },
         {

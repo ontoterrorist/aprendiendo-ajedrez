@@ -64,7 +64,7 @@ export default {
         },
         {
           san: 'Nxe4 Rxe4',
-          di: 'Cambian los caballos. La torre negra se come el peón y queda muy activa en medio del tablero.',
+          di: 'Cambian los caballos: Nxe4 y la torre negra recupera con Rxe4. Ahora la torre queda muy activa en medio del tablero.',
         },
         {
           san: 'Bf3 Re6',

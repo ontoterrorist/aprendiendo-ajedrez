@@ -1,6 +1,6 @@
 // Partida clásica 20: Anand – Carlsen, Campeonato del Mundo, Chennai 2013, partida 9 (21 de noviembre). Nimzo-India con 4.f3 y un peón de b que corona.
 // Elección documentada: del match de 2013 (Carlsen ganó 6½–3½ con victorias en las partidas 5, 6 y 9) me quedo con la 9
-// por tres razones: (1) fue la que le aseguró el título a Carlsen (21 de noviembre de 2013); (2) dura solo 28 jugadas, y se ve entera
+// por tres razones: (1) le dejó a Carlsen a medio punto del título (21 de noviembre de 2013; lo aseguró al día siguiente con tablas); (2) dura solo 28 jugadas, y se ve entera
 // hasta el abandono; (3) enseña una idea clarísima para niños: un peón pasado que corre a coronar mientras el rival ataca el rey.
 // La 5 (victoria de Carlsen con blancas, 2013.11.15) es un final de 58 jugadas, demasiado largo para memorizar.
 // Fuentes: explorador de maestros de Lichess (id MXF8wCPS: "WCh 2013", Chennai IND, 2013.11.21, ronda 9, Anand 0-1 Carlsen) y PGN de la carpeta de Eric
@@ -16,7 +16,7 @@ export default {
     {
       tipo: 'portada',
       titulo: 'Carlsen – Anand',
-      texto: 'Chennai, 2013. Un peón que corre a coronar y un campeón nuevo.',
+      texto: 'Chennai, 2013. Un peón que corre a coronar y un título a medio punto.',
       estado: 'contento',
     },
     {
@@ -26,7 +26,7 @@ export default {
       cabecera: 'Anand – Carlsen · Chennai, 2013 (partida 9)',
       lado: 'b',
       final: 'abandono',
-      intro: 'En el Campeonato del Mundo de 2013, Magnus Carlsen jugó con negras contra Viswanathan Anand y ganó en 28 jugadas. Con esta victoria ganó el match y se coronó campeón. ¡Fíjate en el peón de b!',
+      intro: 'En el Campeonato del Mundo de 2013, Magnus Carlsen jugó con negras contra Viswanathan Anand y ganó en 28 jugadas. Con esta victoria quedó a medio punto del título, que aseguró al día siguiente. ¡Fíjate en el peón de b!',
       pasos: [
         {
           san: 'd4 Nf6',
@@ -54,7 +54,7 @@ export default {
         },
         {
           san: 'cxd5 exd5',
-          di: 'Se cambian peones. El peón de e6 captura y las negras tienen un centro firme en d5. Los peones doblados de las blancas siguen siendo débiles.',
+          di: 'Se cambian peones. El peón de e6 captura y las negras tienen un centro firme en d5. Los peones blancos de a3 y c3 quedan algo flojos.',
         },
         {
           san: 'e3 c4',
@@ -144,7 +144,7 @@ export default {
         },
         {
           san: 'Nf1 Qe1',
-          di: 'El caballo bloquea el jaque y Carlsen juega Qe1, que clava el caballo y amenaza mucho. Con dos damas contra una, las blancas se rinden. Carlsen es campeón del mundo.',
+          di: 'El caballo bloquea el jaque y Carlsen juega Qe1, que clava el caballo y amenaza mucho. Con dos damas contra una, las blancas se rinden. Carlsen ya casi es campeón del mundo.',
         },
       ],
     },

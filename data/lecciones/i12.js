@@ -73,7 +73,7 @@ export default {
         },
         {
           san: 'Nf3 Bg7',
-          di: 'Caballo a f3 y tu alfil se instala en g7, protegido por el peón de g6. Desde allí presiona el centro blanco y vigila la diagonal larga.',
+          di: 'Caballo a f3 y tu alfil se instala en g7, detrás del peón de g6. Cuando se abra el centro, su diagonal larga presionará el centro blanco.',
           hacer: [{ flecha: ['g7', 'a1'] }],
         },
         {
@@ -95,7 +95,7 @@ export default {
         },
         {
           san: 'a4 Nbd7',
-          di: 'a4 gana espacio y frena el avance b5. Tú sacas el caballo de b8 a d7: apoya e5 y no estorba a tu alfil de c8.',
+          di: 'a4 gana espacio y frena el avance b5. Tú sacas el caballo de b8 a d7: apoya e5, aunque tapa un poco a tu alfil de c8.',
           hacer: [{ flecha: ['d7', 'e5'] }],
           variantes: [
             {

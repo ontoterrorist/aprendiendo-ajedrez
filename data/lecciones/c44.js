@@ -99,7 +99,7 @@ export default {
         },
         {
           san: 'Nb1 Bb5',
-          di: 'El caballo blanco tiene que retirarse a b1, y queda en un rincón. Nimzowitsch saca el alfil a b5 y ataca a la torre de f1.',
+          di: 'El caballo blanco tiene que retirarse a b1, y queda en un rincón. Nimzowitsch saca el alfil a b5: apunta al peón de e2, con la torre de f1 detrás.',
         },
         {
           san: 'Rg1 Bd6',

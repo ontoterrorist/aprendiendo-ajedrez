@@ -87,7 +87,7 @@ export default {
         },
         {
           san: 'Qxe4 Be6',
-          di: 'La dama blanca recupera en e4 y queda en el centro. El alfil negro sale a e6, protegiendo su peón de d6.',
+          di: 'La dama blanca recupera en e4 y queda en el centro. El alfil negro sale a e6 y tapa la columna e: así la dama no ataca al alfil de e7.',
         },
         {
           san: 'Rf3 Qc6',
@@ -134,7 +134,7 @@ export default {
         },
         {
           san: 'Ra7 Bc7',
-          di: 'La torre captura en a7 y queda otra vez en la séptima fila. Larsen pone el alfil en c7, una casilla segura.',
+          di: 'La torre se va a a7 y ataca el peón de a5, otra vez en la séptima fila. Larsen pone el alfil en c7, una casilla segura.',
           hacer: [{ marcar: ['a7'], tipo: 'sol' }],
         },
       ],

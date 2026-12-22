@@ -322,7 +322,7 @@ export default {
         fen: ESPEJO_TRAMPA_RUY,
         objetivo: 'llega', pieza: 'd5', destino: 'e5', solucion: ['d5e5'],
         enunciado: 'La trampa de la Ruy López, vista al revés. Con tu dama, ¡gana el peón de e5 dando jaque!',
-        explicacion: 'Qxe5+ gana un peón con jaque: así caen las blancas en la trampa.',
+        explicacion: 'Qxe5+ gana un peón con jaque: así caen las negras en esta trampa.',
         pistas: { 'no-cumple-objetivo': 'Tu dama de d5 está atacada. Úsala para comer un peón con jaque.' },
       },
     },

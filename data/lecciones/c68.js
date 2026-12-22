@@ -54,7 +54,7 @@ export default {
         },
         {
           san: 'O-O dxc3',
-          di: 'Fischer enroca y deja que las negras tomen otro peón. Las blancas tienen dos peones menos, pero muchas piezas listas.',
+          di: 'Fischer enroca y deja que las negras tomen otro peón. Las blancas tienen tres peones menos, pero muchas piezas listas.',
         },
         {
           san: 'Qb3 Qe7',
@@ -72,7 +72,7 @@ export default {
         },
         {
           san: 'exd5 Ne5',
-          di: 'El peón recupera en d5, y ahora las blancas ocupan más espacio. El caballo de c6 salta a e5 y ataca a la dama y al alfil.',
+          di: 'El peón recupera en d5, y ahora las blancas ocupan más espacio. El caballo de c6 salta a e5 y ataca al alfil de c4 y al caballo de f3.',
         },
         {
           san: 'Nxe5 Qxe5',

@@ -192,7 +192,7 @@ export default {
         fen: '3r4/p2r2pp/8/2Qp4/k2P4/4qB1P/P5PK/8 w - - 2 31',
         objetivo: 'llega', pieza: 'f3', destino: 'd1', solucion: ['f3d1'],
         enunciado: 'Colores cambiados: eres Lasker (con blancas). Con una jugada de alfil con jaque se acaba la partida. ¿Cuál?',
-        explicacion: 'Bd1+: el alfil da jaque desde la diagonal larga. Si la dama blanca lo tapa, la capturas y es jaque mate.',
+        explicacion: 'Bd1+: el alfil da jaque a distancia. Si la dama rival lo tapa, la capturas y es jaque mate.',
         pistas: { 'no-cumple-objetivo': 'Lleva el alfil de f3 por la diagonal hasta d1: es jaque al rey de a4.' },
       },
     },

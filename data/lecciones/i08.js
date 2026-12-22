@@ -162,8 +162,8 @@ export default {
         },
         {
           san: 'b6 e4',
-          di: 'Las negras preparan su alfil en b7 con b6. Tú das el golpe central: e4 abre el tablero y libera la diagonal de tu alfil de g2.',
-          hacer: [{ flecha: ['e2', 'e4'] }, { flecha: ['g2', 'b7'] }],
+          di: 'Las negras preparan su alfil en b7 con b6. Tú das el golpe central: e4 gana espacio y abre el centro. Más adelante tu alfil de g2 tendrá más juego.',
+          hacer: [{ flecha: ['e2', 'e4'] }],
           variantes: [
             {
               nombre: '¿Y si 9…Bb7?',
@@ -243,7 +243,7 @@ export default {
           id: 'i08-e4', tipo: 'mueve', modo: 'ajedrez', fen: FEN_CERRADA,
           objetivo: 'llega', pieza: 'e2', destino: 'e4', solucion: ['e2e4'],
           enunciado: 'Hora de abrir el juego: avanza el peón de e dos casillas.',
-          explicacion: 'e4 abre la diagonal del alfil de g2 y gana espacio.',
+          explicacion: 'e4 gana espacio y abre el centro para tus piezas.',
           pistas: { 'no-cumple-objetivo': 'El peón central que sigue en casa debe dar el golpe.' },
         },
       ],

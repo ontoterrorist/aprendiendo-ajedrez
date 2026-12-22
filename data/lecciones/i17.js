@@ -92,7 +92,7 @@ export default {
         },
         {
           san: 'Bg5',
-          di: 'Tu alfil sale a g5 y clava el caballo de f6: ahora no puede moverse sin dejar al rey sin protección.',
+          di: 'Tu alfil sale a g5 y clava el caballo de f6 contra la dama de d8: si el caballo se mueve, tu alfil se come la dama.',
           hacer: [{ flecha: ['g5', 'f6'] }],
         },
         {

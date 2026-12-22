@@ -187,7 +187,7 @@ export default {
         id: 'c45-e3', tipo: 'mueve', modo: 'ajedrez',
         fen: '3r2k1/np2q1pp/p7/3Rpp2/1P6/P5PP/5PB1/2Q3K1 w - - 0 32',
         objetivo: 'llega', destino: 'c5', pieza: 'c1', solucion: ['c1c5'],
-        enunciado: 'Colores cambiados: tu dama puede atacar a la dama rival y a la torre a la vez. ¡Llévala a c5!',
+        enunciado: 'Colores cambiados: tu dama puede atacar a la dama rival, y tu torre ya apunta a su torre. ¡Llévala a c5!',
         explicacion: 'Qc5 ataca a la dama; si la cambian, tu torre captura con jaque. Es la mejor, según el motor.',
         pistas: { 'no-cumple-objetivo': 'Sube la dama por la columna c hasta c5.', 'pieza-no-corresponde': 'Usa la dama de c1.' },
       },

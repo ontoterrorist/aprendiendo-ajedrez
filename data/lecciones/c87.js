@@ -32,7 +32,7 @@ export default {
       pasos: [
         {
           san: 'Bc2 exd4',
-          di: 'El alfil se retira a c2 y mira hacia h7. Karpov cambia su peón de e5 por el de d4 y abre el centro.',
+          di: 'El alfil se retira a c2, detrás de su peón de e4. Karpov cambia su peón de e5 por el de d4 y abre el centro.',
         },
         {
           san: 'cxd4 Nb4',
@@ -105,7 +105,7 @@ export default {
         },
         {
           san: 'h5 Kf7',
-          di: 'Timman empuja h5 para ganar más espacio. Karpov acerca el rey al centro: en un final sin damas, el rey puede ser una pieza activa.',
+          di: 'Timman empuja h5 para ganar más espacio. Karpov acerca el rey al centro: allí queda más cerca de sus piezas.',
         },
         {
           san: 'Bc8 Ke7',

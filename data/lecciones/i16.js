@@ -174,7 +174,7 @@ export default {
         },
         {
           san: 'Bc4 Bh4+',
-          di: 'Tu alfil sale a c4 y apunta a f7. Las negras dan jaque con el alfil en h4: estás en jaque y tienes que mover tu rey.',
+          di: 'Tu alfil sale a c4 y apunta a f7. Las negras dan jaque con el alfil en h4: podrías capturarlo con el caballo, pero aquí lo mejor es mover el rey.',
           hacer: [{ flecha: ['h4', 'e1'] }, { marcar: ['e1'], tipo: 'x' }],
         },
         {

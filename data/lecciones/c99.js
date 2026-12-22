@@ -40,7 +40,7 @@ export default {
         },
         {
           san: 'Nc3 e6',
-          di: 'Otro caballo blanco sale. Anand abre la diagonal de su alfil de c8 empujando el peón a e6.',
+          di: 'Otro caballo blanco sale. Anand abre la diagonal de su alfil de f8 empujando el peón a e6.',
         },
         {
           san: 'e3 Nbd7',
@@ -138,7 +138,7 @@ export default {
         fen: 'r1b2rk1/1pq1b1pp/p1n5/3p1pN1/1PB5/4P3/PB1N1PPn/2RQ1RK1 w - - 2 16',
         objetivo: 'llega', pieza: 'd2', destino: 'e4', solucion: ['d2e4'],
         enunciado: 'Colores cambiados: eres Anand y juegas con blancas. ¡Salta con el caballo de d2 a e4!',
-        explicacion: 'Nde5: el caballo salta al centro y crea amenazas. Es la mejor jugada para el motor.',
+        explicacion: 'Ne4: el caballo salta al centro y crea amenazas. Es la mejor jugada para el motor.',
         pistas: {
           'pieza-no-corresponde': 'Mueve el caballo de d2.',
           'no-cumple-objetivo': 'Lleva el caballo de d2 a e4.',
@@ -152,7 +152,7 @@ export default {
         fen: 'r1b2rk1/1pq3pp/p1n5/3p1pb1/1PB1N3/4P3/PB3PPn/2RQ1RK1 w - - 0 17',
         objetivo: 'llega', pieza: 'c4', destino: 'd5', solucion: ['c4d5'],
         enunciado: 'Colores cambiados: eres Anand. Tu alfil de c4 puede capturar en d5 y dar jaque. ¡Hazlo!',
-        explicacion: 'Bxd4+: el alfil gana un peón con jaque. Es la mejor jugada para el motor.',
+        explicacion: 'Bxd5+: el alfil gana un peón con jaque. Es la mejor jugada para el motor.',
         pistas: {
           'pieza-no-corresponde': 'Mueve el alfil de c4.',
           'no-cumple-objetivo': 'Lleva el alfil de c4 a d5, capturando un peón.',
@@ -166,7 +166,7 @@ export default {
         fen: 'r1b2r1k/1pq3pp/p1n5/3B1pN1/1P6/4P3/PB3PP1/2RQ1nK1 w - - 0 19',
         objetivo: 'llega', pieza: 'f2', destino: 'f4', solucion: ['f2f4'],
         enunciado: 'Colores cambiados: el caballo rival se comió tu torre. No lo captures: ¡empuja el peón de f2 a f4!',
-        explicacion: 'f5: prepara la dama a f6 y deja al caballo rival en apuros. Es la mejor según el motor.',
+        explicacion: 'f4: prepara la dama a f3 y deja al caballo rival en apuros. Es la mejor según el motor.',
         pistas: {
           'pieza-no-corresponde': 'Mueve el peón de f2.',
           'no-cumple-objetivo': 'Avanza el peón de f2 dos casillas, a f4.',

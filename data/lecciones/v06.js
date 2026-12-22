@@ -156,7 +156,7 @@ export default {
           di: 'Bd3 vuelve a mirar al flanco del rey. Tú juegas c5: el golpe central de siempre, que abre la diagonal del alfil de b7 y presiona d4.',
           hacer: [{ flecha: ['c5', 'd4'] }, { flecha: ['b7', 'g2'] }] },
         { san: 'Be4 Rb8',
-          di: 'Be4 apunta a tu alfil de b7. Tu torre va a b8 para proteger b6 y mantener el plan: ya está listo el cambio de piezas.',
+          di: 'Be4 apunta a b7, la casilla donde irá tu alfil. Tu torre va a b8 para proteger b6 y mantener el plan: ya está listo el cambio de piezas.',
           hacer: [{ flecha: ['e4', 'b7'] }] },
         { san: 'Qc2 Nf6',
           di: 'La dama blanca se une al alfil de e4. Tu caballo vuelve a f6 y ofrece cambiarse por el alfil de e4: sigues simplificando y no te dejas arrinconar.',

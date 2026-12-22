@@ -36,7 +36,7 @@ export default {
       tipo: 'tuTurno',
       ejercicio: {
         id: 's20-e1', tipo: 'toca', modo: 'ajedrez', fen: PEONES_EN_7,
-        objetivo: 'toca', acepta: { lista: ['f7', 'h7'] }, solucion: ['f7'],
+        objetivo: 'toca', acepta: { lista: ['f7'] }, solucion: ['f7'],
         enunciado: 'Toca el peón negro que tu torre de b7 ataca primero.',
         explicacion: 'La torre ve la fila 7. El primer peón que se encuentra es el de f7.',
         pistas: { 'toca-otra': 'Sigue la fila 7 desde tu torre hacia la derecha. ¿Qué peón aparece primero?' },
@@ -74,7 +74,7 @@ export default {
       ejercicio: {
         id: 's20-e4', tipo: 'toca', modo: 'ajedrez',
         fen: 'r4k2/2R1R3/p2r2p1/3n1p2/1P1p1P1p/3B4/P2K2PP/8 w - - 4 32',
-        objetivo: 'toca', acepta: { lista: ['c7', 'e7'] }, solucion: ['c7'],
+        objetivo: 'toca', acepta: { lista: ['c7'] }, solucion: ['c7'],
         enunciado: 'Dos torres blancas están en la fila 7. Toca la de la izquierda.',
         explicacion: 'Las torres de c7 y e7 vigilan toda la fila. Se protegen entre ellas.',
         pistas: { 'toca-otra': 'Busca las torres blancas en la fila 7, la penúltima. Una es de la columna c.' },

@@ -123,8 +123,8 @@ export default {
         },
         {
           san: 'Rd7 Qb5',
-          di: '¡La torre llega a la séptima fila! Ataca al alfil de b7 y al peón de f7. Stockfish prefiere esta jugada. La dama negra se va a b5.',
-          hacer: [{ flecha: ['d1', 'd7'] }, { marcar: ['f7'], tipo: 'objetivo' }],
+          di: '¡La torre llega a la séptima fila! Ataca al alfil de b7 y molesta a los peones negros. Stockfish prefiere esta jugada. La dama negra se va a b5.',
+          hacer: [{ flecha: ['d1', 'd7'] }, { marcar: ['b7'], tipo: 'objetivo' }],
         },
         {
           san: 'Qd2 Bd5',

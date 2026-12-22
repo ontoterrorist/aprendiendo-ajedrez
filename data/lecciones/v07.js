@@ -270,8 +270,8 @@ export default {
           di: 'El caballo blanco se retira a f1 para reagrupar sus piezas. Tú juegas b5: atacas la dama y avanzas tu mayoría del flanco de dama.',
           hacer: [{ flecha: ['b5', 'a4'] }] },
         { san: 'Qd1 Bc4',
-          di: 'La dama se retira. Tu alfil salta a c4 y ataca al caballo de f1. Posición activa y equilibrada: tus peones de b y c y tu alfil dominan el flanco de dama.',
-          hacer: [{ flecha: ['c4', 'f1'] }] },
+          di: 'La dama se retira. Tu alfil salta a c4 y presiona el peón de e2. Posición activa y equilibrada: tus peones de b y c y tu alfil dominan el flanco de dama.',
+          hacer: [{ flecha: ['c4', 'e2'] }] },
       ],
     },
     {

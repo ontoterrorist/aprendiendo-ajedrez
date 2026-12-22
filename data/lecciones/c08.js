@@ -61,8 +61,8 @@ export default {
         },
         {
           san: 'Qd8+ Kxd8',
-          di: '¡La dama se regala! Qd8+ es jaque y la protege la torre de d1. El rey negro tiene que comerla: ninguna otra pieza negra llega a d8.',
-          hacer: [{ flecha: ['d3', 'd8'] }, { marcar: ['d1'], tipo: 'luz' }],
+          di: '¡La dama se regala! Qd8+ es jaque y el rey negro puede comerla: ninguna otra pieza negra llega a d8. Pero así el alfil de d2 se va a destapar a la torre.',
+          hacer: [{ flecha: ['d3', 'd8'] }],
         },
         {
           san: 'Bg5+',
@@ -90,7 +90,7 @@ export default {
         fen: 'rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9',
         objetivo: 'llega', destino: 'd8', solucion: ['d3d8'],
         enunciado: 'Las negras se comieron tu caballo. Mira la columna d: ¡regala la dama con jaque!',
-        explicacion: 'Qd8+ es jaque, la torre de d1 la protege y el rey tiene que comérsela. Así empieza el mate.',
+        explicacion: 'Qd8+ es jaque y el rey se la come. Así el alfil de d2 podrá destapar a la torre de d1.',
         pistas: { 'no-cumple-objetivo': 'Lleva la dama al final de la columna d, hasta d8.' },
       },
     },
