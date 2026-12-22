@@ -1,5 +1,5 @@
 // Accesorios de Capi (15), en pixel art (assets/accesorios/*.png, hechos con tools/arte/accesorios.px.js).
-// Cada capa mide 40x48 px, igual que Capi, y se dibuja a 5x en el viewBox 200x240: encajan sin ajustes.
+// Cada capa mide 40x48 px y se dibuja a 5x en el viewBox 200x240 (Capi mide 80x96 y va a 2,5x); ver AJUSTES.
 //   detras  -> va DETRÁS del cuerpo (capa, trono, mochila...)
 //   delante -> va encima de todo (escudo, botas, espada...)
 //   cabeza  -> piezas de la cabeza (gorros, gafas, antifaz). Se entregan dentro de `delante`,
@@ -32,8 +32,11 @@ export const ACCESORIO_IDS = Object.keys(CAPAS);
 
 const PARTES_BASE = ['detras', 'delante', 'cabeza'];
 
-const imagen = (id, parte) =>
-  `<image href="${new URL(`../../assets/accesorios/${id}-${parte}.png`, import.meta.url).href}" x="0" y="0" width="200" height="240" preserveAspectRatio="none"/>`;
+/** Corrimiento [x, y] en el viewBox para que calce con la cara de Capi (el arte del accesorio no cambia). */
+const AJUSTES = { antifaz: [-5, 20], gafas: [0, 18], botas: [0, -30] };
+
+const imagen = (id, parte, [x, y] = AJUSTES[id] ?? [0, 0]) =>
+  `<image href="${new URL(`../../assets/accesorios/${id}-${parte}.png`, import.meta.url).href}" x="${x}" y="${y}" width="200" height="240" preserveAspectRatio="none"/>`;
 
 /** Grupo SVG con clase, sin eventos de puntero, con la capa `parte` del accesorio (o vacío si no la tiene). */
 function grupo(id, parte, subclase = '') {
