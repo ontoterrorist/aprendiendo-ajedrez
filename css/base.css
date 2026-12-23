@@ -136,3 +136,7 @@ a.boton { color: inherit; text-decoration: none; } /* un enlace con forma de bot
 .solo-lectores {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
+
+/* Sin zoom por doble toque (iPhone): al jugar se toca dos veces seguidas y la pantalla se agrandaba. Desplazar y pellizcar siguen igual.
+   Va con * (la regla más débil): los pan-y y none de cada pantalla mandan sobre esta. */
+* { touch-action: manipulation; }
