@@ -58,8 +58,46 @@
 .primos-final[hidden] { display: none; }
 .primos-nota { margin: 0; text-align: center; font-size: 0.9rem; color: var(--tinta-suave); }
  
-/* Con la partida en curso, en pantallas bajas (celular apaisado) el tablero necesita el alto que ocupa la barra de arriba. */ 
- 
- 
-/* Apaisado: tres filas del alto de su contenido y una cuarta que se lleva el resto, para que el tablero ocupe todo el alto aunque haya poco texto al lado. */ 
-@media (min-aspect-ratio: 11/10) { .herr-con-tablero.primos-partida { grid-template-rows: repeat(3, min-content) minmax(0, 1fr); } } 
+/* Partida en celular vertical: el tablero sale solo del tamaño de la pantalla, nunca de lo que sobra. Antes se encogía o crecía con
+   cada frase del primo. Su globo tiene alto fijo (el texto largo se desplaza dentro) y el tablero usa todo el ancho que quepa. */
+@media (max-aspect-ratio: 11/10) {
+  .app[data-diapositiva="primos-partida"] {
+    --resto-partida: 204px; /* barra + estado + botones + separaciones */
+    --guia-partida: clamp(150px, calc(100dvh - 100vw - var(--resto-partida)), 210px);
+    --tam-pipo: clamp(52px, 8dvh, 72px);
+  }
+  .app[data-diapositiva="primos-partida"] .barra-titulo { font-size: 1.05rem; }
+  .app[data-diapositiva="primos-partida"] .guia { height: var(--guia-partida); overflow-y: auto; overscroll-behavior: contain; }
+  .app[data-diapositiva="primos-partida"] .globo { font-size: 1rem; }
+  /* Con botones en el globo (¿terminar la partida?), el primo cede su sitio para que quepan sin desplazar. */
+  .app[data-diapositiva="primos-partida"] .avatar:has(.globo-acciones:not(:empty)) .avatar-boton { display: none; }
+  .app[data-diapositiva="primos-partida"] .avatar:has(.globo-acciones:not(:empty)) .globo::before { display: none; }
+  .herr.primos-partida { padding: 2px 6px 8px; gap: 8px; }
+  .primos-partida .herr-estado { flex: none; font-size: 0.95rem; line-height: 1.3; }
+  .primos-partida > .herr-tablero { flex: none; container-type: normal; }
+  .primos-partida .tablero { width: min(100%, 600px, calc(100dvh - var(--resto-partida) - var(--guia-partida))); }
+}
+/* Celular vertical bajito: se quita la línea de estado para que el tablero siga a todo el ancho. */
+@media (max-aspect-ratio: 11/10) and (max-height: 700px) {
+  .app[data-diapositiva="primos-partida"] { --resto-partida: 180px; }
+  .primos-partida .primo-cita { display: none; }
+  .primos-partida .herr-estado, .primos-partida .primos-nota { display: none; }
+}
+/* Al terminar, Pista y Terminar ya no sirven: su sitio es para la revancha, y el globo (ya corto) deja el alto que le sobra. */
+@media (max-aspect-ratio: 11/10) {
+  .app[data-diapositiva="primos-partida"]:has(.primos-final:not([hidden])) .guia { height: 100px; }
+  .app[data-diapositiva="primos-partida"] .primos-final .boton,
+  .app[data-diapositiva="primos-partida"] .globo-acciones .boton { min-height: 48px; padding: 4px 10px; font-size: 0.95rem; }
+}
+.primos-partida:has(> .primos-final:not([hidden])) > .herr-barra { display: none; }
+
+/* Celular apaisado: sin barra de arriba y con las columnas de los lados angostas, para que el tablero ocupe todo el alto. */
+@media (min-aspect-ratio: 11/10) and (max-height: 480px) {
+  .app[data-diapositiva="primos-partida"] { grid-template-columns: minmax(0, 1fr) clamp(200px, 28vw, 300px); }
+  .app[data-diapositiva="primos-partida"] .barra { display: none; }
+  .primos-partida .primo-cita { display: none; }
+  .herr.herr-con-tablero.primos-partida { grid-template-columns: minmax(0, 1fr) minmax(110px, 150px); padding: 4px 4px 10px; }
+  .herr.primos-partida > .herr-tablero { align-self: start; height: calc(100dvh - 26px); position: sticky; top: 0; }
+}
+/* Apaisado: tres filas del alto de su contenido y una cuarta que se lleva el resto, para que el tablero ocupe todo el alto aunque haya poco texto al lado. */
+@media (min-aspect-ratio: 11/10) { .herr-con-tablero.primos-partida { grid-template-rows: repeat(3, min-content) minmax(0, 1fr); } }
