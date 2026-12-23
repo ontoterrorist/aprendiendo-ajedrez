@@ -170,6 +170,7 @@ export async function mostrarPrimos(app) {
 
     const { tablero, caja } = crearCajaTablero({ ...app, animar: app.animar() }, undefined);
     caja.classList.add('herr-tablero');
+    tablero.orientar(color === 'b'); // con negras, el niño ve sus piezas abajo
     const estado = h('p', { class: 'herr-estado', 'aria-live': 'polite' }, T.jugando(primo.nombre, color));
     const final = h('div', { class: 'primos-final', hidden: true });
     const botones = {
