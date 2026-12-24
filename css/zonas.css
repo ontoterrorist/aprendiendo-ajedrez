@@ -13,6 +13,7 @@
 /* el tono de cada zona: lo comparten las pestañas del mapa y los mosaicos de la portada (css/inicio.css) */
 [data-zona="superaventura"] { --zona: #ff7a7a; }
 [data-zona="tacticas"] { --zona: #ff9f43; }
+[data-zona="supertacticas"] { --zona: #ffc53d; }
 [data-zona="aperturas"] { --zona: #6a9bff; }
 [data-zona="intermedias"] { --zona: #9d8cff; }
 [data-zona="avanzadas"] { --zona: #d48cff; }

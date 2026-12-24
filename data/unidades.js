@@ -13,6 +13,7 @@ export const ZONAS = [
     saludo: 'Aquí ya no basta con mover piezas: hay que hacer planes. ¡Vamos, que tú puedes!',
   },
   { id: 'tacticas', nombre: 'Tácticas', icono: 'rayo', libre: true, etiqueta: (n) => `Táctica ${n}`, saludo: 'Aquí se afilan los ojos: cada isla es un truco. Elige la que quieras.' },
+  { id: 'supertacticas', nombre: 'Súper tácticas', icono: 'fuego', libre: true, etiqueta: (n) => `Súper táctica ${n}`, saludo: 'Nivel avanzado: combinaciones de verdad. Piensa dos jugadas antes de mover.' },
   // Las aperturas van por niveles (básico, intermedio, avanzado) y las trampas aparte: cada nivel es una zona con su pestaña.
   { id: 'aperturas', nombre: 'Aperturas básicas', icono: 'libro', libre: true, etiqueta: (n) => `Básica ${n}`, saludo: 'Aperturas para empezar con buen pie: una idea clara y pocas jugadas. ¿Con cuál empezamos?' },
   { id: 'intermedias', nombre: 'Aperturas medias', icono: 'libro', libre: true, etiqueta: (n) => `Media ${n}`, saludo: 'Ahora con más variantes: el rival no siempre juega lo que esperas. ¡Prepárate!' },
@@ -90,6 +91,28 @@ const TACTICAS = [
   { id: 't04', titulo: 'Descubiertas', icono: 'magia' },
   { id: 't05', titulo: 'Mate del pasillo', icono: 'mate' },
   { id: 't06', titulo: 'Desviar y atraer', icono: 'balanza' },
+  { id: 't07', titulo: 'Jaque doble', icono: 'rayo' },
+  { id: 't08', titulo: 'Quita al defensor', icono: 'balanza' },
+  { id: 't09', titulo: 'Pieza atrapada', icono: 'candado' },
+  { id: 't10', titulo: 'Mate de la coz', icono: 'wn' },
+  { id: 't11', titulo: 'Pieza sobrecargada', icono: 'balanza' },
+  { id: 't12', titulo: 'Camino a la corona', icono: 'wp' },
+];
+
+// Súper tácticas: combinaciones de varias jugadas, para quien ya domina las tácticas.
+const SUPERTACTICAS = [
+  { id: 'z01', titulo: 'Jugada intermedia', icono: 'rayo' },
+  { id: 'z02', titulo: 'Interferencia', icono: 'balanza' },
+  { id: 'z03', titulo: 'Despeje', icono: 'magia' },
+  { id: 'z04', titulo: 'El molino', icono: 'wr' },
+  { id: 'z05', titulo: 'El regalo griego', icono: 'fuego' },
+  { id: 'z06', titulo: 'Mate de Anastasia', icono: 'mate' },
+  { id: 'z07', titulo: 'Mate árabe', icono: 'wr' },
+  { id: 'z08', titulo: 'Mate de Boden', icono: 'wb' },
+  { id: 'z09', titulo: 'Mate de las charreteras', icono: 'wq' },
+  { id: 'z10', titulo: 'Ahogado salvador', icono: 'tablas' },
+  { id: 'z11', titulo: 'La caza del rey', icono: 'fuego' },
+  { id: 'z12', titulo: 'La gran combinación', icono: 'trofeo' },
 ];
 
 // Aperturas básicas: una idea clara por isla. Con peones centrales (e4, d4, c4) o con fianchetto (alfil en g2/g7).
@@ -279,6 +302,7 @@ export const UNIDADES = [
   ...numerar('aventura', AVENTURA),
   ...numerar('superaventura', SUPERAVENTURA),
   ...numerar('tacticas', TACTICAS),
+  ...numerar('supertacticas', SUPERTACTICAS),
   ...numerar('aperturas', APERTURAS),
   ...numerar('intermedias', INTERMEDIAS),
   ...numerar('avanzadas', AVANZADAS),

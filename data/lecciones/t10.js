@@ -1,0 +1,122 @@
+// Táctica 10: Mate de la coz.
+// Posiciones comprobadas con Stockfish 17 (la jugada pedida es la mejor o igual de buena). Textos de Capi originales (CC BY 4.0).
+
+export default {
+  id: 't10',
+  numero: 10,
+  titulo: 'Mate de la coz',
+  diapositivas: [
+    {
+      tipo: 'portada',
+      titulo: 'Mate de la coz',
+      texto: 'El rey queda rodeado por sus propias piezas y el caballo da mate.',
+      estado: 'contento',
+    },
+    {
+      tipo: 'explicacion',
+      fen: 'kr6/pp5p/N7/8/8/8/PPP5/1K6 w - - 0 1',
+      modo: 'suelta',
+      pasos: [
+        { di: 'El caballo puede saltar por encima de todos.', hacer: [] },
+        {
+          di: 'Si el rey está encerrado por los suyos, no puede escapar.',
+          hacer: [
+            { mover: ['a6', 'c7'] },
+          ],
+        },
+        { di: 'A veces hay que obligarlo a encerrarse.', hacer: [] },
+      ],
+    },
+    {
+      tipo: 'tuTurno',
+      ejercicio: {
+        id: 't10-e1',
+        tipo: 'mueve',
+        modo: 'ajedrez',
+        fen: '6rk/p5pp/7N/8/8/8/5PPP/6K1 w - - 0 1',
+        objetivo: 'mate1',
+        solucion: ['h6f7'],
+        enunciado: 'Da jaque mate con el caballo.',
+        explicacion: 'El rey está encerrado por su torre y sus peones.',
+        pistas: { 'no-cumple-objetivo': 'Mira otra vez: ¿qué jugada logra lo que pide Capi?' },
+      },
+    },
+    {
+      tipo: 'desafio',
+      titulo: 'Mate de la coz',
+      ejercicios: [
+        {
+          id: 't10-e2',
+          tipo: 'mueve',
+          modo: 'ajedrez',
+          fen: 'kr6/pp5p/8/1N6/8/8/PP6/6K1 w - - 0 1',
+          objetivo: 'mate1',
+          solucion: ['b5c7'],
+          enunciado: 'Da jaque mate con el caballo en el otro rincón.',
+          explicacion: 'El rey no tiene ni una casilla libre.',
+          pistas: { 'no-cumple-objetivo': 'Mira otra vez: ¿qué jugada logra lo que pide Capi?' },
+        },
+        {
+          id: 't10-e3',
+          tipo: 'mueve',
+          modo: 'ajedrez',
+          fen: '5r1k/pp4pp/1q6/6N1/2Q5/8/5PPP/6K1 w - - 0 1',
+          objetivo: 'llega',
+          pieza: 'g5',
+          destino: 'f7',
+          solucion: ['g5f7'],
+          enunciado: 'Da jaque con el caballo en f7.',
+          explicacion: 'El rey tiene que volver a g8.',
+          pistas: {
+            'no-cumple-objetivo': 'Mira otra vez: ¿qué jugada logra lo que pide Capi?',
+            'pieza-no-corresponde': 'Es otra pieza la que tiene que moverse.',
+          },
+        },
+        {
+          id: 't10-e4',
+          tipo: 'mueve',
+          modo: 'ajedrez',
+          fen: '5rk1/pp3Npp/1q6/8/2Q5/8/5PPP/6K1 w - - 2 2',
+          objetivo: 'llega',
+          pieza: 'f7',
+          destino: 'h6',
+          solucion: ['f7h6'],
+          enunciado: 'Ahora jaque doble con el caballo.',
+          explicacion: 'El caballo y la dama dan jaque. El rey va al rincón.',
+          pistas: {
+            'no-cumple-objetivo': 'Mira otra vez: ¿qué jugada logra lo que pide Capi?',
+            'pieza-no-corresponde': 'Es otra pieza la que tiene que moverse.',
+          },
+        },
+        {
+          id: 't10-e5',
+          tipo: 'mueve',
+          modo: 'ajedrez',
+          fen: '5r1k/pp4pp/1q5N/8/2Q5/8/5PPP/6K1 w - - 4 3',
+          objetivo: 'llega',
+          pieza: 'c4',
+          destino: 'g8',
+          solucion: ['c4g8'],
+          enunciado: '¡Entrega la dama junto al rey!',
+          explicacion: 'La torre tiene que comer y encierra a su propio rey.',
+          pistas: {
+            'no-cumple-objetivo': 'Mira otra vez: ¿qué jugada logra lo que pide Capi?',
+            'pieza-no-corresponde': 'Es otra pieza la que tiene que moverse.',
+          },
+        },
+        {
+          id: 't10-e6',
+          tipo: 'mueve',
+          modo: 'ajedrez',
+          fen: '6rk/pp4pp/1q5N/8/8/8/5PPP/6K1 w - - 0 4',
+          objetivo: 'mate1',
+          solucion: ['h6f7'],
+          enunciado: 'Da jaque mate en una jugada.',
+          explicacion: 'Esto es el mate de la coz.',
+          pistas: { 'no-cumple-objetivo': 'Mira otra vez: ¿qué jugada logra lo que pide Capi?' },
+        },
+      ],
+    },
+    { tipo: 'premio', texto: '¡Ya sabes el mate de la coz!' },
+  ],
+};
