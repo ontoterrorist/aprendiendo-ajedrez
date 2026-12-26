@@ -14,7 +14,7 @@ const PISTA_NO_MATE = 'Eso no es mate. ¡Busca la jugada que deja al rey en jaqu
 
 export default {
   id: 'u11',
-  numero: 11,
+  numero: 12,
   titulo: 'Ahogado y tablas',
   diapositivas: [
     {

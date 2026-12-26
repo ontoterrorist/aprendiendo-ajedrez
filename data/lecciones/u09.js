@@ -11,7 +11,7 @@ const PEON_VIGILA = '6k1/8/8/8/8/3p4/8/4K3 w - - 0 1';
 
 export default {
   id: 'u09',
-  numero: 9,
+  numero: 10,
   titulo: 'Jaque',
   diapositivas: [
     {

@@ -10,7 +10,7 @@ const LISTO_ENROCAR = 'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w 
 
 export default {
   id: 'u13',
-  numero: 13,
+  numero: 14,
   titulo: 'Empezar la partida',
   diapositivas: [
     {

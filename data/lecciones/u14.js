@@ -12,7 +12,7 @@ const CLAVADA_DAMA = '3q2k1/5ppp/5n2/6B1/8/8/8/6K1 w - - 0 1';
 
 export default {
   id: 'u14',
-  numero: 14,
+  numero: 15,
   titulo: 'Primeras tácticas',
   diapositivas: [
     {

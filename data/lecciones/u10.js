@@ -18,7 +18,7 @@ const PASILLO_ABIERTO = '6k1/5pp1/7p/8/8/8/5PPP/R5K1 w - - 0 1';
 
 export default {
   id: 'u10',
-  numero: 10,
+  numero: 11,
   titulo: 'Jaque mate',
   diapositivas: [
     {

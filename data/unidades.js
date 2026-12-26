@@ -31,6 +31,7 @@ const AVENTURA = [
   { id: 'u06', titulo: 'El caballo', icono: 'wn', accesorio: { id: 'casco', nombre: 'Casco de caballero' } },
   { id: 'u07', titulo: 'El peón', icono: 'wp', accesorio: { id: 'botas', nombre: 'Botas veloces' } },
   { id: 'u08', titulo: 'Capturar y valor', icono: 'balanza', accesorio: { id: 'gafas', nombre: 'Gafas de sabio' } },
+  { id: 'u16', titulo: 'Piezas sin defensa', icono: 'ojo' },
   { id: 'u09', titulo: 'Jaque', icono: 'alerta', accesorio: { id: 'antorcha', nombre: 'Antorcha' } },
   { id: 'u10', titulo: 'Jaque mate', icono: 'mate', accesorio: { id: 'espada', nombre: 'Espada de madera' } },
   { id: 'u11', titulo: 'Ahogado y tablas', icono: 'tablas', accesorio: { id: 'banderin', nombre: 'Banderín' } },

@@ -6,7 +6,7 @@ import { ZONAS, UNIDADES, unidadesDeZona, unidadPorId, zonaPorId } from '../data
 
 test('hay nueve zonas con las cantidades esperadas (aperturas por niveles y trampas)', () => {
   assert.deepEqual(ZONAS.map((z) => [z.id, unidadesDeZona(z.id).length]), [
-    ['aventura', 15], ['superaventura', 40], ['tacticas', 12], ['supertacticas', 12],
+    ['aventura', 16], ['superaventura', 40], ['tacticas', 12], ['supertacticas', 12],
     ['aperturas', 16], ['intermedias', 18], ['avanzadas', 15], ['trampas', 12], ['clasicas', 100],
   ]);
 });

@@ -22,7 +22,7 @@ export function estadoUnidades(almacen) {
         suma = almacen.estrellasDeLista(ids);
         total = ids.length;
       }
-      const estado = !u.disponible ? 'pronto' : unidadAbierta(u.numero === 1 && !zona.requiere, sumaPrevia, abiertaDeSobra) ? 'abierta' : 'cerrada';
+      const estado = !u.disponible ? 'pronto' : unidadAbierta(u.numero === 1 && !zona.requiere, Math.max(sumaPrevia, suma), abiertaDeSobra) ? 'abierta' : 'cerrada';
       out.set(u.id, { suma, total, nota: calificacionUnidad(suma, total), estado });
       sumaPrevia = suma;
     }

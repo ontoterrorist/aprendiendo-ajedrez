@@ -13,7 +13,7 @@ const TORRE_VIGILA_F1 = 'r3kr2/pppq2pp/8/8/8/8/PPPP2PP/R3K2R w KQq - 0 1';
 
 export default {
   id: 'u12',
-  numero: 12,
+  numero: 13,
   titulo: 'Jugadas especiales',
   diapositivas: [
     {
