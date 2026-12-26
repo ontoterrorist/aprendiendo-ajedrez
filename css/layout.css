@@ -87,3 +87,15 @@
   .guia .globo { font-size: 1.05rem; padding: 6px 12px; }
   .guia .globo::before { top: -9px; }
 }
+
+/* El mapa en el computador: Capi flota en la esquina de abajo a la derecha, encima del mapa, y no en una columna al costado. (En el celular apaisado, muy bajo, sigue al lado.) */
+@media (min-aspect-ratio: 11/10) and (min-height: 481px) {
+  .app[data-pantalla="mapa"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "barra" "escena"; --tam-pipo: 84px; }
+  .app[data-pantalla="mapa"] .guia { grid-area: escena; z-index: 5; align-self: end; justify-self: end; width: clamp(280px, 34vw, 440px); padding: 0 12px 14px 0; overflow: visible; }
+  .app[data-pantalla="mapa"] .guia .avatar { flex-direction: row; }
+  .app[data-pantalla="mapa"] .guia .globo { flex: 1; width: auto; font-size: 1.05rem; }
+  .app[data-pantalla="mapa"] .guia .globo::before { left: -12px; top: 50%; margin: -9px 0 0; border-width: 0 0 3px 3px; border-style: solid; border-color: var(--borde); transform: rotate(45deg); }
+}
+/* El mapa se desplaza con la rueda o el dedo: la barra blanca no hace falta. */
+.mapa { scrollbar-width: none; }
+.mapa::-webkit-scrollbar { display: none; }
